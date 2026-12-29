@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: strapi_db_personal
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: strapi
+      POSTGRES_PASSWORD: strapipassword
+      POSTGRES_DB: strapi
+    volumes:
+      - ./db_data:/var/lib/postgresql/data
+    networks:
+      - strapi-net
+
+  strapi:
+    image: node:20-alpine
+    container_name: strapi_app_personal
+    restart: unless-stopped
+    working_dir: /opt/app
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: strapi
+      DATABASE_PASSWORD: strapipassword
+      NODE_ENV: development
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./strapi_app:/opt/app
+    command: npm run develop
+    networks:
+      - strapi-net
+
+  frontend:
+    image: node:22-alpine
+    container_name: astro_frontend_personal
+    restart: unless-stopped
+    working_dir: /app
+    depends_on:
+      - strapi
+    environment:
+      PUBLIC_STRAPI_URL: http://192.168.1.239:1337
+    ports:
+      - "4321:4321"
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 4321"
+    networks:
+      - strapi-net
+
+networks:
+  strapi-net:
+    driver: bridge
