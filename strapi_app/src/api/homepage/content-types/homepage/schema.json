@@ -1,0 +1,89 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "heroEyebrow": {
+      "type": "string"
+    },
+    "heroTitle": {
+      "type": "text"
+    },
+    "heroLead": {
+      "type": "text"
+    },
+    "heroPrimaryCtaLabel": {
+      "type": "string"
+    },
+    "heroPrimaryCtaHref": {
+      "type": "string"
+    },
+    "heroSecondaryCtaLabel": {
+      "type": "string"
+    },
+    "heroSecondaryCtaHref": {
+      "type": "string"
+    },
+    "heroBadgeLabel": {
+      "type": "string"
+    },
+    "heroAvailabilityLabel": {
+      "type": "string"
+    },
+    "heroAvailabilityValue": {
+      "type": "string"
+    },
+    "heroProjectsLabel": {
+      "type": "string"
+    },
+    "heroProjectsValue": {
+      "type": "string"
+    },
+    "socTitle": {
+      "type": "string"
+    },
+    "socBadgeOne": {
+      "type": "string"
+    },
+    "socBadgeTwo": {
+      "type": "string"
+    },
+    "socBadgeThree": {
+      "type": "string"
+    },
+    "solutionsTitle": {
+      "type": "string"
+    },
+    "servicesTitle": {
+      "type": "string"
+    },
+    "newsTitle": {
+      "type": "string"
+    },
+    "partnersTitle": {
+      "type": "string"
+    },
+    "careersTitle": {
+      "type": "string"
+    },
+    "careersIntro": {
+      "type": "text"
+    },
+    "manualCtaLabel": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromUrl } from '../lib/i18n';
+import { fetchStrapi, normalizeCollection, resolveMediaUrl } from '../lib/strapi';
+
+type Article = { title: string; description: string; image?: { url?: string } };
+const locale = getLocaleFromUrl(Astro.url);
+const isEnglish = locale === 'en';
+
+const articlesRaw = await fetchStrapi<{ data: Array<Article | { attributes: Article }> }>(
+  '/api/articles',
+  {
+    locale,
+    'filters[language][$eq]': locale,
+    sort: 'priority:asc',
+    populate: 'image',
+  },
+);
+
+const articles = normalizeCollection<Article>(
+  articlesRaw as { data: Array<{ attributes: Article } | Article> },
+);
+---
+
+<BaseLayout title={isEnglish ? 'News | GONKSYS' : 'Notícias | GONKSYS'} locale={locale}>
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 1rem;font-size:2.2rem;">{isEnglish ? 'News' : 'Notícias'}</h1>
+      <p class="muted" style="margin:0 0 1.4rem;">
+        {isEnglish
+          ? 'Articles and content to support technical and strategic decisions.'
+          : 'Artigos e conteúdos para apoiar decisões técnicas e estratégicas.'}
+      </p>
+      <div class="grid">
+        {articles.map((article) => (
+          <article class="card">
+            {article.image?.url && (
+              <img
+                src={resolveMediaUrl(article.image.url)}
+                alt={article.title}
+                style="width:100%;border-radius:10px;display:block;margin-bottom:.6rem;"
+                loading="lazy"
+              />
+            )}
+            <h3>{article.title}</h3>
+            <p>{article.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

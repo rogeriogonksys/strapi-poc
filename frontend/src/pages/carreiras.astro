@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, withLocale } from '../lib/i18n';
+import { fetchStrapi, normalizeCollection } from '../lib/strapi';
+
+type Career = {
+  title: string;
+  slug: string;
+  location?: string;
+  description?: string;
+};
+const locale = getLocaleFromUrl(Astro.url);
+const isEnglish = locale === 'en';
+
+const careersRaw = await fetchStrapi<{ data: Array<Career | { attributes: Career }> }>(
+  '/api/careers',
+  {
+    locale,
+    'filters[language][$eq]': locale,
+    sort: 'priority:asc',
+  },
+);
+
+const careers = normalizeCollection<Career>(
+  careersRaw as { data: Array<{ attributes: Career } | Career> },
+);
+---
+
+<BaseLayout title={isEnglish ? 'Careers | GONKSYS' : 'Carreiras | GONKSYS'} locale={locale}>
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 1rem;font-size:2.2rem;">{isEnglish ? 'Careers' : 'Carreiras'}</h1>
+      <p class="muted" style="margin:0 0 1.4rem;">
+        {isEnglish
+          ? 'We are looking for talent to build security and cloud solutions with real impact.'
+          : 'Procuramos talento para criar soluções de segurança e cloud com impacto real.'}
+      </p>
+      <div class="careers-list" role="list">
+        {careers.map((career) => (
+          <details class="career-item" role="listitem">
+            <summary class="career-summary">
+              <span class="career-summary-main">
+                <strong>{career.title}</strong>
+                <small>{career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}</small>
+              </span>
+              <span class="career-toggle" aria-hidden="true">
+                <span class="career-toggle-icon"></span>
+              </span>
+            </summary>
+            <div class="career-details">
+              <p>{career.description || (isEnglish ? 'Check role details.' : 'Consulta os detalhes da vaga.')}</p>
+              {career.slug && (
+                <p>
+                  <a class="btn" href={withLocale(`/carreiras/${career.slug}`, locale)}>
+                    {isEnglish ? 'See more' : 'Ver mais'}
+                  </a>
+                </p>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
