@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "services",
+  "info": {
+    "singularName": "service",
+    "pluralName": "services",
+    "displayName": "Service",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "language": {
+      "type": "enumeration",
+      "enum": [
+        "pt",
+        "en"
+      ],
+      "default": "pt",
+      "required": true
+    },
+    "priority": {
+      "type": "integer",
+      "default": 100
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "minLength": 3
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text"
+    },
+    "intro": {
+      "type": "richtext"
+    },
+    "headerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "accordionItems": {
+      "type": "component",
+      "component": "service.accordion-item",
+      "repeatable": true
+    }
+  }
+}

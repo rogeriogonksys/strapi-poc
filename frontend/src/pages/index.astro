@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, withLocale } from '../lib/i18n';
+import {
+  fetchStrapi,
+  normalizeCollection,
+  normalizeSingle,
+  resolveMediaUrl,
+  StrapiRequestError,
+} from '../lib/strapi';
+
+type Homepage = {
+  heroEyebrow?: string;
+  heroTitle?: string;
+  heroLead?: string;
+  heroPrimaryCtaLabel?: string;
+  heroPrimaryCtaHref?: string;
+  heroSecondaryCtaLabel?: string;
+  heroSecondaryCtaHref?: string;
+  socTitle?: string;
+  socBadgeOne?: string;
+  socBadgeTwo?: string;
+  socBadgeThree?: string;
+  heroAvailabilityLabel?: string;
+  heroAvailabilityValue?: string;
+  heroProjectsLabel?: string;
+  heroProjectsValue?: string;
+  solutionsTitle?: string;
+  servicesTitle?: string;
+  careersTitle?: string;
+  careersIntro?: string;
+  newsTitle?: string;
+  partnersTitle?: string;
+};
+
+type Service = { name: string; slug: string; description?: string };
+type Career = { title: string; slug: string; location?: string; description?: string };
+type Article = { title: string; description: string; image?: { url?: string } };
+type Solution = { title: string; description: string; tagline?: string };
+type Partner = { name: string; website?: string; logo?: { url?: string } };
+
+const locale = getLocaleFromUrl(Astro.url);
+const isEnglish = locale === 'en';
+
+async function fetchHomepageByLocale(targetLocale: 'pt' | 'en') {
+  try {
+    return await fetchStrapi<{ data: Homepage | { attributes: Homepage } | null }>('/api/homepage', {
+      populate: '*',
+      locale: targetLocale,
+    });
+  } catch (error) {
+    if (error instanceof StrapiRequestError && error.status === 404) {
+      return fetchStrapi<{ data: Homepage | { attributes: Homepage } | null }>('/api/homepage', {
+        populate: '*',
+      });
+    }
+
+    throw error;
+  }
+}
+
+const [homepageRaw, servicesRaw, careersRaw, articlesRaw, solutionsRaw, partnersRaw] =
+  await Promise.all([
+    fetchHomepageByLocale(locale),
+    fetchStrapi<{ data: Array<Service | { attributes: Service }> }>('/api/services', {
+      locale,
+      sort: 'priority:asc',
+      'pagination[limit]': 6,
+    }),
+    fetchStrapi<{ data: Array<Career | { attributes: Career }> }>('/api/careers', {
+      locale,
+      sort: 'priority:asc',
+      'pagination[limit]': 6,
+    }),
+    fetchStrapi<{ data: Array<Article | { attributes: Article }> }>('/api/articles', {
+      locale,
+      sort: 'priority:asc',
+      'pagination[limit]': 3,
+      populate: 'image',
+    }),
+    fetchStrapi<{ data: Array<Solution | { attributes: Solution }> }>('/api/solutions', {
+      locale,
+      sort: 'priority:asc',
+      'pagination[limit]': 6,
+    }),
+    fetchStrapi<{ data: Array<Partner | { attributes: Partner }> }>('/api/partners', {
+      locale,
+      sort: 'priority:asc',
+      'pagination[limit]': 8,
+      populate: 'logo',
+    }),
+  ]);
+
+const homepage = normalizeSingle<Homepage>(homepageRaw as { data: { attributes: Homepage } | null });
+const services = normalizeCollection<Service>(
+  servicesRaw as { data: Array<{ attributes: Service } | Service> },
+);
+const careers = normalizeCollection<Career>(
+  careersRaw as { data: Array<{ attributes: Career } | Career> },
+);
+const articles = normalizeCollection<Article>(
+  articlesRaw as { data: Array<{ attributes: Article } | Article> },
+);
+const solutions = normalizeCollection<Solution>(
+  solutionsRaw as { data: Array<{ attributes: Solution } | Solution> },
+);
+const partners = normalizeCollection<Partner>(
+  partnersRaw as { data: Array<{ attributes: Partner } | Partner> },
+);
+const partnersWithLogo = partners.filter((partner) => Boolean(partner.logo?.url));
+const partnerMarqueeItems = [...partnersWithLogo, ...partnersWithLogo];
+const newsHref = withLocale('/noticias', locale);
+---
+
+<BaseLayout
+  title={isEnglish ? 'GONKSYS | Consulting and Security' : 'GONKSYS | Consultoria e Segurança'}
+  locale={locale}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-eyebrow">
+          {homepage?.heroEyebrow ||
+            (isEnglish
+              ? 'Technology consulting and cybersecurity'
+              : 'Consultoria tecnológica e cibersegurança')}
+        </p>
+        <h1>
+          {homepage?.heroTitle ||
+            (isEnglish
+              ? 'We turn digital strategy into measurable outcomes.'
+              : 'Transformamos estratégia digital em resultados mensuráveis.')}
+        </h1>
+        <p>
+          {homepage?.heroLead ||
+            (isEnglish
+              ? 'We support teams in cloud, security operations, and product acceleration with practical execution and impact focus.'
+              : 'Apoiamos equipas em cloud, operações de segurança e aceleração de produto com execução prática e foco em impacto.')}
+        </p>
+        <div class="hero-actions">
+          <a
+            class="btn"
+            href={withLocale(homepage?.heroPrimaryCtaHref || '/#servicos', locale)}
+          >
+            {homepage?.heroPrimaryCtaLabel || (isEnglish ? 'Explore services' : 'Conhecer serviços')}
+          </a>
+          <a class="btn btn-secondary" href={withLocale(homepage?.heroSecondaryCtaHref || '/carreiras', locale)}>
+            {homepage?.heroSecondaryCtaLabel || (isEnglish ? 'View careers' : 'Ver carreiras')}
+          </a>
+        </div>
+        <div class="hero-badges">
+          <span>{homepage?.socTitle || 'SOC & Cyber Defense'}</span>
+          <span>{homepage?.socBadgeOne || 'Monitorização 24/7'}</span>
+          <span>{homepage?.socBadgeTwo || 'Threat Detection'}</span>
+          <span>{homepage?.socBadgeThree || 'Incident Response'}</span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>{isEnglish ? 'Security Operations' : 'Operações de Segurança'}</h3>
+        <p class="muted">
+          {isEnglish
+            ? 'Specialized teams for posture management, threat detection, and operational response.'
+            : 'Equipas especializadas em posture management, deteção de ameaças e resposta operacional.'}
+        </p>
+        <div class="hero-stats">
+          <article>
+            <strong>{homepage?.heroAvailabilityValue || '24/7'}</strong>
+            <span>{homepage?.heroAvailabilityLabel || (isEnglish ? 'Service coverage' : 'Cobertura de serviço')}</span>
+          </article>
+          <article>
+            <strong>{homepage?.heroProjectsValue || '+120'}</strong>
+            <span>{homepage?.heroProjectsLabel || (isEnglish ? 'Projects delivered' : 'Projetos entregues')}</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="solucoes">
+    <div class="container">
+      <div class="section-head">
+        <h2>{homepage?.solutionsTitle || (isEnglish ? 'Solutions' : 'Soluções')}</h2>
+      </div>
+      <div class="grid">
+        {solutions.map((solution) => (
+          <article class="card">
+            <h3>{solution.title}</h3>
+            <p>{solution.tagline || solution.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-contrast" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <h2>{homepage?.servicesTitle || (isEnglish ? 'Services' : 'Serviços')}</h2>
+      </div>
+      <div class="grid">
+        {services.map((service) => (
+          <article class="card">
+            <h3>{service.name}</h3>
+            <p>
+              {service.description ||
+                (isEnglish
+                  ? 'Specialized service to accelerate outcomes.'
+                  : 'Serviço especializado para acelerar resultados.')}
+            </p>
+            {service.slug && (
+              <p style="margin-top: 0.7rem;">
+                <a class="btn" href={withLocale(`/servicos/${service.slug}`, locale)}>
+                  {isEnglish ? 'View service' : 'Ver serviço'}
+                </a>
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-news">
+    <div class="container">
+      <div class="section-head">
+        <h2>{homepage?.newsTitle || (isEnglish ? 'News' : 'Notícias')}</h2>
+        <a href={newsHref}>{isEnglish ? 'View all' : 'Ver todos'}</a>
+      </div>
+      <div class="grid resources-grid">
+        {articles.map((article) => (
+          <article class="card card-resource">
+            {article.image?.url && (
+              <img
+                src={resolveMediaUrl(article.image.url)}
+                alt={article.title}
+                class="card-resource-image"
+                loading="lazy"
+              />
+            )}
+            <h3>{article.title}</h3>
+            <p>{article.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-partners">
+    <div class="container">
+      <p class="partners-eyebrow">{homepage?.partnersTitle || 'OUR COMMITMENT, YOUR TRUST'}</p>
+    </div>
+    {partnersWithLogo.length > 0 && (
+      <div class="partners-marquee" aria-label={isEnglish ? 'Partners carousel' : 'Carrossel de parceiros'}>
+        <div class="partners-marquee-track">
+          {partnerMarqueeItems.map((partner) => (
+            <span class="partner-item">
+              {partner.logo?.url &&
+                (partner.website ? (
+                  <a href={partner.website} target="_blank" rel="noreferrer" class="partner-logo-link" aria-label={partner.name}>
+                    <img
+                      src={resolveMediaUrl(partner.logo.url)}
+                      alt={partner.name}
+                      class="partner-logo"
+                      loading="lazy"
+                    />
+                  </a>
+                ) : (
+                  <img
+                    src={resolveMediaUrl(partner.logo.url)}
+                    alt={partner.name}
+                    class="partner-logo"
+                    loading="lazy"
+                  />
+                ))}
+            </span>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+
+  <section class="section section-soft" id="careers">
+    <div class="container">
+      <div class="section-head">
+        <h2>{homepage?.careersTitle || (isEnglish ? 'Careers' : 'Carreiras')}</h2>
+      </div>
+      <p class="muted">
+        {homepage?.careersIntro || (isEnglish ? 'Join the GONKSYS team.' : 'Junta-te à equipa GONKSYS.')}
+      </p>
+      <div class="careers-list" role="list">
+        {careers.map((career) => (
+          <details class="career-item" role="listitem">
+            <summary class="career-summary">
+              <span class="career-summary-main">
+                <strong>{career.title}</strong>
+                <small>{career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}</small>
+              </span>
+              <span class="career-toggle" aria-hidden="true">
+                <span class="career-toggle-icon"></span>
+              </span>
+            </summary>
+            <div class="career-details">
+              <p>
+                {career.description ||
+                  (isEnglish
+                    ? 'Check the details of this opportunity.'
+                    : 'Consulta os detalhes desta oportunidade.')}
+              </p>
+              {career.slug && (
+                <p>
+                  <a class="btn" href={withLocale(`/carreiras/${career.slug}`, locale)}>
+                    {isEnglish ? 'See more' : 'Ver mais'}
+                  </a>
+                </p>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

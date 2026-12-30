@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import { switchLocaleInUrl, withLocale, type Locale } from '../lib/i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+}
+
+const {
+  title = 'GONKSYS',
+  description = 'Consultoria tecnológica e SOC as a Service.',
+  locale = 'pt',
+} = Astro.props;
+
+const isEnglish = locale === 'en';
+const homeHref = withLocale('/', locale);
+const servicesHref = withLocale('/#servicos', locale);
+const careersHref = withLocale('/carreiras', locale);
+const newsHref = withLocale('/noticias', locale);
+const solutionsHref = withLocale('/#solucoes', locale);
+const contactsHref = withLocale('/#contactos', locale);
+const toPtHref = switchLocaleInUrl(Astro.url, 'pt');
+const toEnHref = switchLocaleInUrl(Astro.url, 'en');
+---
+
+<!doctype html>
+<html lang={isEnglish ? 'en' : 'pt-PT'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <script is:inline>
+      const savedTheme = localStorage.getItem('gonksys-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } else {
+        document.documentElement.setAttribute(
+          'data-theme',
+          window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+        );
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href={homeHref} class="brand" aria-label="GONKSYS">
+          <img
+            src="/logos/gonksys-negativo.png"
+            alt="GONKSYS"
+            class="brand-logo brand-logo-negative"
+            loading="eager"
+            decoding="async"
+          />
+          <img
+            src="/logos/gonksys-branco.png"
+            alt="GONKSYS"
+            class="brand-logo brand-logo-white"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+        <nav class="nav-links">
+          <a href={homeHref}>{isEnglish ? 'Home' : 'Início'}</a>
+          <a href={servicesHref}>{isEnglish ? 'Services' : 'Serviços'}</a>
+          <a href={careersHref}>{isEnglish ? 'Careers' : 'Carreiras'}</a>
+          <a href={newsHref}>{isEnglish ? 'News' : 'Notícias'}</a>
+        </nav>
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <nav aria-label={isEnglish ? 'Language switcher' : 'Seletor de idioma'}>
+            <a href={toPtHref} style={`font-weight:${locale === 'pt' ? '700' : '500'};`}>PT</a>
+            <span style="margin:0 .2rem;" aria-hidden="true">/</span>
+            <a href={toEnHref} style={`font-weight:${locale === 'en' ? '700' : '500'};`}>EN</a>
+          </nav>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label={isEnglish ? 'Toggle theme' : 'Alternar tema'}
+          >
+            ◐ {isEnglish ? 'Theme' : 'Tema'}
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-block">
+            <p class="footer-commitment">OUR COMMITMENT, YOUR TRUST</p>
+            <div class="footer-social" aria-label={isEnglish ? 'Social media' : 'Redes sociais'}>
+              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+              <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
+            </div>
+          </div>
+
+          <div class="footer-grid">
+            <section class="footer-column" aria-label={isEnglish ? 'Navigation' : 'Navegação'}>
+              <h3>{isEnglish ? 'Navigation' : 'Navegação'}</h3>
+              <a href={homeHref}>{isEnglish ? 'Home' : 'Início'}</a>
+              <a href={solutionsHref}>{isEnglish ? 'Solutions' : 'Soluções'}</a>
+              <a href={servicesHref}>{isEnglish ? 'Services' : 'Serviços'}</a>
+              <a href={newsHref}>{isEnglish ? 'News' : 'Notícias'}</a>
+              <a href={careersHref}>{isEnglish ? 'Careers' : 'Carreiras'}</a>
+              <a href={contactsHref}>{isEnglish ? 'Contacts' : 'Contactos'}</a>
+            </section>
+
+            <section class="footer-column" aria-label={isEnglish ? 'Marketing content' : 'Conteúdo de marketing'}>
+              <h3>{isEnglish ? 'Marketing Content' : 'Conteúdo de Marketing'}</h3>
+              <a href={newsHref}>{isEnglish ? 'News & Insights' : 'Notícias e Insights'}</a>
+              <a href={newsHref}>{isEnglish ? 'Use Cases' : 'Casos de Uso'}</a>
+              <a href={newsHref}>{isEnglish ? 'Market Trends' : 'Tendências de Mercado'}</a>
+              <a href="mailto:marketing@gonksys.com">marketing@gonksys.com</a>
+            </section>
+          </div>
+        </div>
+
+        <div class="footer-divider" aria-hidden="true"></div>
+
+        <div class="footer-bottom">
+          <p>
+            © {new Date().getFullYear()} GONKSYS, Portugal.{' '}
+            {isEnglish ? 'All rights reserved.' : 'Todos os direitos reservados.'}
+          </p>
+          <nav class="footer-legal" aria-label={isEnglish ? 'Legal links' : 'Links legais'}>
+            <a href="#">Disclaimer</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+    <script is:inline>
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme') || 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('gonksys-theme', next);
+        });
+      }
+    </script>
+  </body>
+</html>

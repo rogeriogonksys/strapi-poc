@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, withLocale } from '../../lib/i18n';
+import { fetchStrapi, normalizeSingle } from '../../lib/strapi';
+
+export async function getStaticPaths() {
+  const response = await fetchStrapi<{ data: Array<{ slug?: string } | { attributes: { slug?: string } }> }>(
+    '/api/services',
+    {
+      'pagination[limit]': 100,
+    },
+  );
+
+  const items = (response.data || []).map((item) =>
+    'attributes' in item && item.attributes ? item.attributes : item,
+  );
+
+  const slugs = [...new Set(items.map((item) => item.slug).filter(Boolean))] as string[];
+
+  return slugs.map((item) => ({
+    params: { slug: item },
+  }));
+}
+
+type AccordionItem = { title: string; content: string };
+type Service = {
+  name: string;
+  description?: string;
+  intro?: string;
+  accordionItems?: AccordionItem[];
+};
+
+const { slug } = Astro.params;
+const locale = getLocaleFromUrl(Astro.url);
+const isEnglish = locale === 'en';
+
+if (!slug) {
+  throw new Error(isEnglish ? 'Missing slug in service route.' : 'Slug em falta na rota de serviço.');
+}
+
+const serviceRaw = await fetchStrapi<{ data: Service | { attributes: Service } | null }>(
+  '/api/services',
+  {
+    'filters[slug][$eq]': slug,
+    locale,
+    'pagination[limit]': 1,
+    populate: '*',
+  },
+);
+
+const service = normalizeSingle<Service>({
+  data: Array.isArray((serviceRaw as { data: unknown }).data)
+    ? ((serviceRaw as { data: Array<Service | { attributes: Service }> }).data[0] ?? null)
+    : (serviceRaw as { data: Service | { attributes: Service } | null }).data,
+});
+
+if (!service) {
+  return Astro.redirect(withLocale('/#servicos', locale));
+}
+---
+
+<BaseLayout title={`${service.name} | GONKSYS`} locale={locale}>
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 .8rem;font-size:2.2rem;">{service.name}</h1>
+      {service.description && <p class="muted" style="margin:0 0 1rem;">{service.description}</p>}
+      {service.intro && <div class="card" set:html={service.intro} />}
+      {(service.accordionItems || []).length > 0 && (
+        <div style="margin-top:1rem;display:grid;gap:.8rem;">
+          {service.accordionItems?.map((item) => (
+            <article class="card">
+              <h3>{item.title}</h3>
+              <div class="muted" set:html={item.content} />
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
