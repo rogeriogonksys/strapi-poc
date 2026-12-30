@@ -40,7 +40,6 @@ if (!slug) {
 const careerRaw = await fetchStrapi<{ data: Career | { attributes: Career } | null }>('/api/careers', {
   'filters[slug][$eq]': slug,
   locale,
-  'filters[language][$eq]': locale,
   'pagination[limit]': 1,
 });
 

@@ -16,7 +16,6 @@ const careersRaw = await fetchStrapi<{ data: Array<Career | { attributes: Career
   '/api/careers',
   {
     locale,
-    'filters[language][$eq]': locale,
     sort: 'priority:asc',
   },
 );

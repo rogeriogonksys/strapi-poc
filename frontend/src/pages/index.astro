@@ -64,32 +64,27 @@ const [homepageRaw, servicesRaw, careersRaw, articlesRaw, solutionsRaw, partners
     fetchHomepageByLocale(locale),
     fetchStrapi<{ data: Array<Service | { attributes: Service }> }>('/api/services', {
       locale,
-      'filters[language][$eq]': locale,
       sort: 'priority:asc',
       'pagination[limit]': 6,
     }),
     fetchStrapi<{ data: Array<Career | { attributes: Career }> }>('/api/careers', {
       locale,
-      'filters[language][$eq]': locale,
       sort: 'priority:asc',
       'pagination[limit]': 6,
     }),
     fetchStrapi<{ data: Array<Article | { attributes: Article }> }>('/api/articles', {
       locale,
-      'filters[language][$eq]': locale,
       sort: 'priority:asc',
       'pagination[limit]': 3,
       populate: 'image',
     }),
     fetchStrapi<{ data: Array<Solution | { attributes: Solution }> }>('/api/solutions', {
       locale,
-      'filters[language][$eq]': locale,
       sort: 'priority:asc',
       'pagination[limit]': 6,
     }),
     fetchStrapi<{ data: Array<Partner | { attributes: Partner }> }>('/api/partners', {
       locale,
-      'filters[language][$eq]': locale,
       sort: 'priority:asc',
       'pagination[limit]': 8,
       populate: 'logo',

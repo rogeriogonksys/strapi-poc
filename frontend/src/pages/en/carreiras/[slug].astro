@@ -1,0 +1,10 @@
+---
+import CareerPage, { getStaticPaths as getCareerStaticPaths } from '../../carreiras/[slug].astro';
+
+export async function getStaticPaths() {
+  const paths = await getCareerStaticPaths();
+  return paths;
+}
+---
+
+<CareerPage />

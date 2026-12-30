@@ -43,7 +43,6 @@ const serviceRaw = await fetchStrapi<{ data: Service | { attributes: Service } |
   {
     'filters[slug][$eq]': slug,
     locale,
-    'filters[language][$eq]': locale,
     'pagination[limit]': 1,
     populate: '*',
   },

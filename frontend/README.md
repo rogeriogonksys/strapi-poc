@@ -45,5 +45,5 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 ## 🌍 Idiomas (PT/EN)
 
 - O frontend usa `pt` por omissão.
-- Para inglês, use `?lang=en` (ex.: `/noticias?lang=en`).
+- Para inglês, use rotas com prefixo `/en` (ex.: `/en/noticias`).
 - O seletor PT/EN no cabeçalho preserva a página atual.

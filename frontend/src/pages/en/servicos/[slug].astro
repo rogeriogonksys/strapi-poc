@@ -1,0 +1,10 @@
+---
+import ServicePage, { getStaticPaths as getServiceStaticPaths } from '../../servicos/[slug].astro';
+
+export async function getStaticPaths() {
+  const paths = await getServiceStaticPaths();
+  return paths;
+}
+---
+
+<ServicePage />
