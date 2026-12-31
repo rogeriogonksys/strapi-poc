@@ -63,6 +63,13 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 - No bootstrap, o backend garante os locales `pt` e `en`.
 - O frontend consulta o Strapi com `locale=pt|en`.
 
+## 🎨 Branding do Admin
+
+- O painel `/admin` está personalizado para a marca GONKSYS.
+- Ícone/logo do admin em `src/admin/extensions/gonksys-icon.png`.
+- Configuração de tema e identidade em `src/admin/app.tsx`.
+- Plugin Strapi Cloud desativado em `config/plugins.ts`.
+
 ---
 
 <sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>

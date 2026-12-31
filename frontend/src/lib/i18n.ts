@@ -13,7 +13,47 @@ export function getLocaleFromUrl(url: URL): Locale {
 
 function localizePathname(pathname: string, locale: Locale): string {
   if (locale === 'en') {
+    if (pathname === '/noticias') {
+      return '/en/news';
+    }
+
+    if (pathname === '/recursos') {
+      return '/en/resources';
+    }
+
+    if (pathname.startsWith('/servicos/')) {
+      return `/en/services/${pathname.slice('/servicos/'.length)}`;
+    }
+
+    if (pathname === '/carreiras') {
+      return '/en/careers';
+    }
+
+    if (pathname.startsWith('/carreiras/')) {
+      return `/en/careers/${pathname.slice('/carreiras/'.length)}`;
+    }
+
     return pathname === '/' ? '/en' : pathname.startsWith('/en/') || pathname === '/en' ? pathname : `/en${pathname}`;
+  }
+
+  if (pathname === '/en/careers') {
+    return '/carreiras';
+  }
+
+  if (pathname.startsWith('/en/careers/')) {
+    return `/carreiras/${pathname.slice('/en/careers/'.length)}`;
+  }
+
+  if (pathname === '/en/news') {
+    return '/noticias';
+  }
+
+  if (pathname === '/en/resources') {
+    return '/recursos';
+  }
+
+  if (pathname.startsWith('/en/services/')) {
+    return `/servicos/${pathname.slice('/en/services/'.length)}`;
   }
 
   if (pathname === '/en') {

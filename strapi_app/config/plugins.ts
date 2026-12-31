@@ -24,6 +24,9 @@ const deniedTypes = [
 ];
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
+  cloud: {
+    enabled: false,
+  },
   'users-permissions': {
     config: {
       jwtManagement: 'refresh',

@@ -1,10 +1,11 @@
 ---
-import CareerPage, { getStaticPaths as getCareerStaticPaths } from '../../carreiras/[slug].astro';
+import { getStaticPaths as getCareerStaticPaths } from '../../carreiras/[slug].astro';
 
 export async function getStaticPaths() {
   const paths = await getCareerStaticPaths();
   return paths;
 }
----
 
-<CareerPage />
+const { slug } = Astro.params;
+return Astro.redirect(slug ? `/en/careers/${slug}` : '/en/careers');
+---

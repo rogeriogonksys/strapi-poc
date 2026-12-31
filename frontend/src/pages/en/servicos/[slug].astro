@@ -1,10 +1,11 @@
 ---
-import ServicePage, { getStaticPaths as getServiceStaticPaths } from '../../servicos/[slug].astro';
+import { getStaticPaths as getServiceStaticPaths } from '../../servicos/[slug].astro';
 
 export async function getStaticPaths() {
   const paths = await getServiceStaticPaths();
   return paths;
 }
----
 
-<ServicePage />
+const { slug } = Astro.params;
+return Astro.redirect(slug ? `/en/services/${slug}` : '/en');
+---
