@@ -39,6 +39,32 @@ export function resolveMediaUrl(path?: string | null) {
   return `${STRAPI_URL}${path}`;
 }
 
+type StrapiMediaFormat = {
+  url?: string | null;
+};
+
+type StrapiMedia = {
+  url?: string | null;
+  formats?: Record<string, StrapiMediaFormat | undefined> | null;
+};
+
+export function resolveMediaAssetUrl(
+  media?: StrapiMedia | null,
+  preferredFormats: string[] = ['medium', 'small', 'thumbnail'],
+) {
+  if (!media) return '';
+
+  const formats = media.formats || {};
+  for (const formatName of preferredFormats) {
+    const format = formats[formatName];
+    if (format?.url) {
+      return resolveMediaUrl(format.url);
+    }
+  }
+
+  return resolveMediaUrl(media.url);
+}
+
 export async function fetchStrapi<T>(
   endpoint: string,
   params: Record<string, string | number | undefined> = {},

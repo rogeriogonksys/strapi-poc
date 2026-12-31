@@ -5,6 +5,7 @@ import {
   fetchStrapi,
   normalizeCollection,
   normalizeSingle,
+  resolveMediaAssetUrl,
   resolveMediaUrl,
   StrapiRequestError,
 } from '../lib/strapi';
@@ -231,7 +232,7 @@ const newsHref = withLocale('/noticias', locale);
           <article class="card card-resource">
             {article.image?.url && (
               <img
-                src={resolveMediaUrl(article.image.url)}
+                src={resolveMediaAssetUrl(article.image)}
                 alt={article.title}
                 class="card-resource-image"
                 loading="lazy"

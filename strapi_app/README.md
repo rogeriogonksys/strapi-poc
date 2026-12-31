@@ -59,7 +59,7 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 ## 🌍 Localização PT/EN
 
 - Os content types públicos (`homepage`, `services`, `careers`, `articles`, `solutions`, `partners`) estão com i18n habilitado.
-- Na `homepage`, os campos de conteúdo estão configurados como `localized` por campo para permitir PT/EN independentes.
+- Nos content types públicos, os campos de conteúdo estão configurados como `localized` por campo para permitir PT/EN independentes.
 - No bootstrap, o backend garante os locales `pt` e `en`.
 - O frontend consulta o Strapi com `locale=pt|en`.
 

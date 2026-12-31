@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLocaleFromUrl } from '../lib/i18n';
-import { fetchStrapi, normalizeCollection, resolveMediaUrl } from '../lib/strapi';
+import { fetchStrapi, normalizeCollection, resolveMediaAssetUrl } from '../lib/strapi';
 
 type Article = { title: string; description: string; image?: { url?: string } };
 const locale = getLocaleFromUrl(Astro.url);
@@ -35,7 +35,7 @@ const articles = normalizeCollection<Article>(
           <article class="card">
             {article.image?.url && (
               <img
-                src={resolveMediaUrl(article.image.url)}
+                src={resolveMediaAssetUrl(article.image)}
                 alt={article.title}
                 style="width:100%;border-radius:10px;display:block;margin-bottom:.6rem;"
                 loading="lazy"

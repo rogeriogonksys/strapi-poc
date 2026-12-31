@@ -23,6 +23,9 @@ const solutionsHref = withLocale('/#solucoes', locale);
 const contactsHref = withLocale('/#contactos', locale);
 const toPtHref = switchLocaleInUrl(Astro.url, 'pt');
 const toEnHref = switchLocaleInUrl(Astro.url, 'en');
+const privacyPolicyHref = isEnglish ? '/en/privacy-policy' : '/politica-privacidade';
+const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
 ---
 
 <!doctype html>
@@ -91,6 +94,41 @@ const toEnHref = switchLocaleInUrl(Astro.url, 'en');
     <main>
       <slot />
     </main>
+    {showConsentOnPage && (
+      <div
+        id="consent-modal"
+        class="consent-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="consent-modal-title"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="consent-card">
+          <h2 id="consent-modal-title">
+            {isEnglish ? 'Privacy and Cookies' : 'Privacidade e Cookies'}
+          </h2>
+          <p>
+            {isEnglish
+              ? 'We use cookies and process personal data in compliance with GDPR to improve your browsing experience and service quality.'
+              : 'Utilizamos cookies e tratamos dados pessoais em conformidade com o RGPD para melhorar a sua experiência de navegação e a qualidade do serviço.'}
+          </p>
+          <p class="consent-note">
+            {isEnglish
+              ? 'To continue browsing, you must accept this policy.'
+              : 'Para continuar a navegar, é necessário aceitar esta política.'}
+          </p>
+          <div class="consent-actions">
+            <a class="btn btn-secondary" href={privacyPolicyHref}>
+              {isEnglish ? 'View policy' : 'Ver política'}
+            </a>
+            <button id="consent-accept" class="btn" type="button">
+              {isEnglish ? 'Accept and continue' : 'Aceitar e continuar'}
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
     <footer class="footer">
       <div class="container">
         <div class="footer-top">
@@ -140,6 +178,76 @@ const toEnHref = switchLocaleInUrl(Astro.url, 'en');
       </div>
     </footer>
     <script is:inline>
+      const consentModal = document.getElementById('consent-modal');
+      const consentAccept = document.getElementById('consent-accept');
+      const consentKey = 'gonksys-consent-v1';
+      const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+      const shouldHandleConsent = currentPath === '/' || currentPath === '/en';
+
+      const showConsent = () => {
+        if (!consentModal) return;
+        consentModal.hidden = false;
+        consentModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('consent-open');
+      };
+
+      const hideConsent = () => {
+        if (!consentModal) return;
+        consentModal.hidden = true;
+        consentModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('consent-open');
+      };
+
+      const readConsentValue = () => {
+        try {
+          return localStorage.getItem(consentKey) || sessionStorage.getItem(consentKey);
+        } catch (error) {
+          console.error('Consent storage read failed', error);
+          return null;
+        }
+      };
+
+      const writeConsentValue = () => {
+        try {
+          localStorage.setItem(consentKey, 'accepted');
+        } catch (error) {
+          console.error('Consent localStorage write failed', error);
+        }
+
+        try {
+          sessionStorage.setItem(consentKey, 'accepted');
+        } catch (error) {
+          console.error('Consent sessionStorage write failed', error);
+        }
+      };
+
+      const acceptConsent = () => {
+        writeConsentValue();
+        hideConsent();
+        consentModal?.remove();
+      };
+
+      let consentValue = null;
+      try {
+        consentValue = readConsentValue();
+      } catch (error) {
+        console.error('Consent storage read failed', error);
+      }
+
+      if (shouldHandleConsent) {
+        if (consentValue === 'accepted') {
+          hideConsent();
+        } else {
+          showConsent();
+        }
+      } else {
+        hideConsent();
+      }
+
+      if (shouldHandleConsent && consentAccept) {
+        consentAccept.addEventListener('click', acceptConsent);
+      }
+
       const themeToggle = document.getElementById('theme-toggle');
       if (themeToggle) {
         themeToggle.addEventListener('click', () => {
