@@ -2,6 +2,16 @@ export const SUPPORTED_LOCALES = ['pt', 'en'] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
+export function slugify(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export function getLocaleFromUrl(url: URL): Locale {
   if (url.pathname === '/en' || url.pathname.startsWith('/en/')) {
     return 'en';

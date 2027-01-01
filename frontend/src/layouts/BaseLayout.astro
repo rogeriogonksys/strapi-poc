@@ -34,8 +34,12 @@ const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ff6a00" />
     <title>{title}</title>
     <script is:inline>
       const savedTheme = localStorage.getItem('gonksys-theme');
@@ -133,6 +137,15 @@ const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand-block">
+            <img
+              src="/icon-192.png"
+              alt="GONKSYS"
+              class="footer-brand-icon"
+              width="48"
+              height="48"
+              loading="lazy"
+              decoding="async"
+            />
             <p class="footer-commitment">OUR COMMITMENT, YOUR TRUST</p>
             <div class="footer-social" aria-label={isEnglish ? 'Social media' : 'Redes sociais'}>
               <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>

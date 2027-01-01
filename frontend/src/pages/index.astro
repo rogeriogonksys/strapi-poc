@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getLocaleFromUrl, withLocale } from '../lib/i18n';
+import { getLocaleFromUrl, slugify, withLocale } from '../lib/i18n';
 import {
   fetchStrapi,
   normalizeCollection,
@@ -34,7 +34,7 @@ type Homepage = {
   partnersTitle?: string;
 };
 
-type Service = { name: string; slug: string; description?: string };
+type Service = { name: string; slug?: string; description?: string };
 type Career = { title: string; slug: string; location?: string; description?: string };
 type Article = { title: string; description: string; image?: { url?: string } };
 type Solution = { title: string; description: string; tagline?: string };
@@ -199,24 +199,38 @@ const newsHref = withLocale('/noticias', locale);
         <h2>{homepage?.servicesTitle || (isEnglish ? 'Services' : 'Serviços')}</h2>
       </div>
       <div class="grid">
-        {services.map((service) => (
-          <article class="card">
-            <h3>{service.name}</h3>
-            <p>
-              {service.description ||
-                (isEnglish
-                  ? 'Specialized service to accelerate outcomes.'
-                  : 'Serviço especializado para acelerar resultados.')}
-            </p>
-            {service.slug && (
-              <p style="margin-top: 0.7rem;">
-                <a class="btn" href={withLocale(`/servicos/${service.slug}`, locale)}>
-                  {isEnglish ? 'View service' : 'Ver serviço'}
-                </a>
+        {services.map((service) => {
+          const serviceSlug = service.slug || slugify(service.name);
+          const isProject =
+            serviceSlug === 'projeto' ||
+            serviceSlug === 'projects' ||
+            /^(projeto|project|projects)$/i.test(service.name);
+
+          return (
+            <article class="card">
+              <h3>{service.name}</h3>
+              <p>
+                {service.description ||
+                  (isEnglish
+                    ? 'Specialized service to accelerate outcomes.'
+                    : 'Serviço especializado para acelerar resultados.')}
               </p>
-            )}
-          </article>
-        ))}
+              {serviceSlug && (
+                <p style="margin-top: 0.7rem;">
+                  <a class="btn" href={withLocale(`/servicos/${serviceSlug}`, locale)}>
+                    {isProject
+                      ? isEnglish
+                        ? 'View projects'
+                        : 'Ver projetos'
+                      : isEnglish
+                        ? 'View service'
+                        : 'Ver serviço'}
+                  </a>
+                </p>
+              )}
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>

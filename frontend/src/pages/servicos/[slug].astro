@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getLocaleFromUrl, withLocale } from '../../lib/i18n';
+import { getLocaleFromUrl, slugify, withLocale } from '../../lib/i18n';
 import { fetchStrapi, normalizeSingle } from '../../lib/strapi';
 
-export async function getStaticPaths() {
-  const response = await fetchStrapi<{ data: Array<{ slug?: string } | { attributes: { slug?: string } }> }>(
+export async function getStaticPaths(localeOrContext: 'pt' | 'en' | { locale?: 'pt' | 'en' } = 'pt') {
+  const locale =
+    typeof localeOrContext === 'string'
+      ? localeOrContext
+      : localeOrContext.locale || 'pt';
+
+  const response = await fetchStrapi<{ data: Array<{ slug?: string; name?: string } | { attributes: { slug?: string; name?: string } }> }>(
     '/api/services',
     {
+      locale,
       'pagination[limit]': 100,
     },
   );
@@ -15,7 +21,13 @@ export async function getStaticPaths() {
     'attributes' in item && item.attributes ? item.attributes : item,
   );
 
-  const slugs = [...new Set(items.map((item) => item.slug).filter(Boolean))] as string[];
+  const slugs = [
+    ...new Set(
+      items
+        .map((item) => item.slug || (item.name ? slugify(item.name) : ''))
+        .filter(Boolean),
+    ),
+  ] as string[];
 
   return slugs.map((item) => ({
     params: { slug: item },
@@ -38,15 +50,30 @@ if (!slug) {
   throw new Error(isEnglish ? 'Missing slug in service route.' : 'Slug em falta na rota de serviço.');
 }
 
-const serviceRaw = await fetchStrapi<{ data: Service | { attributes: Service } | null }>(
-  '/api/services',
-  {
+let serviceRaw: { data: Service | { attributes: Service } | Array<Service | { attributes: Service }> | null } =
+  await fetchStrapi<{ data: Service | { attributes: Service } | Array<Service | { attributes: Service }> | null }>('/api/services', {
     'filters[slug][$eq]': slug,
     locale,
     'pagination[limit]': 1,
     populate: '*',
-  },
-);
+  });
+
+if (Array.isArray(serviceRaw.data) && serviceRaw.data.length === 0) {
+  const localizedServices = await fetchStrapi<{
+    data: Array<Service | { attributes: Service }>;
+  }>('/api/services', {
+    locale,
+    'pagination[limit]': 100,
+    populate: '*',
+  });
+
+  serviceRaw = {
+    data:
+      localizedServices.data
+        .map((item) => ('attributes' in item && item.attributes ? item.attributes : item))
+        .find((item) => slugify(item.name) === slug) ?? null,
+  };
+}
 
 const service = normalizeSingle<Service>({
   data: Array.isArray((serviceRaw as { data: unknown }).data)

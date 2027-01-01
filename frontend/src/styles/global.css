@@ -622,6 +622,12 @@ html[data-theme='dark'] .brand-logo-white {
   min-width: 240px;
 }
 
+.footer-brand-icon {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+
 .footer-commitment {
   margin: 0;
   max-width: 20ch;
