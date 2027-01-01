@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getLocaleFromUrl, withLocale } from '../lib/i18n';
+import { getLocaleFromUrl, slugify, withLocale } from '../lib/i18n';
 import { fetchStrapi, normalizeCollection } from '../lib/strapi';
 
 type Career = {
   title: string;
-  slug: string;
+  slug?: string;
   location?: string;
   description?: string;
 };
@@ -35,29 +35,33 @@ const careers = normalizeCollection<Career>(
           : 'Procuramos talento para criar soluções de segurança e cloud com impacto real.'}
       </p>
       <div class="careers-list" role="list">
-        {careers.map((career) => (
-          <details class="career-item" role="listitem">
-            <summary class="career-summary">
-              <span class="career-summary-main">
-                <strong>{career.title}</strong>
-                <small>{career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}</small>
-              </span>
-              <span class="career-toggle" aria-hidden="true">
-                <span class="career-toggle-icon"></span>
-              </span>
-            </summary>
-            <div class="career-details">
-              <p>{career.description || (isEnglish ? 'Check role details.' : 'Consulta os detalhes da vaga.')}</p>
-              {career.slug && (
-                <p>
-                  <a class="btn" href={withLocale(`/carreiras/${career.slug}`, locale)}>
-                    {isEnglish ? 'See more' : 'Ver mais'}
-                  </a>
-                </p>
-              )}
-            </div>
-          </details>
-        ))}
+        {careers.map((career) => {
+          const careerSlug = career.slug || slugify(career.title);
+
+          return (
+            <details class="career-item" role="listitem">
+              <summary class="career-summary">
+                <span class="career-summary-main">
+                  <strong>{career.title}</strong>
+                  <small>{career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}</small>
+                </span>
+                <span class="career-toggle" aria-hidden="true">
+                  <span class="career-toggle-icon"></span>
+                </span>
+              </summary>
+              <div class="career-details">
+                <p>{career.description || (isEnglish ? 'Check role details.' : 'Consulta os detalhes da vaga.')}</p>
+                {careerSlug && (
+                  <p>
+                    <a class="btn" href={withLocale(`/carreiras/${careerSlug}`, locale)}>
+                      {isEnglish ? 'See more' : 'Ver mais'}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </details>
+          );
+        })}
       </div>
     </div>
   </section>

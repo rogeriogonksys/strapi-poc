@@ -35,7 +35,7 @@ type Homepage = {
 };
 
 type Service = { name: string; slug?: string; description?: string };
-type Career = { title: string; slug: string; location?: string; description?: string };
+type Career = { title: string; slug?: string; location?: string; description?: string };
 type Article = { title: string; description: string; image?: { url?: string } };
 type Solution = { title: string; description: string; tagline?: string };
 type Partner = { name: string; website?: string; logo?: { url?: string } };
@@ -303,34 +303,38 @@ const newsHref = withLocale('/noticias', locale);
         {homepage?.careersIntro || (isEnglish ? 'Join the GONKSYS team.' : 'Junta-te à equipa GONKSYS.')}
       </p>
       <div class="careers-list" role="list">
-        {careers.map((career) => (
-          <details class="career-item" role="listitem">
-            <summary class="career-summary">
-              <span class="career-summary-main">
-                <strong>{career.title}</strong>
-                <small>{career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}</small>
-              </span>
-              <span class="career-toggle" aria-hidden="true">
-                <span class="career-toggle-icon"></span>
-              </span>
-            </summary>
-            <div class="career-details">
-              <p>
-                {career.description ||
-                  (isEnglish
-                    ? 'Check the details of this opportunity.'
-                    : 'Consulta os detalhes desta oportunidade.')}
-              </p>
-              {career.slug && (
+        {careers.map((career) => {
+          const careerSlug = career.slug || slugify(career.title);
+
+          return (
+            <details class="career-item" role="listitem">
+              <summary class="career-summary">
+                <span class="career-summary-main">
+                  <strong>{career.title}</strong>
+                  <small>{career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}</small>
+                </span>
+                <span class="career-toggle" aria-hidden="true">
+                  <span class="career-toggle-icon"></span>
+                </span>
+              </summary>
+              <div class="career-details">
                 <p>
-                  <a class="btn" href={withLocale(`/carreiras/${career.slug}`, locale)}>
-                    {isEnglish ? 'See more' : 'Ver mais'}
-                  </a>
+                  {career.description ||
+                    (isEnglish
+                      ? 'Check the details of this opportunity.'
+                      : 'Consulta os detalhes desta oportunidade.')}
                 </p>
-              )}
-            </div>
-          </details>
-        ))}
+                {careerSlug && (
+                  <p>
+                    <a class="btn" href={withLocale(`/carreiras/${careerSlug}`, locale)}>
+                      {isEnglish ? 'See more' : 'Ver mais'}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </details>
+          );
+        })}
       </div>
     </div>
   </section>
