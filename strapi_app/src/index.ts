@@ -1,6 +1,8 @@
 import type { Core } from '@strapi/strapi';
+import { seedUpMotionContent } from './seed/upmotion';
 
 const publicActions = [
+  // GONKSYS
   'api::article.article.find',
   'api::article.article.findOne',
   'api::solution.solution.find',
@@ -12,7 +14,23 @@ const publicActions = [
   'api::career.career.findOne',
   'api::homepage.homepage.find',
   'api::partner.partner.find',
-  'api::partner.partner.findOne'
+  'api::partner.partner.findOne',
+
+  // Up Motion (upmotion.pt)
+  'api::upmotion-homepage.upmotion-homepage.find',
+  'api::upmotion-about.upmotion-about.find',
+  'api::upmotion-site-setting.upmotion-site-setting.find',
+  'api::upmotion-service.upmotion-service.find',
+  'api::upmotion-service.upmotion-service.findOne',
+  'api::upmotion-project.upmotion-project.find',
+  'api::upmotion-project.upmotion-project.findOne',
+  'api::upmotion-post.upmotion-post.find',
+  'api::upmotion-post.upmotion-post.findOne',
+  'api::upmotion-career.upmotion-career.find',
+  'api::upmotion-career.upmotion-career.findOne',
+  'api::upmotion-page.upmotion-page.find',
+  'api::upmotion-page.upmotion-page.findOne',
+  'api::upmotion-contact.upmotion-contact.create',
 ];
 
 const requiredLocales = [
@@ -72,5 +90,6 @@ export default {
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await ensureSupportedLocales(strapi);
     await ensurePublicPermissions(strapi);
+    await seedUpMotionContent(strapi);
   }
 };

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  fetchStrapi,
+  formatDatePt,
+  markdownToHtml,
+  normalizeCollection,
+  resolveMediaAssetUrl,
+} from '../../lib/strapi';
+import type { UpMotionPost } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const raw = await fetchStrapi<{ data: UpMotionPost[] }>('/api/upmotion-posts', {
+    locale: 'pt',
+    'pagination[pageSize]': 100,
+  });
+  return normalizeCollection<UpMotionPost>(raw)
+    .filter((p) => Boolean(p.slug))
+    .map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const raw = await fetchStrapi<{ data: UpMotionPost[] }>('/api/upmotion-posts', {
+  'filters[slug][$eq]': slug,
+  locale: 'pt',
+  populate: '*',
+});
+const post = normalizeCollection<UpMotionPost>(raw)[0];
+if (!post) return Astro.redirect('/blog');
+
+const cover = resolveMediaAssetUrl(post.coverImage);
+const bodyHtml = markdownToHtml(post.content);
+---
+
+<BaseLayout title={post.seoTitle || `${post.title} | Up Motion`} description={post.seoDescription}>
+  <section class="hero" style="padding: 4rem 0 3rem;">
+    <div class="container">
+      <a href="/blog" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">← Voltar ao Blog</a>
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin: 1.1rem 0 0.75rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-soft);">
+        {post.category && <span class="tag">{post.category}</span>}
+        {post.publishedDate && <span>{formatDatePt(post.publishedDate)}</span>}
+      </div>
+      <h1 style="max-width: 24ch;">{post.title}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {cover && (
+        <div style="max-width: 780px; margin-bottom: 2.25rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);">
+          <img src={cover} alt={post.title} />
+        </div>
+      )}
+      <article class="prose" set:html={bodyHtml} />
+      <div style="margin-top: 2.75rem;">
+        <a href="/blog" class="btn btn-outline btn-sm">← Ver todos os artigos</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

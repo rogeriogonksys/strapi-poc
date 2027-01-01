@@ -11,7 +11,7 @@ export default {
     },
     head: {
       favicon: gonksysIcon,
-      title: 'GONKSYS CMS',
+      title: 'GONKSYS & Up Motion CMS',
     },
     theme: {
       light: {

@@ -1,0 +1,951 @@
+{
+  "homepage": {
+    "pt": {
+      "heroTitle": "Olhamos para o Futuro",
+      "heroSubtitle": "Concentramo-nos nas áreas de transformação digital, disponibilizando serviços de consultoria, desenvolvimento e fornecimento das soluções tecnológicas mais avançadas e atuais como Internet das Coisas (IoT), Big Data/Analytics e Mobilidade.",
+      "digitalTransformationTitle": "Transformação Digital",
+      "digitalTransformationDescription": "A transformação digital é um assunto muito relevante e necessário para as empresas atualmente.",
+      "digitalTransformationCtaLabel": "Ver mais",
+      "digitalTransformationCtaHref": "/transformacao-digital",
+      "whatWeDoTitle": "O que fazemos",
+      "projectsTitle": "Projetos",
+      "newsTitle": "Notícias",
+      "blogTitle": "Blog",
+      "careersTitle": "Carreiras",
+      "careersIntro": "Junta-te a uma equipa versátil, dinâmica e especializada no desenvolvimento de soluções para a transformação digital.",
+      "seoTitle": "Up Motion - Serviços e soluções de TI",
+      "seoDescription": "A Up Motion é uma empresa direcionada para o futuro, especializada na área de Sistemas e Tecnologias de Informação."
+    },
+    "en": {
+      "heroTitle": "Looking Ahead to the Future",
+      "heroSubtitle": "We focus on digital transformation areas, providing consulting, development, and delivery of advanced technology solutions including Internet of Things (IoT), Big Data/Analytics, and Mobility.",
+      "digitalTransformationTitle": "Digital Transformation",
+      "digitalTransformationDescription": "Digital transformation is a critical and essential priority for modern businesses.",
+      "digitalTransformationCtaLabel": "Learn more",
+      "digitalTransformationCtaHref": "/en/digital-transformation",
+      "whatWeDoTitle": "What We Do",
+      "projectsTitle": "Projects",
+      "newsTitle": "News",
+      "blogTitle": "Blog",
+      "careersTitle": "Careers",
+      "careersIntro": "Join a versatile, dynamic team specialized in developing solutions for digital transformation.",
+      "seoTitle": "Up Motion - IT Services and Solutions",
+      "seoDescription": "Up Motion is a future-oriented company specialized in Information Systems and Technologies."
+    }
+  },
+  "about": {
+    "pt": {
+      "title": "Sobre nós",
+      "foundedLabel": "Nasceu em",
+      "foundedYear": "2018",
+      "brandLabel": "up_motion",
+      "summary": "A up_motion é uma empresa que se dedica à investigação e desenvolvimento de software e soluções, integrando Sistemas e Tecnologias da Informação.",
+      "content": "A up_motion é uma empresa que se dedica à investigação e desenvolvimento de software e soluções, integrando Sistemas e Tecnologias da Informação.\n\nO seu portfólio de Serviços e Soluções de IT inclui áreas como Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas.\n\nCom anos de experiência na integração de soluções tecnológicas em vários setores de atividade, como Saúde, Indústria, Transportes, Banca e Serviços, a up_motion surge numa época em que a proximidade com os clientes e a necessidade de soluções para a 3.ª Plataforma de IT se tornaram imperativas.\n\nCom uma equipa versátil, dinâmica e eficiente, a up_motion é especializada no desenvolvimento de soluções para a transformação digital, criando valor para os seus clientes e parceiros através de soluções inovadoras.",
+      "sectors": [
+        {
+          "title": "Saúde",
+          "description": "Integração de sistemas críticos, segurança eletrónica e infraestruturas de alta disponibilidade."
+        },
+        {
+          "title": "Indústria",
+          "description": "Projetos de Fábrica do Futuro, IoT industrial, conectividade e cibersegurança OT/IT."
+        },
+        {
+          "title": "Transportes",
+          "description": "Soluções de mobilidade inteligente, telemetria e gestão de dados em tempo real."
+        },
+        {
+          "title": "Banca",
+          "description": "Proteção de dados, ciber-resiliência e arquiteturas seguras de comunicações."
+        },
+        {
+          "title": "Serviços",
+          "description": "Cloud, mobilidade empresarial, comunicações unificadas e transformação digital."
+        }
+      ],
+      "seoTitle": "Sobre nós - Up Motion",
+      "seoDescription": "Conheça a up_motion, empresa especializada em investigação, desenvolvimento de software e integração de Sistemas e Tecnologias da Informação."
+    },
+    "en": {
+      "title": "About Us",
+      "foundedLabel": "Founded in",
+      "foundedYear": "2018",
+      "brandLabel": "up_motion",
+      "summary": "up_motion is dedicated to research and development of software and IT solutions, integrating Information Systems and Technologies.",
+      "content": "up_motion is dedicated to research and development of software and technology solutions, integrating Information Systems and Technologies.\n\nIts IT Services and Solutions portfolio spans Data Security and Protection, Data Center, Networking, Wi-Fi, and Unified Communications.\n\nWith years of experience integrating technology across Healthcare, Industry, Transport, Banking, and Services, up_motion combines proximity to clients with innovative solutions for the 3rd IT Platform and digital transformation.",
+      "sectors": [
+        {
+          "title": "Healthcare",
+          "description": "Critical systems integration, electronic security, and high-availability infrastructure."
+        },
+        {
+          "title": "Industry",
+          "description": "Factory of the Future projects, Industrial IoT, connectivity, and OT/IT cybersecurity."
+        },
+        {
+          "title": "Transport",
+          "description": "Smart mobility solutions, telemetry, and real-time data management."
+        },
+        {
+          "title": "Banking",
+          "description": "Data protection, cyber resilience, and secure communications architectures."
+        },
+        {
+          "title": "Services",
+          "description": "Cloud, enterprise mobility, unified communications, and digital transformation."
+        }
+      ],
+      "seoTitle": "About Us - Up Motion",
+      "seoDescription": "Learn about up_motion, specialized in software R&D and Information Systems and Technologies integration."
+    }
+  },
+  "siteSettings": {
+    "pt": {
+      "siteName": "Up Motion",
+      "domain": "upmotion.pt",
+      "tagline": "Juntos, olhamos para o futuro",
+      "phone": "+351 919 998 700",
+      "email": "geral@upmotion.pt",
+      "address": "Porto / Viseu / Lisboa, Portugal",
+      "linkedinUrl": "https://www.linkedin.com/company/up-motion-lda/",
+      "contactHeadline": "Desenvolvemos um futuro digital",
+      "contactSubtitle": "Contacta-nos.",
+      "servicesOverviewTitle": "Serviços",
+      "servicesOverviewDescription": "A up_motion fornece serviços nas áreas de Cibersegurança, Data Center, Networking / Wi-fi e comunicações unificadas que tornam os processos mais transparentes e seguros, simplifica e protege informações confidenciais, oferecendo conforto e segurança para as empresas, clientes e fornecedores.",
+      "copyrightText": "© up_motion. Todos os direitos reservados.",
+      "headerLinks": [
+        {
+          "label": "Sobre nós",
+          "url": "/sobre-nos",
+          "openInNewTab": false
+        },
+        {
+          "label": "O que fazemos",
+          "url": "/o-que-fazemos",
+          "openInNewTab": false
+        },
+        {
+          "label": "Carreiras",
+          "url": "/carreiras",
+          "openInNewTab": false
+        },
+        {
+          "label": "Contactos",
+          "url": "/contactos",
+          "openInNewTab": false
+        }
+      ],
+      "footerGeneralLinks": [
+        {
+          "label": "Sobre nós",
+          "url": "/sobre-nos",
+          "openInNewTab": false
+        },
+        {
+          "label": "Contactos",
+          "url": "/contactos",
+          "openInNewTab": false
+        },
+        {
+          "label": "Política de Privacidade",
+          "url": "/politica-de-privacidade",
+          "openInNewTab": false
+        },
+        {
+          "label": "Cookie Notice",
+          "url": "/cookie-notice",
+          "openInNewTab": false
+        }
+      ],
+      "footerMenuLinks": [
+        {
+          "label": "IoT",
+          "url": "/iot",
+          "openInNewTab": false
+        },
+        {
+          "label": "Big Data / Analytics",
+          "url": "/big-data-analytics",
+          "openInNewTab": false
+        },
+        {
+          "label": "Mobilidade",
+          "url": "/mobilidade",
+          "openInNewTab": false
+        },
+        {
+          "label": "Sistemas de Segurança Eletrónica",
+          "url": "/sistemas-de-seguranca-eletronica",
+          "openInNewTab": false
+        }
+      ]
+    },
+    "en": {
+      "siteName": "Up Motion",
+      "domain": "upmotion.pt",
+      "tagline": "Together, we look to the future",
+      "phone": "+351 919 998 700",
+      "email": "geral@upmotion.pt",
+      "address": "Porto / Viseu / Lisbon, Portugal",
+      "linkedinUrl": "https://www.linkedin.com/company/up-motion-lda/",
+      "contactHeadline": "We build a digital future",
+      "contactSubtitle": "Contact us.",
+      "servicesOverviewTitle": "Services",
+      "servicesOverviewDescription": "up_motion delivers services in Cybersecurity, Data Center, Networking / Wi-Fi, and Unified Communications that make processes more transparent and secure, protecting confidential information for companies, clients, and suppliers.",
+      "copyrightText": "© up_motion. All rights reserved.",
+      "headerLinks": [
+        {
+          "label": "About Us",
+          "url": "/en/about-us",
+          "openInNewTab": false
+        },
+        {
+          "label": "What We Do",
+          "url": "/en/what-we-do",
+          "openInNewTab": false
+        },
+        {
+          "label": "Careers",
+          "url": "/en/careers",
+          "openInNewTab": false
+        },
+        {
+          "label": "Contacts",
+          "url": "/en/contacts",
+          "openInNewTab": false
+        }
+      ],
+      "footerGeneralLinks": [
+        {
+          "label": "About Us",
+          "url": "/en/about-us",
+          "openInNewTab": false
+        },
+        {
+          "label": "Contacts",
+          "url": "/en/contacts",
+          "openInNewTab": false
+        },
+        {
+          "label": "Privacy Policy",
+          "url": "/en/privacy-policy",
+          "openInNewTab": false
+        },
+        {
+          "label": "Cookie Notice",
+          "url": "/en/cookie-notice",
+          "openInNewTab": false
+        }
+      ],
+      "footerMenuLinks": [
+        {
+          "label": "IoT",
+          "url": "/en/iot",
+          "openInNewTab": false
+        },
+        {
+          "label": "Big Data / Analytics",
+          "url": "/en/big-data-analytics",
+          "openInNewTab": false
+        },
+        {
+          "label": "Mobility",
+          "url": "/en/mobility",
+          "openInNewTab": false
+        },
+        {
+          "label": "Electronic Security Systems",
+          "url": "/en/electronic-security-systems",
+          "openInNewTab": false
+        }
+      ]
+    }
+  },
+  "services": [
+    {
+      "priority": 1,
+      "title": "IoT - Internet das coisas",
+      "slug": "iot",
+      "shortDescription": "A conexão digital de objetos do dia a dia com a internet, transformando-os em fornecedores de serviços e dados em tempo real.",
+      "content": "## IoT - Internet das coisas\n\nA Internet das Coisas é uma tecnologia que tem revolucionado a área de IT nos últimos anos. Refere-se à ligação de dispositivos físicos à internet, permitindo que comuniquem entre si e com outros sistemas, reunindo e transmitindo dados em tempo real.\n\nUm dos principais benefícios da IoT é a automatização. Ao recolher e analisar dados em tempo real, é possível automatizar processos e apoiar a tomada de decisões. Isto resulta, frequentemente, em maior eficiência e redução de custos.\n\nAlém disso, a IoT oferece vantagens significativas na área da saúde. Permite o monitoramento remoto de utentes e garante acesso a informações precisas de forma imediata. Consequentemente, profissionais de saúde podem agir de forma mais rápida e informada.\n\nNo entanto, a IoT apresenta também desafios, especialmente no que toca à segurança e à privacidade dos dados. Com tantos dispositivos ligados à internet, a proteção contra ataques torna-se mais complexa. Ademais, a recolha e armazenamento de dados pessoais podem colocar em risco a privacidade dos utilizadores.\n\nÉ importante salientar que a IoT continua em evolução. Novas tecnologias e aplicações surgem todos os dias. Por isso, empresas e profissionais da área da tecnologia devem manter-se atualizados e preparados para se adaptar rapidamente às mudanças.",
+      "highlightsTitle": "Benefícios principais",
+      "highlights": [
+        {
+          "title": "Automatização em tempo real",
+          "description": "Recolha e análise contínua de dados de sensores e dispositivos ligados."
+        },
+        {
+          "title": "Eficiência operacional",
+          "description": "Otimização de processos industriais, logísticos e de serviços."
+        },
+        {
+          "title": "Segurança e privacidade",
+          "description": "Arquiteturas preparadas para proteger dispositivos e dados contra ciberameaças."
+        }
+      ],
+      "featuredOnHome": true,
+      "imageUrl": "https://upmotion.pt/wp-content/uploads/2023/07/IoT.png",
+      "seoTitle": "IoT - Internet das coisas | Up Motion",
+      "seoDescription": "Soluções de Internet das Coisas (IoT) para automatização, recolha de dados em tempo real e transformação digital."
+    },
+    {
+      "priority": 2,
+      "title": "Big Data / Analytics",
+      "slug": "big-data-analytics",
+      "shortDescription": "Processamento distribuído, análise avançada e visualização de grandes volumes de informação para decisões mais informadas.",
+      "content": "## Big Data / Analytics\n\nBig Data Analytics é uma área das tecnologias de informação que analisa grandes volumes de dados com recurso a técnicas e ferramentas avançadas. O seu objetivo principal consiste em transformar dados brutos em informação útil, permitindo apoiar decisões de negócio mais conscientes e sustentadas.\n\nAtualmente, o volume e a diversidade de dados aumentam de forma contínua. Por exemplo, as redes sociais, os sistemas empresariais e os sensores de IoT geram informação a um ritmo elevado. Por isso, as organizações precisam de analisar estes dados de forma eficiente para melhorar processos, serviços e resultados.\n\nPara responder a este desafio, existem várias ferramentas e tecnologias de big data. Estas soluções permitem processar grandes quantidades de informação de forma distribuída e paralela, recorrendo a clusters de servidores. Assim, as empresas ganham escala, rapidez e fiabilidade na análise dos dados.\n\nAlém disso, a visualização de dados assume um papel essencial. Através de gráficos e representações visuais, os dados tornam-se mais claros e fáceis de interpretar. Deste modo, os decisores compreendem melhor a informação e conseguem agir com maior confiança.\n\nEm resultado, a análise de big data aplica-se a múltiplos setores, como a banca, a saúde ou o marketing. Entre as utilizações mais comuns destacam-se a deteção de fraudes, a personalização de conteúdos e a previsão da procura. Em suma, o big data cria valor quando transforma informação em conhecimento acionável.",
+      "highlightsTitle": "Aplicações e valor",
+      "highlights": [
+        {
+          "title": "Processamento distribuído",
+          "description": "Escala, rapidez e fiabilidade na análise de grandes volumes de dados."
+        },
+        {
+          "title": "Visualização de dados",
+          "description": "Dashboards e indicadores claros para apoiar os decisores."
+        },
+        {
+          "title": "Conhecimento acionável",
+          "description": "Deteção de fraudes, personalização de serviços e previsão da procura."
+        }
+      ],
+      "featuredOnHome": true,
+      "imageUrl": "https://upmotion.pt/wp-content/uploads/2023/07/Analytics.png",
+      "seoTitle": "Big Data / Analytics | Up Motion",
+      "seoDescription": "Soluções de Big Data e Analytics para transformar informação em conhecimento acionável."
+    },
+    {
+      "priority": 3,
+      "title": "Mobilidade",
+      "slug": "mobilidade",
+      "shortDescription": "Melhore a sua produtividade ao utilizar recursos de computação na cloud para trabalhar em diferentes locais com ambientes mais colaborativos.",
+      "content": "## Mobilidade\n\nA mobilidade na área de tecnologia de informação permite trabalhar em qualquer lugar, a qualquer momento. Com tecnologias de computação na Cloud, é possível aceder remotamente a informações e aplicações. Esta capacidade é cada vez mais relevante, pois muitas empresas adotam o trabalho remoto para aumentar a produtividade e a flexibilidade dos colaboradores.\n\nOs recursos de Cloud permitem aceder a aplicações e dados em qualquer dispositivo, incluindo smartphones, tablets, laptops e desktops. Assim, é possível trabalhar em casa, num café ou num hotel, sem estar presente no escritório.\n\nA Cloud também favorece ambientes de trabalho colaborativos. As equipas podem trabalhar em conjunto em tempo real, independentemente da localização geográfica.\n\nAlém disso, a mobilidade traz benefícios para as empresas. Reduz custos operacionais, elimina a necessidade de grandes infraestruturas de IT locais e garante que os dados fiquem seguros em servidores remotos, com backup constante das informações.",
+      "highlightsTitle": "Vantagens da Mobilidade Cloud",
+      "highlights": [
+        {
+          "title": "Acesso em qualquer lugar",
+          "description": "Acesso seguro a aplicações e dados a partir de smartphones, tablets, laptops e desktops."
+        },
+        {
+          "title": "Colaboração em tempo real",
+          "description": "Equipas ligadas independentemente da localização geográfica."
+        },
+        {
+          "title": "Redução de custos e segurança",
+          "description": "Menor dependência de infraestruturas locais com backup contínuo e dados protegidos."
+        }
+      ],
+      "featuredOnHome": true,
+      "imageUrl": "https://upmotion.pt/wp-content/uploads/2023/07/Logo-Mobilidade.png",
+      "seoTitle": "Mobilidade | Up Motion",
+      "seoDescription": "Soluções de mobilidade empresarial e computação na cloud para produtividade e colaboração segura."
+    },
+    {
+      "priority": 4,
+      "title": "Sistemas de Segurança Eletrónica",
+      "slug": "sistemas-de-seguranca-eletronica",
+      "shortDescription": "Os Sistemas de Segurança Eletrónica combinam software, hardware e inteligência artificial para proteger pessoas, informações e propriedades.",
+      "content": "## Sistemas de Segurança Eletrónica\n\nAs Soluções TI – Sistemas Segurança Eletrónica são fundamentais para a atividade de qualquer empresa, instituição ou organização. Estes sistemas utilizam princípios eletrónicos, com base em software, hardware e inteligência artificial, para proteger pessoas, informações e propriedades contra ameaças e intrusões.\n\nA UP MOTION conta com uma equipa experiente, certificada e especializada no desenho, implementação e diagnóstico nestas soluções, garantindo soluções completas, inovadoras e ajustadas às necessidades específicas de cada cliente.\n\n#### Soluções\n\n- Sistemas de Controlo de Acessos;\n- Consultoria e Projetos de Segurança Eletrónica;\n- Sistemas Automáticos de Deteção de Incêndio e Intrusão;\n- Plataformas de Software Unificadas;\n- Sistemas Inteligentes de Chamada de Enfermeiros;\n- VideoVigilância, Analítica de vídeo, Intercomunicadores e Video Wall;\n- Sistemas Automáticos de Extinção de Incêndio;",
+      "highlightsTitle": "Soluções",
+      "highlights": [
+        {
+          "title": "Sistemas de Controlo de Acessos",
+          "description": "Gestão segura e auditável de acessos físicos a instalações."
+        },
+        {
+          "title": "Consultoria e Projetos de Segurança Eletrónica",
+          "description": "Desenho, implementação e diagnóstico à medida de cada organização."
+        },
+        {
+          "title": "Sistemas Automáticos de Deteção de Incêndio e Intrusão",
+          "description": "Proteção contínua com deteção precoce e resposta rápida."
+        },
+        {
+          "title": "Plataformas de Software Unificadas",
+          "description": "Gestão centralizada e integrada de todos os subsistemas de segurança."
+        },
+        {
+          "title": "Sistemas Inteligentes de Chamada de Enfermeiros",
+          "description": "Soluções especializadas para unidades de saúde e cuidados continuados."
+        },
+        {
+          "title": "VideoVigilância, Analítica de vídeo, Intercomunicadores e Video Wall",
+          "description": "Monitorização inteligente assistida por analítica de vídeo e IA."
+        },
+        {
+          "title": "Sistemas Automáticos de Extinção de Incêndio",
+          "description": "Sistemas automáticos para proteção de espaços críticos e infraestruturas."
+        }
+      ],
+      "featuredOnHome": true,
+      "imageUrl": "https://upmotion.pt/wp-content/uploads/2026/01/SSE5.png",
+      "seoTitle": "Sistemas de Segurança Eletrónica | Up Motion",
+      "seoDescription": "Soluções completas de Segurança Eletrónica: Controlo de Acessos, Videovigilância, Deteção e Extinção de Incêndio e Plataformas Unificadas."
+    }
+  ],
+  "projects": [
+    {
+      "priority": 1,
+      "title": "A-MoVeR",
+      "slug": "a-mover",
+      "agendaName": "A-MoVeR – Agenda Mobilizadora para o Desenvolvimento de Produtos e Sistemas Inteligentes de Mobilidade Verde",
+      "projectCode": "PRR - Agenda Mobilizadora A-MoVeR",
+      "shortDescription": "Agenda Mobilizadora para o Desenvolvimento de Produtos e Sistemas Inteligentes de Mobilidade Verde na Região de Trás-os-Montes e Alto Douro.",
+      "description": "## Agenda\n\nA-MoVeR – Agenda Mobilizadora para o Desenvolvimento de Produtos e Sistemas Inteligentes de Mobilidade Verde\n\n## Líder do Consórcio\n\nContinental Advanced Antenna, Sociedade Unipessoal, Lda.\n\n#### Descrição da Agenda\n\nA Agenda A-Mover pretende realizar uma alteração substancial no modelo de desenvolvimento industrial na Região de Trás-os-Montes e Alto Douro, através da concretização de um conjunto de investimentos industriais que vão permitir a inserção das empresas participantes em segmentos internacionais com elevado valor acrescentado, através da criação de 3 PPS totalmente inovadores a nível mundial: (1) a Antena Inteligente Vehicle-to-Everything para uma comunicação entre veículos e os demais atores da mobilidade, via soluções modulares para 5G, (2) um novo motociclo elétrico, de elevada autonomia, direcionado à promoção de uma mobilidade urbana cómoda, eficiente e verde e (3) serviços de recolha/gestão seguras de informação em tempo real, que configurarão um acréscimo do valor acrescentado para o cluster automóvel da Região, atentos os conceitos de SmartManufacturing e processos de fabrico avançados numa lógica de “fábrica do futuro” a implementar.\n\nData de início | 01-12-2022\n\nData de conclusão | 30-11-2025\n\nInvestimento | EUR 22.724.245.78\n\n#### Principais Objetivos Estratégicos\n\nOE1. Criação de um novo ecossistema de inovação industrial, em prol do desenvolvimento regional, com foco na indústria automóvel, potenciando a exportação e a escalabilidade a outras indústrias;\n\nOE2. Criação de dois centros de serviços para aplicação na indústria automóvel, entre outras;\n\nOE3. Realização de projetos de I&D fundamentais para a indústria, ao nível da sensorização inteligente, cibersegurança e monitorização;\n\nOE4. Criação de laboratórios de investigação e centros de inovação para a transferência de conhecimento;\n\nOE5. Desenvolvimento de processos e tecnologias de fabricação para Indústrias Inteligentes e Sustentáveis.\n\n#### Workpackages\n\nWP 1 – Tecnologias inteligentes de mobilidade autónoma e conectada\n\nWP 2 – Tecnologias inteligentes de mobilidade verde\n\nWP 3 – Serviços seguros de mobilidade em tempo real\n\nWP 4 – Ecossistema regional de mobilidade inteligente\n\n#### Resultados esperados – Produtos, processos e serviços\n\nPPS1. V2X INTELLIGENT ANTENNA MODULE\n\nPPS2. HIGH AUTONOMY URBAN ELECTRIC MOTORCYCLE\n\nPPS3. NETWORK & SECURITY OPERATIONS CENTER\n\nEntidade beneficiária | UP MOTION, LDA.\n\nInvestimento do Beneficiário | EUR 1.557.554,18",
+      "consortiumLeader": "Continental Advanced Antenna, Sociedade Unipessoal, Lda.",
+      "coPromoters": "Consórcio A-MoVeR (com participação da up_motion)",
+      "region": "Trás-os-Montes e Alto Douro",
+      "startDate": "01-12-2022",
+      "endDate": "30-11-2025",
+      "investment": "EUR 22.724.245,78",
+      "euFunding": "Plano de Recuperação e Resiliência (PRR) / NextGenerationEU",
+      "nationalFunding": "Recuperar Portugal",
+      "objectives": [
+        {
+          "title": "OE1",
+          "description": "Criação de um novo ecossistema de inovação industrial, em prol do desenvolvimento regional, com foco na indústria automóvel, potenciando a exportação e a escalabilidade a outras indústrias"
+        },
+        {
+          "title": "OE2",
+          "description": "Criação de dois centros de serviços para aplicação na indústria automóvel, entre outras"
+        },
+        {
+          "title": "OE3",
+          "description": "Realização de projetos de I&D fundamentais para a indústria, ao nível da sensorização inteligente, cibersegurança e monitorização"
+        },
+        {
+          "title": "OE4",
+          "description": "Criação de laboratórios de investigação e centros de inovação para a transferência de conhecimento"
+        },
+        {
+          "title": "OE5",
+          "description": "Desenvolvimento de processos e tecnologias de fabricação para Indústrias Inteligentes e Sustentáveis."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Agenda",
+          "value": "A-MoVeR – Agenda Mobilizadora para o Desenvolvimento de Produtos e Sistemas Inteligentes de Mobilidade Verde"
+        },
+        {
+          "label": "Líder do Consórcio",
+          "value": "Continental Advanced Antenna, Sociedade Unipessoal, Lda."
+        },
+        {
+          "label": "Data de início",
+          "value": "01-12-2022"
+        },
+        {
+          "label": "Data de conclusão",
+          "value": "30-11-2025"
+        },
+        {
+          "label": "Investimento",
+          "value": "EUR 22.724.245,78"
+        }
+      ],
+      "coverImageUrl": "https://upmotion.pt/wp-content/uploads/elementor/thumbs/recuperar-portugal-logo-03-copia-qhtodpluaaj1zww9yf79lejo4qfe3b94plqhnnrxm6.png",
+      "fundingBannerUrl": "https://upmotion.pt/wp-content/uploads/2024/10/BARRA_LOGOS-02-1024x148.png",
+      "featuredOnHome": true,
+      "seoTitle": "Projeto A-MoVeR | Up Motion",
+      "seoDescription": "A-MoVeR – Agenda Mobilizadora para o Desenvolvimento de Produtos e Sistemas Inteligentes de Mobilidade Verde."
+    },
+    {
+      "priority": 2,
+      "title": "Continental",
+      "slug": "continental",
+      "agendaName": "Continental AA's Factory of the Future",
+      "projectCode": "POCI-01-0247-FEDER-047512",
+      "shortDescription": "Projeto de I&DT Continental FoF focado na criação de conhecimento técnico-científico e novos produtos de alta intensidade tecnológica para a Fábrica do Futuro.",
+      "description": "O projeto de I&DT – 2Continental FoF” – visa a criação de novo conhecimento técnicocientífico que viabilize o desenvolvimento de novos produtos de alta intensidade tecnológica que – integrados – criarão a Fábrica do Futuro da Continental Advanced Antenna, Unipessoal, Lda., dando resposta aos complexos desafios que se perspectivam para a nova geração de veículos do futuro. Este projeto reúne um conjunto de oito copromotores com competências nas áreas consideradas nucleares do projeto, sendo a sua ação conjunta indispensável e crucial para endereçar os desafios tecnológicos subjacentes ao projeto.\n\n- Designação do projeto | Continental AA´s factory of the Future\n\n- Código do projeto | POCI-01-0247-FEDER-047512\n\n- Objetivo principal | Reforçar a investigação, o desenvolvimento tecnológico e a inovação\n\n- Região de intervenção | Norte\n\nEntidades beneficiárias:\n\n- Promotor Líder | Continental Advanced Antenna, Sociedade Unipessoal, Lda.\n\n- Co-Promotores | UNIVERSIDADE DE TRÁS-OS-MONTES E ALTO DOURO; UNIVERSIDADE DO MINHO; NEOCEPTION, UNIPESSOAL LIMITADA; FOLLOW INSPIRATION, S.A.; UP_MOTION, LDA.\n\n- Data de aprovação | 27-07-2021\n\n- Data de início | 01-07-2020\n\n- Data de | Conclusão 01-07-2020\n\n- Custo elegível | 30-06-2023\n\n- Custo total | 10.251.255,37 EUR\n\n- Apoio financeiro da União Europeia | 5 585 644,57 EUR\n\n- Apoio financeiro Público Nacional | N/A",
+      "consortiumLeader": "Continental Advanced Antenna, Sociedade Unipessoal, Lda.",
+      "coPromoters": "UNIVERSIDADE DE TRÁS-OS-MONTES E ALTO DOURO; UNIVERSIDADE DO MINHO; NEOCEPTION, UNIPESSOAL LIMITADA; FOLLOW INSPIRATION, S.A.; UP_MOTION, LDA.",
+      "region": "Norte",
+      "startDate": "01-07-2020",
+      "endDate": "30-06-2023",
+      "investment": "10.251.255,37 EUR",
+      "euFunding": "5.585.644,57 EUR",
+      "nationalFunding": "N/A",
+      "objectives": [
+        {
+          "title": "Objetivo Principal",
+          "description": "Reforçar a investigação, o desenvolvimento tecnológico e a inovação."
+        }
+      ],
+      "metadata": [
+        {
+          "label": "Designação do projeto",
+          "value": "Continental AA's Factory of the Future"
+        },
+        {
+          "label": "Código do projeto",
+          "value": "POCI-01-0247-FEDER-047512"
+        },
+        {
+          "label": "Região de intervenção",
+          "value": "Norte"
+        },
+        {
+          "label": "Data de aprovação",
+          "value": "27-07-2021"
+        },
+        {
+          "label": "Data de início",
+          "value": "01-07-2020"
+        },
+        {
+          "label": "Data de conclusão",
+          "value": "30-06-2023"
+        },
+        {
+          "label": "Custo total",
+          "value": "10.251.255,37 EUR"
+        },
+        {
+          "label": "Apoio financeiro da União Europeia",
+          "value": "5.585.644,57 EUR"
+        }
+      ],
+      "coverImageUrl": "https://upmotion.pt/wp-content/uploads/elementor/thumbs/Continental-q48fxhb8512aca50mdaaawq7h1di3dzeifgrlvgpdw.png",
+      "fundingBannerUrl": "https://upmotion.pt/wp-content/uploads/2023/04/compete2020-WHITE-1024x88.png",
+      "featuredOnHome": true,
+      "seoTitle": "Projeto Continental | Up Motion",
+      "seoDescription": "Projeto I&DT Continental AA's Factory of the Future (POCI-01-0247-FEDER-047512) com co-promoção da up_motion."
+    }
+  ],
+  "careers": [
+    {
+      "priority": 1,
+      "orderNumber": "01",
+      "title": "Engenheiro de Sistemas",
+      "slug": "engenheiro-de-sistemas",
+      "location": "Porto / Viseu",
+      "reference": "UPM-NOC-01.21",
+      "workType": "Tempo Inteiro",
+      "summary": "A up_motion é uma empresa dedicada à investigação e desenvolvimento de software e soluções, com foco em áreas de transformação digital, como a Mobilidade, a Internet das Coisas (IoT) e o Big Data/Analytics. Além disso, atua como integradora de Sistemas e Tecnologias da Informação, disponibilizando um portefólio abrange",
+      "details": "## NOC – ENGENHEIRO DE SUPORTE TÉCNICO – SISTEMAS M/F | PORTO/VISEU\n\n#### (Porto/Viseu – Tempo Inteiro | Ref.ª UPM-NOC-01.21)\n\nA up_motion é uma empresa dedicada à investigação e desenvolvimento de software e soluções, com foco em áreas de transformação digital, como a Mobilidade, a Internet das Coisas (IoT) e o Big Data/Analytics. Além disso, atua como integradora de Sistemas e Tecnologias da Informação, disponibilizando um portefólio abrangente de Serviços e Soluções de IT, nas áreas de Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas.\n\nNo âmbito da sua estratégia de crescimento, a up_motion pretende, portanto, reforçar os seus quadros com profissionais qualificados, procurando o seguinte perfil para NOC – ENGENHEIRO DE SUPORTE TÉCNICO – SISTEMAS.\n\nEsta oportunidade permitirá aos candidatos integrar-se numa equipa dinâmica e contribuir para projetos inovadores, ao mesmo tempo que desenvolvem competências técnicas e profissionais de elevado valor.\n\n#### Função\n\n- Suporte Técnico de primeira linha\n- Acompanhamento dos incidentes assegurando cumprimentos de SLA\n- Contacto com os diferentes Centros de Suportes de fabricantes\n- Contacto com cliente na comunicação dos incidentes\n- Análise de problemas e anomalias\n- Criação de documentação estruturada e relatórios sobre incidentes\n\n#### Perfil Técnico\n\n- Licenciatura e/ou Mestrado em Engenharia Eletrotécnica, Informática, Telecomunicações ou similares;\n- Capacidade de resposta ao diferente Níveis de Serviço (SLA)\n- Experiência prévia em supervisão de sistemas:\n\n- Linux e Windows server;\n- Virtualização Hyper-V e VMWare\n- Exchange\n- Servidores e Storage\n- Bases de dados\n\n- Sólidos conhecimentos em protocolos e soluções de monitorização, alarmística\n- Experiência comprovada com sistemas de ticketing\n- Grande capacidade de comunicação e de resolução de problemas\n- Disponibilidade para trabalhar por turnos;\n\n#### Perfil Pessoal\n\n- Boa capacidade de análise de conteúdos, comunicação, negociação, autonomia, organização e gestão de tempo,\n- Forte orientação para o cliente, trabalho em equipa e objetivos;\n- Domínio da Língua Inglesa,\n- Disponibilidade para deslocações em território nacional;\n- Carta de condução;\n\n#### Oferecemos\n\n- Enquadramento numa empresa baseada nas relações, na inovação, na simplicidade e eficiência;\n- Enquadramento salarial de acordo com a experiência demonstrada;\n- Gestão de Carreira com intervenção em projetos tecnológicos ambiciosos e inovadores;\n- Possibilidade de participar em projetos locais ou internacionais;\n- Plano de Formação adequado;\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-NOC-02.21 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 2,
+      "orderNumber": "02",
+      "title": "Engenheiro de Redes e Segurança",
+      "slug": "engenheiro-de-redes-e-seguranca",
+      "location": "Porto / Viseu",
+      "reference": "UPM-NOC-02.21",
+      "workType": "Tempo Inteiro",
+      "summary": "A Up Motion é uma empresa de investigação e desenvolvimento dedicada à criação de software e soluções tecnológicas inovadoras. Atua, sobretudo, nas áreas da transformação digital, com especial enfoque na Mobilidade, Internet das Coisas (IoT) e Big Data/Analytics. Paralelamente, assume-se como integradora de Sistemas e ",
+      "details": "## NOC – ENGENHEIRO DE SUPORTE TÉCNICO – REDES E SEGURANÇA (M/F) | PORTO/VISEU (S.J.PESQUEIRA)\n\n#### (Porto/Viseu – Tempo Inteiro | Ref.ª UPM-NOC-02.21)\n\nA Up Motion é uma empresa de investigação e desenvolvimento dedicada à criação de software e soluções tecnológicas inovadoras. Atua, sobretudo, nas áreas da transformação digital, com especial enfoque na Mobilidade, Internet das Coisas (IoT) e Big Data/Analytics. Paralelamente, assume-se como integradora de Sistemas e Tecnologias de Informação, disponibilizando um portefólio abrangente de serviços e soluções de IT. Nesse contexto, destaca-se a sua atuação nas áreas de Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas, respondendo de forma consistente às exigências do mercado.\n\nNeste enquadramento e no âmbito da sua estratégia de crescimento sustentado, a UP MOTION pretende reforçar a sua equipa técnica, integrando um profissional com o seguinte perfil: NOC – Engenheiro de Suporte Técnico – Redes e Segurança.\n\n#### Função\n\n- Suporte Técnico de primeira linha\n- Acompanhamento dos incidentes assegurando cumprimentos de SLA\n- Contacto com os diferentes Centros de Suportes de fabricantes\n- Contacto com cliente na comunicação dos incidentes\n- Análise de problemas e anomalias\n- Criação de documentação estruturada e relatórios sobre incidentes\n- Otimização continua das soluções dos clientes\n\n#### Perfil Técnico\n\n- Licenciatura e/ou Mestrado em Engenharia Eletrotécnica, Informática, Telecomunicações ou similares;\n- Capacidade de resposta ao diferente Níveis de Serviço (SLA)\n- Experiência prévia em gestão e operação de sistemas:\n- Networking e Wifi\n- Firewall / NAC / Endpoint\n- Sólidos conhecimentos em protocolos e soluções de monitorização, alarmística;\n- Experiência comprovada com sistemas de ticketing\n- Grande capacidade de comunicação e de resolução de problemas\n- Disponibilidade para trabalhar por turnos;\n\n#### Perfil Pessoal\n\n- Boa capacidade de análise de conteúdos, comunicação, negociação, autonomia, organização e gestão de tempo,\n- Forte orientação para o cliente, trabalho em equipa e objetivos;\n- Domínio da Língua Inglesa,\n- Disponibilidade para deslocações em território nacional;\n- Carta de condução;\n\n#### Perfil Pessoal\n\n- Boa capacidade de análise de conteúdos, comunicação, negociação, autonomia, organização e gestão de tempo,\n- Forte orientação para o cliente, trabalho em equipa e objetivos;\n- Domínio da Língua Inglesa,\n- Disponibilidade para deslocações em território nacional;\n- Carta de condução;\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-NOC-02.21 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 3,
+      "orderNumber": "03",
+      "title": "Analista de Cibersegurança",
+      "slug": "analista-de-ciberseguranca",
+      "location": "Porto / Viseu",
+      "reference": "UPM-SOC-01.21",
+      "workType": "Tempo Inteiro",
+      "summary": "A up_motion é uma empresa de investigação e desenvolvimento de software e soluções tecnológicas, orientada para a criação de valor no contexto da transformação digital. Nesse sentido, atua de forma integrada em áreas estratégicas como a Mobilidade, a Internet das Coisas (IoT) e o Big Data/Analytics. Paralelamente, assu",
+      "details": "## SOC\nANALISTA DE CIBERSEGURANÇA M/F\nPORTO/VISEU (S.J.PESQUEIRA)\n\n#### (Porto/Viseu – Tempo Inteiro Ref.ª UPM-SOC-01.21)\n\nA up_motion é uma empresa de investigação e desenvolvimento de software e soluções tecnológicas, orientada para a criação de valor no contexto da transformação digital. Nesse sentido, atua de forma integrada em áreas estratégicas como a Mobilidade, a Internet das Coisas (IoT) e o Big Data/Analytics. Paralelamente, assume-se como integradora de Sistemas e Tecnologias de Informação, disponibilizando um portefólio sólido e abrangente de serviços e soluções de IT.\n\nAssim, e com uma abordagem centrada na inovação e na confiança, a up_motion oferece competências especializadas nas áreas de Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas, respondendo de forma consistente às exigências de um mercado em constante evolução.\n\nNeste enquadramento, e no seguimento da sua estratégia de crescimento sustentado, a up_motion pretende reforçar os seus quadros, apostando na valorização do talento e do conhecimento especializado. Para o efeito, encontra-se atualmente a recrutar para o seguinte perfil: SOC – Analista de Cibersegurança.\n\n#### Função\n\n- Gestão de alertas e registos de eventos de segurança, ameaças, intrusões e/ou potenciais falhas que possam comprometer infraestruturas/informação;\n- Apoio na triagem de pedidos de serviços de segurança;\n- Criação de documentação estruturada e relatórios sobre incidentes;\n- Coordenação e auxílio no isolamento e tratamento de ameaças;\n- Execução de planos de remediação durante e/ou após incidentes;\n- Capacidade de trabalhar por turnos.\n\n#### Perfil Técnico\n\n- Licenciatura e/ou Mestrado em Engenharia Eletrotécnica, Informática, Telecomunicações ou similares;\n- Capacidade de resposta ao diferente Níveis de Serviço (SLA);\n- Sólidos conhecimentos de soluções de Análise de Vulnerabilidades;\n- Experiência comprovada em Gestão e Análise de logs;\n- Experiência comprovada em soluções de Perímetro, NAC e Endpoint;\n- Grande capacidade de comunicação e de resolução de problemas;\n- Disponibilidade para trabalhar por turnos.\n\n#### Perfil Pessoal\n\nBoa capacidade de análise de conteúdos, comunicação, negociação, autonomia, organização e gestão de tempo;\nForte orientação para o cliente, trabalho em equipa e objetivos;\nDomínio da Língua Inglesa;\nDisponibilidade para deslocações em território nacional;\nCarta de condução.\n\n#### Oferecemos\n\nEnquadramento numa empresa baseada nas relações, na inovação, na simplicidade e eficiência;\nEnquadramento salarial de acordo com a experiência demonstrada;\nGestão de Carreira com intervenção em projetos tecnológicos ambiciosos e inovadores;\nPossibilidade de participar em projetos locais ou internacionais;\nPlano de Formação adequado.\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-SOC-01.21 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 4,
+      "orderNumber": "04",
+      "title": "Analista de SIEM",
+      "slug": "analista-de-siem",
+      "location": "Porto / Viseu",
+      "reference": "UPM-SOC-02.26",
+      "workType": "Tempo Inteiro",
+      "summary": "A up_motion é uma empresa de investigação e desenvolvimento especializada em software e soluções tecnológicas, orientada para os desafios da transformação digital. Atua, sobretudo, em áreas estratégicas como a Mobilidade, a Internet das Coisas (IoT) e o Big Data/Analytics, acompanhando a constante evolução do ecossiste",
+      "details": "## ANALISTA DE SIEM M/F | PORTO/VISEU (S.J.PESQUEIRA)\n\n#### (Porto/Viseu – Tempo Inteiro | Ref.ª UPM-SOC-02.26)\n\nA up_motion é uma empresa de investigação e desenvolvimento especializada em software e soluções tecnológicas, orientada para os desafios da transformação digital. Atua, sobretudo, em áreas estratégicas como a Mobilidade, a Internet das Coisas (IoT) e o Big Data/Analytics, acompanhando a constante evolução do ecossistema digital.\n\nPara além disso, a up_motion posiciona-se como integradora de Sistemas e Tecnologias da Informação, oferecendo um portefólio sólido de serviços e soluções de IT. Neste contexto, destacam-se as áreas de Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas, garantindo respostas fiáveis e ajustadas às necessidades dos seus clientes.\n\nNeste sentido, e no âmbito da sua estratégia sustentada de crescimento e consolidação, a up_motion pretende reforçar os seus quadros técnicos. Assim, encontra-se atualmente a recrutar um profissional para a função de SOC – Analista de SIEM, integrando uma equipa orientada para a excelência, inovação e confiança.\n\n#### Função\n\n- Gestão de incidentes e eventos de segurança (SIEM);\n- Gestão de alertas e registos de eventos de segurança, ameaças, intrusões e/ou potenciais falhas que possam comprometer infraestruturas/informação;\n- Apoio na triagem de pedidos de serviços de segurança;\n- Criação de documentação estruturada e relatórios sobre incidentes;\n- Coordenação e auxílio no isolamento e tratamento de ameaças;\n- Execução de planos de remediação durante e/ou após incidentes;\n\n#### Perfil Técnico\n\n- Licenciatura e/ou Mestrado em Engenharia Eletrotécnica, Informática, Telecomunicações ou similares;\n- Sólidos conhecimentos de soluções SIEM;\n- Experiência comprovada em Gestão e Análise de logs;\n- Experiência em infraestrutura local e em nuvem (AWS, Azure);\n- Capacidade de programação para desenvolver scripts, conectores de API e automações para dar suporte às implementações existentes;\n- Fortes capacidades analíticas e respostas altamente flexíveis para poder determinar e encontrar alternativas para os problemas que possam surgir durante um incidente;\n- Experiência com diferentes análises de grandes conjuntos de dados, SIEM e ferramentas de segurança de endpoint (ELK, Graylog, Splunk, AlienVault, etc);\n- Capaz de identificar os logs necessários para examinar sobre cada tipo de pesquisa;\n- Capacidade de tratamento de incidentes, podendo analisar malware, extraindo IOCs e criando assinaturas para IDS;\n- Pessoa orientada para resultados;\n- Grande capacidade de comunicação e de resolução de problemas;\n- Disponibilidade para trabalhar por turnos;\n\n#### Perfil Pessoal\n\n- Boa capacidade de análise de conteúdos, comunicação, negociação, autonomia, organização e gestão de tempo;\n- Forte orientação para o cliente, trabalho em equipa e objetivos;\n- Domínio da Língua Inglesa;\n- Disponibilidade para deslocações em território nacional;\n- Carta de condução;\n\n#### Oferecemos\n\n- Enquadramento numa empresa baseada nas relações, na inovação, na simplicidade e eficiência;\n- Enquadramento salarial de acordo com a experiência demonstrada;\n- Gestão de Carreira com intervenção em projetos tecnológicos ambiciosos e inovadores;\n- Possibilidade de participar em projetos locais ou internacionais;\n- Plano de Formação adequado;\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-SOC-02.21 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 5,
+      "orderNumber": "05",
+      "title": "Key Account Manager",
+      "slug": "key-account-manager-porto",
+      "location": "Porto",
+      "reference": "UPM-KAMP-10.25",
+      "workType": "Tempo Inteiro",
+      "summary": "A up_motion é uma empresa de investigação e desenvolvimento de software e soluções, com foco nas áreas de transformação digital como a Mobilidade, a Internet das coisas (IoT), o Big Data/Analytics, sendo também integradora de Sistemas e Tecnologias da Informação, disponibilizando um portefólio de Serviços e de Soluções",
+      "details": "## Key Account Manager | Porto\n\n#### (Porto – Tempo Inteiro | Ref.ª UPM-KAMP-10.25)\n\nA up_motion é uma empresa de investigação e desenvolvimento de software e soluções, com foco nas áreas de transformação digital como a Mobilidade, a Internet das coisas (IoT), o Big Data/Analytics, sendo também integradora de Sistemas e Tecnologias da Informação, disponibilizando um portefólio de Serviços e de Soluções de IT, nas áreas de Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas.\n\nNo seguimento da sua estratégia de crescimento, a up_motion pretende reforçar os seus quadros com o seguinte perfil para Key Account Manager.\n\n#### Perfil\n\n• Residência na zona do Grande Porto;\n\n• Experiência profissional na área comercial e de desenvolvimento de negócios;\n\n• Experiência em elaboração de soluções de CCTV, Controlo de Acessos e Sistemas de Deteção de Incendio e Intrusão;\n\n• Facilidade em comunicar, desenvolver relações e promover negócios;\n\n• Muito focado em cumprir objetivos e orientado para as necessidades do cliente;\n\n• Capacidade de organização e método;\n\n• Discurso fluente e forte capacidade de argumentação e escuta ativa;\n\n• Disponibilidade para deslocações.\n\n#### Função\n\n• Gestão, Acompanhamento e Angariação de Clientes;\n\n• Apresentação do portefólio de soluções / sistemas aos clientes;\n\n• Elaboração de propostas comerciais;\n\n• Resposta a concursos públicos.\n\n#### Oferecemos\n\n• Integração numa empresa que valoriza as relações, a inovação e a simplicidade;\n\n• Participação em projetos com entidades nacionais de referência;\n\n• Oportunidades reais de evolução profissional;\n\n• Acesso a um plano de formação contínuo e ajustado à função;\n\n• Os candidatos a esta oferta devem enviar um email.\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-KAMP-10.25 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 6,
+      "orderNumber": "06",
+      "title": "Key Account Manager",
+      "slug": "key-account-manager-lisboa",
+      "location": "Lisboa",
+      "reference": "UPM-KAML-10.25",
+      "workType": "Tempo Inteiro",
+      "summary": "A up_motion é uma empresa dedicada à investigação e desenvolvimento de software e soluções, com especial foco nas áreas de transformação digital, tais como Mobilidade, Internet das Coisas (IoT) e Big Data/Analytics. Para além disso, atua como integradora de Sistemas e Tecnologias da Informação, disponibilizando um port",
+      "details": "## Key Account Manager | Lisboa\n\n#### (Lisboa – Tempo Inteiro | Ref.ª UPM-KAMP-10.25)\n\nA up_motion é uma empresa dedicada à investigação e desenvolvimento de software e soluções, com especial foco nas áreas de transformação digital, tais como Mobilidade, Internet das Coisas (IoT) e Big Data/Analytics. Para além disso, atua como integradora de Sistemas e Tecnologias da Informação, disponibilizando um portefólio completo de serviços e soluções de IT, abrangendo Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas.\n\nNo âmbito da sua estratégia de crescimento, a up_motion pretende, assim, reforçar os seus quadros com um profissional para a posição de Key Account Manager, oferecendo a oportunidade de integrar uma equipa dinâmica e orientada para a inovação.\n\n#### Perfil\n\n• Residência na zona da Grande Lisboa;\n\n• Experiência profissional na área comercial e de desenvolvimento de negócios;\n\n• Experiência em elaboração de soluções de CCTV, Controlo de Acessos e Sistemas de Deteção de Incendio e Intrusão;\n\n• Facilidade em comunicar, desenvolver relações e promover negócios;\n\n• Muito focado em cumprir objetivos e orientado para as necessidades do cliente;\n\n• Capacidade de organização e método;\n\n• Discurso fluente e forte capacidade de argumentação e escuta ativa;\n\n• Disponibilidade para deslocações.\n\n#### Função\n\n• Gestão, Acompanhamento e Angariação de Clientes;\n\n• Apresentação do portefólio de soluções / sistemas aos clientes;\n\n• Elaboração de propostas comerciais;\n\n• Resposta a concursos públicos.\n\n#### Oferecemos\n\n• Integração numa empresa que valoriza as relações, a inovação e a simplicidade;\n\n• Participação em projetos com entidades nacionais de referência;\n\n• Oportunidades reais de evolução profissional;\n\n• Acesso a um plano de formação contínuo e ajustado à função;\n\n• Os candidatos a esta oferta devem enviar um email.\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-KAML-10.25 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 7,
+      "orderNumber": "07",
+      "title": "Project Designer & Budget Analyst",
+      "slug": "project-designer-budget-analyst-porto",
+      "location": "Porto",
+      "reference": "UPM-PMBAP-10.25",
+      "workType": "Tempo Inteiro",
+      "summary": "A up_motion é uma empresa de investigação e desenvolvimento de software e soluções, com foco nas áreas de transformação digital como a Mobilidade, a Internet das coisas (IoT), o Big Data/Analytics, sendo também integradora de Sistemas e Tecnologias da Informação, disponibilizando um portefólio de Serviços e de Soluções",
+      "details": "## Project Manager & Budget Analyst | Porto\n\n#### (Porto – Tempo Inteiro | Ref.ª UPM-PMBAP-10.25)\n\nA up_motion é uma empresa de investigação e desenvolvimento de software e soluções, com foco nas áreas de transformação digital como a Mobilidade, a Internet das coisas (IoT), o Big Data/Analytics, sendo também integradora de Sistemas e Tecnologias da Informação, disponibilizando um portefólio de Serviços e de Soluções de IT, nas áreas de Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas.\n\nNo seguimento da sua estratégia de crescimento, a up_motion pretende reforçar os seus quadros com o seguinte perfil para Project Manager & Budget Analyst.\n\n#### Função\n\n• Residência na zona do Grande Porto;\n\n• Muito focado em cumprir objetivos e orientado para as necessidades do cliente;\n\n• Capacidade de organização e método;\n\n• Disponibilidade para deslocações.\n\n#### Perfil Técnico\n\n• Experiência em elaboração de soluções de CCTV, Controlo de Acessos e Sistemas de Deteção de Incêndio; Intrusão e Plataformas de Software;\n\n• Boa compreensão de Redes de computadores;\n\n• Experiência na explicação de soluções a clientes finais;\n\n• Experiência On–Field;\n\n• Fluência em Inglês.\n\n#### Perfil Pessoal\n\n• Integração numa empresa que valoriza as relações, a inovação e a simplicidade;\n\n• Participação em projetos com entidades nacionais de referência;\n\n• Oportunidades reais de evolução profissional;\n\n• Acesso a um plano de formação contínuo e ajustado à função.\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-PMBAL-10.25 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 8,
+      "orderNumber": "08",
+      "title": "Project Designer & Budget Analyst",
+      "slug": "project-designer-budget-analyst-lisboa",
+      "location": "Lisboa",
+      "reference": "UPM-PMBAL-10.25",
+      "workType": "Tempo Inteiro",
+      "summary": "A up_motion é uma empresa de investigação e desenvolvimento de software e soluções tecnológicas, com especial enfoque nas áreas de transformação digital, incluindo Mobilidade, Internet das Coisas (IoT) e Big Data/Analytics. Como integradora de Sistemas e Tecnologias da Informação, a up_motion disponibiliza um portefóli",
+      "details": "## Project Manager & Budget Analyst | Lisboa\n\n#### (Lisboa – Tempo Inteiro | Ref.ª UPM-PMBAL-10.25)\n\nA up_motion é uma empresa de investigação e desenvolvimento de software e soluções tecnológicas, com especial enfoque nas áreas de transformação digital, incluindo Mobilidade, Internet das Coisas (IoT) e Big Data/Analytics. Como integradora de Sistemas e Tecnologias da Informação, a up_motion disponibiliza um portefólio abrangente de serviços e soluções de IT, abrangendo Segurança e Proteção de Dados, Data Center, Networking, Wi-Fi e Comunicações Unificadas. A nossa missão é ajudar empresas a modernizar os seus processos, a aumentar a eficiência operacional e a tirar partido das tecnologias digitais mais recentes.\n\nNo contexto da sua estratégia de crescimento e consolidação no mercado, a up_motion procura reforçar a sua equipa com um Project Manager & Budget Analyst. Este profissional será responsável por gerir projetos tecnológicos, acompanhar orçamentos e garantir a execução eficiente de soluções inovadoras, assegurando que os objetivos estratégicos da empresa são cumpridos. A função exige experiência em gestão de projetos, análise financeira e coordenação de equipas multidisciplinares, sempre com foco na excelência operacional e na entrega de valor aos clientes.\n\nA up_motion valoriza profissionais dinâmicos, proativos e orientados para resultados, capazes de contribuir para a transformação digital de empresas de diversos sectores. Com a sua entrada, o candidato terá oportunidade de participar em projetos inovadores, envolvendo tecnologias emergentes e soluções de IT que potenciam a eficiência e a competitividade das organizações.\n\n#### Perfil\n\n• Residência na zona do Grande Lisboa\n\n• Muito focado em cumprir objetivos e orientado para as necessidades do cliente\n\n• Capacidade de organização e método\n\n• Disponibilidade para deslocações\n\n#### Função\n\n• Experiência em elaboração de soluções de CCTV, Controlo de Acessos e Sistemas de Deteção de Incêndio; Intrusão e Plataformas de Software\n\n• Boa compreensão de Redes de computadores\n\n• Experiência na explicação de soluções a clientes finais.\n\n• Experiência On–Field\n\n• Fluência em Inglês\n\n#### Oferecemos\n\n• Integração numa empresa que valoriza as relações, a inovação e a simplicidade.\n\n• Participação em projetos com entidades nacionais de referência.\n\n• Oportunidades reais de evolução profissional.\n\n• Acesso a um plano de formação contínuo e ajustado à função.\n\nOs candidatos a esta oferta devem enviar um email acompanhado com o respetivo CV, mencionando a referência UPM-PMBAL-10.25 para recrutamento@upmotion.pt",
+      "active": true
+    },
+    {
+      "priority": 9,
+      "orderNumber": "09",
+      "title": "Programador Fullstack",
+      "slug": "programador-fullstack",
+      "location": "Porto / Viseu",
+      "reference": "UPM-DEV-01.26",
+      "workType": "Tempo Inteiro",
+      "summary": "Procuramos um Programador Fullstack para integrar a equipa de desenvolvimento de software e soluções de transformação digital da up_motion.",
+      "details": "## Programador Fullstack (M/F) | Porto / Viseu\n\n(Porto/Viseu – Tempo Inteiro | Ref.ª UPM-DEV-01.26)\n\nA up_motion dedica-se à investigação e desenvolvimento de software e soluções nas áreas de transformação digital, IoT, Big Data/Analytics e Mobilidade.\n\n### Função\n- Desenvolvimento de aplicações web e APIs (frontend e backend)\n- Integração de sistemas e plataformas de dados\n- Participação no desenho técnico, testes e melhoria contínua\n\n### Perfil Técnico\n- Formação em Engenharia Informática ou experiência equivalente\n- Sólidos conhecimentos em JavaScript/TypeScript, frameworks web modernas e bases de dados relacionais/não-relacionais\n- Capacidade de trabalho em equipa e orientação para a qualidade",
+      "active": true
+    }
+  ],
+  "posts": [
+    {
+      "priority": 1,
+      "title": "Custo de um Incidente de Cibersegurança",
+      "slug": "custo-de-um-incidente-de-ciberseguranca",
+      "excerpt": "O que é? O custo real de um incidente de cibersegurança é o conjunto dos impactos financeiros, operacionais e reputacionais que uma organização enfrenta quando é afetada por uma ameaça…",
+      "content": "O que é?\n\nO custo real de um incidente de cibersegurança é o conjunto dos impactos financeiros, operacionais e reputacionais que uma organização enfrenta quando é afetada por uma ameaça digital. Vai muito além da remediação técnica e inclui paragem de operações, perdas de receita, multas regulatórias e danos à confiança de clientes e parceiros. É a tradução do risco técnico em linguagem de negócio e o argumento mais claro para colocar a cibersegurança na agenda estratégica de qualquer organização.\n\nCustos reais de incidentes\n\nEm caso de Falha\n\nParagem total ou parcial da operação e perda de produtividade\n\nCustos de resposta e remediação técnica\n\nNotificações obrigatórias e honorários legais\n\nMultas regulatórias — RGPD, NIS2, DORA e legislação setorial\n\nImpacto direto na receita por perda ou adiamento de negócio\n\nDanos reputacionais e perda de clientes existentes e potenciais\n\nAumento de prémios de seguro cibernético\n\nCustos de auditoria e certificação pós-incidente\n\nAtivar imediatamente o plano de resposta e conter o impacto\n\nAvaliar e documentar os danos operacionais e financeiros\n\nNotificar as entidades reguladoras dentro dos prazos legais\n\nComunicar de forma transparente com clientes, parceiros e stakeholders\n\nQuantificar o custo total do incidente para informar decisões futuras\n\nRever a estratégia de segurança e reforçar os controlos existentes\n\nDownload",
+      "publishedDate": "2026-05-29",
+      "category": "Blog",
+      "featuredOnHome": true,
+      "coverImageUrl": null,
+      "seoTitle": "Custo de um Incidente de Cibersegurança | Up Motion",
+      "seoDescription": "O que é? O custo real de um incidente de cibersegurança é o conjunto dos impactos financeiros, operacionais e reputacionais que uma organização enfrenta quando "
+    },
+    {
+      "priority": 2,
+      "title": "Ciber Resiliência e Resposta a Incidentes",
+      "slug": "ciber-resiliencia-e-resposta-a-incidentes",
+      "excerpt": "O que é? Num contexto em que a dependência de sistemas digitais é total, a ciber-resiliência voltou a assumir um papel central. Ter mecanismos de prevenção e deteção é essencial,…",
+      "content": "O que é?\n\nNum contexto em que a dependência de sistemas digitais é total, a ciber-resiliência voltou a assumir um papel central. Ter mecanismos de prevenção e deteção é essencial, mas por detrás dessa proteção existe um ecossistema técnico e humano complexo, onde dados, identidades e processos têm de estar perfeitamente sincronizados. Proteger informação é proteger confiança, reputação e continuidade de negócio.\n\nA ciber-resiliência não é apenas uma questão tecnológica. É, acima de tudo, uma decisão estratégica. Começa com a identificação de riscos e vulnerabilidades, integra políticas de prevenção, deteção de incidentes e recuperação coordenada, e só termina quando todos os sistemas afetados são restaurados de forma segura, rápida e verificável. Não basta reagir quando ocorre um incidente. É preciso garantir que a resposta é eficiente quando é mais necessária.\n\nOs ataques cibernéticos e falhas operacionais não pedem autorização para acontecer. A única variável sob controlo é o nível de preparação da organização. Num cenário de ameaças cada vez mais sofisticadas e erros humanos inevitáveis, não chega apenas reagir. É preciso antecipar, controlar e recuperar. Uma resposta desorganizada cria riscos operacionais, financeiros e reputacionais. Uma estratégia de ciber-resiliência coordenada cria confiança.\n\nProteger dados é gerir risco, confiança e continuidade. E a continuidade depende de um fator crítico: a capacidade de restaurar sistemas, aplicações e identidades com rapidez e segurança. Procedimentos não testados ou incompletos podem dar uma falsa sensação de proteção.\n\nBoas Práticas\n\nEm Caso de Incidente\n\nMapear vulnerabilidades e dependências entre sistemas, dados e identidades;\n\nDefinir um plano claro de resposta a incidentes, incluindo responsabilidades e prioridades;\n\nIntegrar prevenção, deteção e recuperação num processo contínuo;\n\nAutomatizar alertas e ações de contenção sempre que possível;\n\nTestar regularmente cenários de ataque e falha operacional;\n\nGarantir backups e logs auditáveis e de integridade verificável;\n\nMonitorizar continuamente o estado de sistemas críticos e atividades suspeitas;\n\nAvaliar rapidamente impacto e isolar sistemas afetados;\n\nAtivar o plano de resposta definido, de forma coordenada;\n\nRestaurar sistemas, aplicações e dados com integridade comprovada;\n\nGarantir a proteção de identidades e acessos durante todo o processo;\n\nMonitorizar o ambiente após reposição e verificar funcionamento normal;\n\nRevisar o incidente e atualizar planos de prevenção e resposta;\n\nDownload",
+      "publishedDate": "2026-05-11",
+      "category": "Blog",
+      "featuredOnHome": true,
+      "coverImageUrl": null,
+      "seoTitle": "Ciber Resiliência e Resposta a Incidentes | Up Motion",
+      "seoDescription": "O que é? Num contexto em que a dependência de sistemas digitais é total, a ciber-resiliência voltou a assumir um papel central. Ter mecanismos de prevenção e de"
+    },
+    {
+      "priority": 3,
+      "title": "Incident Containment & Threat Hunting",
+      "slug": "up-motion-incident-containment-threat-hunting",
+      "excerpt": "O que é? Num contexto digital cada vez mais exposto, a segurança tornou-se um pilar estrutural do negócio. Sistemas, dados e identidades enfrentam ameaças constantes. Proteger a operação é proteger…",
+      "content": "### O que é?\n\nNum contexto digital cada vez mais exposto, a segurança tornou-se um pilar estrutural do negócio. Sistemas, dados e identidades enfrentam ameaças constantes. Proteger a operação é proteger a confiança e sem confiança não há continuidade.\n\nIncident containment e threat hunting são decisões estratégicas. A contenção atua no momento da deteção, limitando impacto e travando a propagação. O threat hunting antecipa-se, procurando sinais de compromisso antes que existam alertas claros. Não basta reagir. É necessário antecipar e reduzir o tempo de permanência do atacante.\n\nPreparação define resiliência. Processos testados, deteção rápida e resposta coordenada evitam danos operacionais e reputacionais. Alertas ignorados e planos não exercitados criam apenas uma ilusão de segurança.\n\n### Boas Práticas\n\nDefinir playbooks claros de resposta\n\nIntegrar SIEM, EDR e threat intelligence\n\nGarantir visibilidade sobre rede, endpoints e identidades\n\nMedir MTTD, MTTR e dwell time\n\nTestar regularmente cenários de incidente\n\n### Em caso de falha\n\nAvaliar impacto e isolar sistemas afetados\n\nBloquear indicadores de compromisso\n\nPreservar evidência e monitorizar o ambiente\n\nRever o incidente e reforçar controlos\n\nDownload",
+      "publishedDate": "2026-03-27",
+      "category": "Blog",
+      "featuredOnHome": true,
+      "coverImageUrl": null,
+      "seoTitle": "Incident Containment & Threat Hunting | Up Motion",
+      "seoDescription": "O que é? Num contexto digital cada vez mais exposto, a segurança tornou-se um pilar estrutural do negócio. Sistemas, dados e identidades enfrentam ameaças const"
+    },
+    {
+      "priority": 4,
+      "title": "Orchestrated Application Recovery",
+      "slug": "orchestrated-application-recovery",
+      "excerpt": "O que é? Num tempo em que as aplicações digitais sustentam operações críticas, a resiliência voltou a assumir um papel central. Ter sistemas disponíveis é hoje um requisito básico, mas…",
+      "content": "### O que é?\n\nNum tempo em que as aplicações digitais sustentam operações críticas, a resiliência voltou a assumir um papel central. Ter sistemas disponíveis é hoje um requisito básico, mas por detrás dessa disponibilidade existe um ecossistema técnico complexo, onde dados, serviços e identidades têm de estar perfeitamente alinhados. Proteger informação é proteger a confiança no negócio. E sem confiança, não há crescimento nem continuidade.\n\nO orchestrated application recovery não é apenas uma questão de tecnologia. É, acima de tudo, uma decisão estratégica. Começa no desenho da arquitetura, integra proteção de dados, análise de ameaças e segurança de identidades, e só termina quando todos os componentes da aplicação são recuperados de forma coordenada, rápida e verificável. Não basta ter backups. É preciso garantir que a recuperação funciona quando é mesmo necessária.\n\nOs incidentes não pedem autorização para acontecer. A única variável sob controlo é o nível de preparação da organização. Num cenário de ataques cada vez mais sofisticados e erros humanos inevitáveis, não chega reagir. É preciso antecipar, controlar e recuperar. Uma recuperação desordenada cria risco operacional, financeiro e reputacional. Uma recuperação orquestrada cria confiança.\n\nProteger dados é gerir risco, confiança e continuidade. E a continuidade depende de um fator crítico: a capacidade de restaurar aplicações e sistemas com rapidez e segurança. Backups que não são testados, que não garantem integridade dos dados ou que não permitem retomar operações em tempo útil são apenas uma ilusão de proteção.\n\n### Boas Práticas\n\nMapear dependências entre dados, serviços, identidades e aplicações;\n\nDefinir uma ordem clara de recuperação dos sistemas;\n\nIntegrar proteção de dados com análise de ameaças e controlo de acessos;\n\nAutomatizar processos de failover e restore;\n\nTestar regularmente cenários reais de recuperação;\n\nGarantir backups verificáveis, imutáveis e auditáveis;\n\nMonitorizar continuamente o estado da infraestrutura;\n\n### Em caso de falha\n\nAvaliar impacto e isolar sistemas afetados;\n\nAtivar a recuperação orquestrada definida;\n\nValidar a integridade dos dados restaurados;\n\nGarantir a segurança das identidades no processo;\n\nMonitorizar o ambiente após a reposição;\n\nRever o incidente e reforçar a estratégia;\n\nDownload",
+      "publishedDate": "2026-02-27",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Orchestrated Application Recovery | Up Motion",
+      "seoDescription": "O que é? Num tempo em que as aplicações digitais sustentam operações críticas, a resiliência voltou a assumir um papel central. Ter sistemas disponíveis é hoje "
+    },
+    {
+      "priority": 5,
+      "title": "RGPD",
+      "slug": "rgpd",
+      "excerpt": "O que é? A Segurança de Dados e Privacidade reúne os princípios, os controlos adequados e as práticas responsáveis que permitem proteger a informação pessoal e sensível contra acessos não…",
+      "content": "### O que é?\n\nA Segurança de Dados e Privacidade reúne os princípios, os controlos adequados e as práticas responsáveis que permitem proteger a informação pessoal e sensível contra acessos não autorizados, utilização indevida ou perdas ao longo de todo o seu ciclo de vida. Garante que os dados são tratados de forma segura, transparente e em conformidade com os enquadramentos legais aplicáveis, como o RGPD.\n\nMais do que um conjunto de normas ou tecnologias, é uma atitude contínua de responsabilidade. Começa no momento em que os dados são recolhidos, prolonga-se durante o seu armazenamento e utilização, e mantém-se até à sua eliminação segura, assegurando que cada decisão respeita a privacidade das pessoas e reforça a confiança no ecossistema digital.\n\n### Boas Práticas\n\nRecolher apenas os dados estritamente necessários para \u0003o fim a que se destinam;\n\nGarantir políticas claras de privacidade e comunicação transparente com os utilizadores;\n\nImplementar controlo de acessos baseado em perfis e princípios de menor privilégio;\n\nUtilizar encriptação de dados em repouso e em trânsito;\n\nManter sistemas e aplicações atualizados com patches\u0003de segurança;\n\nDefinir políticas de retenção e eliminação segura\u0003de dados;\n\nRealizar avaliações de impacto sobre proteção de dados (DPIA) sempre que aplicável;\n\nFormar colaboradores para a importância da proteção \u0003de dados e da privacidade;\n\n### Em caso de incidente\n\nConter o incidente de forma imediata para limitar o impacto;\n\nAvaliar o tipo de dados afetados e o risco para os titulares;\n\nNotificar as autoridades competentes dentro dos prazos legais;\n\nComunicar de forma transparente com os utilizadores afetados;\n\nRever processos e implementar medidas corretivas;\n\nDocumentar o incidente para efeitos de auditoria \u0003e melhoria contínua;\n\nDownload",
+      "publishedDate": "2026-01-30",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "RGPD | Up Motion",
+      "seoDescription": "O que é? A Segurança de Dados e Privacidade reúne os princípios, os controlos adequados e as práticas responsáveis que permitem proteger a informação pessoal e "
+    },
+    {
+      "priority": 6,
+      "title": "Compras Online",
+      "slug": "compras-online",
+      "excerpt": "O que é? A Segurança nas Compras Online reúne os cuidados essenciais, os controlos adequados e as práticas responsáveis que ajudam cada pessoa a resguardar-se de fraudes, fugas de informação…",
+      "content": "### O que é?\n\nA Segurança nas Compras Online reúne os cuidados essenciais, os controlos adequados e as práticas responsáveis que ajudam cada pessoa a resguardar-se de fraudes, fugas de informação ou acessos não autorizados aos seus dados pessoais e financeiros durante qualquer transação digital.\n\nMais do que um conjunto de ferramentas, é uma atitude contínua de vigilância. Começa no momento em que o consumidor escolhe onde comprar e acompanha todo o processo, do primeiro acesso ao site até à receção da encomenda, garantindo que cada passo é dado com confiança e proteção.\n\n#### Boas Práticas\n\nPrivilegie redes de confiança, evitando ligações públicas ou desconhecidas\nProtege-se de acessos indevidos que podem comprometer os seus dados.\n\nVerifique se o website é seguro e protegido por encriptação\nUm site legítimo garante que a informação que partilha viaja de forma protegida.\n\nConfirme a reputação da loja e consulte opiniões de outros consumidores\nO feedback de quem já comprou é muitas vezes\no melhor indicador de confiança.\n\nDesconfie de preços “bons demais para ser verdade”\nOfertas exageradas são, por norma, o primeiro sinal de alerta.\n\nUtilize palavras-passe robustas e únicas\nUma boa palavra-passe é a primeira muralha contra acessos indevidos.\n\nAtive mecanismos de autenticação adicional\nUm segundo fator de verificação reduz drasticamente o risco de intrusão.\n\nUtilize gestores de palavras-passe fiáveis\ne independentes do navegador\nEstas ferramentas ajudam a manter as suas credenciais organizadas e protegidas.\n\n#### Em caso de burla\n\nGuarde provas e registos das comunicações\nEssas informações podem ser essenciais para\na investigação.\n\nAltere as palavras-passe das contas afetadas Assim limita eventuais acessos indevidos\ne impede danos adicionais.\n\nContacte o banco sem demora\nQuanto mais cedo o fizer, maior a probabilidade de evitar prejuízos.\n\nReporte o incidente às autoridades e entidades competentes O seu alerta contribui para travar novas tentativas de fraude.\n\nVigie as suas contas e movimentos nos dias seguintes\nA atenção contínua permite detetar qualquer atividade suspeita.\n\nPartilhe o sucedido para ajudar outros\na prevenir riscos\nA sua experiência pode proteger alguém de passar pelo mesmo.\n\nDownload",
+      "publishedDate": "2025-12-23",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Compras Online | Up Motion",
+      "seoDescription": "O que é? A Segurança nas Compras Online reúne os cuidados essenciais, os controlos adequados e as práticas responsáveis que ajudam cada pessoa a resguardar-se d"
+    },
+    {
+      "priority": 7,
+      "title": "Third-Party Security",
+      "slug": "third-party-security",
+      "excerpt": "O que é? Third-Party Security é o conjunto de processos, controlos e práticas usados para avaliar, monitorizar e garantir que fornecedores, parceiros, subcontratados e prestadores de serviços não representam um…",
+      "content": "#### O que é?\n\nThird-Party Security é o conjunto de processos, controlos e práticas usados para avaliar, monitorizar e garantir que fornecedores, parceiros, subcontratados e prestadores de serviços não representam um risco para a organização.\n\nInclui tudo o que envolve terceiros:\n\n– Empresas que tratam dados da organização;\n– Serviços cloud; – Fornecedores de software e hardware;\n– Consultoras e equipas externas;\n– Parceiros de negócio que têm acesso à rede ou sistemas;\n– Ferramentas SaaS utilizadas pelos colaboradores.\n\n#### Riscos\n\nAcesso indireto aos sistemas internos\nUm fornecedor comprometido pode ser explorado como ponte para atacar a organização. \u0003\n\nExposição ou fuga de dados sensíveis\nTerceiros que tratam informação crítica podem perdê-la ou sofrer ataques que a exponham.\n\nVulnerabilidades na cadeia de abastecimento Software, atualizações ou integrações podem trazer código malicioso, backdoors ou falhas graves.\n\nFalta de controlo sobre práticas de segurança dos fornecedores Sem critérios claros, cada fornecedor opera ao seu nível — muitas vezes insuficiente.\n\nImpacto reputacional e legal\nUma violação provocada por um terceiro afeta diretamente a imagem, clientes e obrigações regulamentares (incluindo RGPD).\n\n#### Boas Práticas\n\nAvaliar fornecedores antes de contratar Verificar políticas de segurança, certificações, histórico de incidentes e maturidade técnica.\n\nDefinir cláusulas de segurança em contratos\ne SLA\nIncluir requisitos obrigatórios: encriptação, gestão de acessos, resposta a incidentes, auditorias, notificações obrigatórias, etc.\n\nMonitorizar continuamente o risco dos fornecedores\nAvaliações regulares, questionários, análises de segurança, monitorização de reputação e alertas de incidentes.\n\nControlar o acesso dos terceiros aos sistemas internos\nAcesso mínimo necessário, segregação de redes, MFA, logs completos e revisões periódicas.\n\nEstabelecer um processo de offboarding seguro Quando o serviço termina, remover acessos, recuperar equipamentos, apagar dados e garantir eliminação certificada.\n\nDownload",
+      "publishedDate": "2025-12-03",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Third-Party Security | Up Motion",
+      "seoDescription": "O que é? Third-Party Security é o conjunto de processos, controlos e práticas usados para avaliar, monitorizar e garantir que fornecedores, parceiros, subcontra"
+    },
+    {
+      "priority": 8,
+      "title": "Um Futuro com AI",
+      "slug": "um-futuro-com-ai",
+      "excerpt": "O que é? A Inteligência Artificial é a tecnologia que confere às máquinas a capacidade de aprender, interpretar dados e tomar decisões inteligentes, reproduzindo e, em certos casos, ampliando as…",
+      "content": "#### O que é?\n\nA Inteligência Artificial é a tecnologia que confere às máquinas a capacidade de aprender, interpretar dados e tomar decisões inteligentes, reproduzindo e, em certos casos, ampliando as capacidades humanas de raciocínio e adaptação.\n\nQuando desenvolvida e aplicada com ética, segurança e transparência, a AI transforma-se num ativo estratégico essencial, potenciando a eficiência, protegendo a informação e fortalecendo a confiança digital que sustenta o futuro das organizações.\n\n#### Boas Práticas\n\nTransparência e ética no trabalho da AI\n\nA transparência é a base da confiança. As organizações devem comunicar claramente como os algoritmos tomam decisões, evitar enviesamentos e garantir supervisão humana nas etapas críticas. A ética deve estar presente desde a conceção até à operação de cada sistema inteligente.\n\n#### Proteção e privacidade de dados\n\nOs dados são o novo valor da era digital e exigem uma gestão responsável. É essencial aplicar princípios de privacidade desde a conceção, reforçar a encriptação, controlar acessos e assegurar conformidade com o RGPD e outras normas internacionais.\n\n#### Cultura de segurança e consciencialização\n\nA tecnologia protege, mas são as pessoas que fazem a diferença. Promover uma cultura de cibersegurança implica formação contínua, partilha de boas práticas e sensibilização para riscos digitais. A segurança deve ser vivida como um valor da organização.\n\n####\n\n#### Gestão responsável da inovação tecnológica\n\nCada inovação deve ser avaliada quanto aos riscos éticos, de segurança e de impacto social. Os sistemas de IA precisam de ser testados, auditados e atualizados com rigor, envolvendo equipas técnicas, jurídicas e humanas nas decisões.\n\n#### Governança e auditoria contínua\n\nA confiança constrói-se com transparência e responsabilidade. Estruturas de governança digital garantem que as decisões tecnológicas seguem princípios éticos e legais, enquanto auditorias regulares reforçam a credibilidade e reduzem o risco de incidentes.",
+      "publishedDate": "2025-10-30",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Um Futuro com AI | Up Motion",
+      "seoDescription": "O que é? A Inteligência Artificial é a tecnologia que confere às máquinas a capacidade de aprender, interpretar dados e tomar decisões inteligentes, reproduzind"
+    },
+    {
+      "priority": 9,
+      "title": "Zero Trust",
+      "slug": "zero-trust",
+      "excerpt": "O que é? Zero Trust é um conceito de segurança que parte do princípio de que ninguém e nada deve ser automaticamente considerado de confiança, mesmo dentro da rede de…",
+      "content": "#### O que é?\n\nZero Trust é um conceito de segurança que parte do princípio de que ninguém e nada deve ser automaticamente considerado de confiança, mesmo dentro da rede de uma organização. Tradicionalmente, acreditava-se que as ameaças estavam apenas no exterior, mas a experiência demonstrou que ataques internos ou acessos indevidos a partir de credenciais comprometidas podem ser igualmente perigosos.\n\nAssim, o Zero Trust baseia-se na ideia de “nunca confiar, verificar sempre”. Cada tentativa de acesso a sistemas, aplicações ou dados deve ser verificada, autenticada e autorizada. Este modelo procura reduzir a probabilidade de intrusão e limitar os danos caso um ataque ocorra.\n\n#### Tipos de Zero Trust\n\nZero Trust de Identidade\n\nGarante que cada utilizador é autenticado de forma rigorosa, através de mecanismos como MFA ou validação contínua.\n\n#### Zero Trust de Dispositivos\n\nVerifica se o dispositivo que tenta aceder está registado, atualizado e cumpre os requisitos de segurança definidos.\n\n#### Zero Trust Redes Sociais\n\nDivide a rede em pequenas zonas, permitindo que apenas tráfego autorizado circule em cada segmento. Desta forma, um ataque num ponto não compromete toda a rede.\n\n#### Zero Trust de Dados\n\nProtege a informação em todas as fases, quer esteja armazenada, em trânsito ou a ser utilizada. Inclui encriptação e gestão de acessos rigorosa.\n\n#### Zero Trust de Infraestruturas\n\nEstende a proteção para ambientes híbridos e distribuídos, assegurando que a cloud obedece às mesmas regras de controlo e auditoria.\n\n#### Boas Práticas na Implementação\n\n#### Mapear ativos críticos\n\nConhecer quem são os utilizadores, que dispositivos existem, quais as aplicações e onde estão os dados mais sensíveis.\n\n#### Autenticação com MFA\n\nExigir sempre uma segunda camada de verificação para acessos importantes.\n\n#### Princípio do menor privilégio\n\nConceder apenas as permissões necessárias a cada perfil de utilizador.\n\n#### Microsegmentação da rede\n\nDividir a infraestrutura em zonas menores para limitar o impacto de ataques.\n\n#### Monitorização contínua\n\nAnalisar comportamentos e detetar padrões suspeitos em tempo real.\n\nDownload",
+      "publishedDate": "2025-10-03",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Zero Trust | Up Motion",
+      "seoDescription": "O que é? Zero Trust é um conceito de segurança que parte do princípio de que ninguém e nada deve ser automaticamente considerado de confiança, mesmo dentro da r"
+    },
+    {
+      "priority": 10,
+      "title": "Treat Landscape",
+      "slug": "treat-landscape",
+      "excerpt": "Panorama Atual O relatório ENISA Threat Landscape destaca a atenção para os seis principais tipos de ameaças. Estes tipos específicos de ameaças foram selecionados devido à sua proeminência ao longo…",
+      "content": "#### Panorama Atual\n\nO relatório ENISA Threat Landscape destaca a atenção para os seis principais tipos de ameaças. Estes tipos específicos de ameaças foram selecionados devido à sua proeminência ao longo dos anos, à sua ocorrência generalizada e ao impacto significativo resultante da concretização destas ameaças.\n\n#### Ransomware\n\nSegundo a ENISA, o ransomware consiste em ataques onde os cibercriminosos assumem o controlo dos ativos de uma vítima e exigem um resgate pela sua devolução ou pela não divulgação pública de dados. Envolve diversas técnicas de extorsão, sendo uma das principais ameaças atuais, com destaque para ataques mediáticos e altamente impactantes.\n\n#### Malware\n\nDesignado também como código malicioso, o malware refere-se a qualquer software ou firmware criado para executar ações não autorizadas, afetando negativamente a confidencialidade, integridade ou disponibilidade de um sistema.\n\n#### Ameaças Contra Dados\n\nO RGPD define violação de dados como qualquer falha de segurança que cause destruição, perda, alteração, divulgação ou acesso não autorizado a dados pessoais.\n\nViolação de dados: Ato intencional e malicioso com o objetivo de roubo ou divulgação de informação.\nFuga de dados: Exposição acidental de dados, resultante de erros humanos, falhas técnicas ou configurações incorretas.\n\n#### Engenharia Social\n\nConjunto de técnicas que exploram o erro humano para obter acesso a informações ou sistemas. Recorrendo à manipulação psicológica, os atacantes convencem as vítimas a executar ações comprometedoras. Os principais vetores incluem phishing, spear-phishing, smishing, vishing, whaling,\nwatering hole, entre outros.\n\n#### Ameaças Contra a Disponibilidade – Ataques DDoS\n\nOs ataques de negação de serviço (DDoS) visam indisponibilizar sistemas, serviços ou dados, sobrecarregando recursos de rede. Embora não sejam novos, continuam a representar uma ameaça significativa à estabilidade digital.\n\n#### Manipulação da Informação – FIMI\n\nA Manipulação e Interferência de Informação Estrangeira (FIMI) representa ações coordenadas, maioritariamente não ilegais, que visam minar valores, processos políticos e sociais. Podem ser conduzidas por atores estatais ou não estatais, com o objetivo de desinformar e influenciar perceções públicas.\n\nDownload",
+      "publishedDate": "2025-08-29",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Treat Landscape | Up Motion",
+      "seoDescription": "Panorama Atual O relatório ENISA Threat Landscape destaca a atenção para os seis principais tipos de ameaças. Estes tipos específicos de ameaças foram seleciona"
+    },
+    {
+      "priority": 11,
+      "title": "Mensagens Fraudulentas",
+      "slug": "mensagens-fraudulentas",
+      "excerpt": "O que são? Os Smartphones está cada vez mais presente na vida das pessoas. Todavia, o seu uso generalizado expõe os utilizadores a algumas ameaças aociberespaço que afetam em particular…",
+      "content": "#### O que são?\n\nOs Smartphones está cada vez mais presente na vida das pessoas. Todavia, o seu uso generalizado expõe os utilizadores a algumas ameaças aociberespaço que afetam em particular este tipo de dispositivos. Uma das funcionalidades mais utilizadas nos smartphones são as mensagens instantâneas enviadas através de aplicações dedicadas a este fim ou redes sociais que disponibilizam este serviço. É através destas mensagens que muitas fraudes ocorrem, afetando qualquer tipo de pessoa que tenha um smartphone, mesmo que não use um computador.\n\n#### Tipos de SMS\n\n- Mensagens que personificam uma pessoa conhecida ou uma organização com vista a conduzir uma vítima a realizar transferências bancárias para um agente malicioso;\n\n- Mensagens que personificam uma organização com o objetivo de recolher informação sensível, como palavras-passe ou números de cartões de crédito;\n\n- Mensagens que procuram conduzir o utilizador a instalar programas maliciosos que comprometem a segurança do dispositivo;\n\n- Mensagens com desinformação que visa condicionar a perceção dos utilizadores com preconceitos e/ou informações falsas;\n\n- Mensagens com conteúdos nocivos que pretendem perseguir, perturbar e/ou extorquir a vítima.\n\n#### Boas Práticas\n\n- Desconfiar de mensagens de números desconhecidos, mesmo que pareçam ser de pessoas ou instituições conhecidas.\n\n- Confirmar pedidos importantes por outros meios (telefone, email,etc).\n\n- Evitar clicar em links suspeitos ou de origem desconhecida.\n\n- Nuca partilhar dados sensíveis por mensagem ou sites desconhecidos.\n\n- Instalar Apps apenas de fontes oficiais (AppStore, Google Play).\n\n- Reforçar a privacidade nas apps de mensagens (ex: bloquear desconhecidos, evitar partilha automática).\n\n- Confirmar a veracidade de notícias ou imagens antes de partilhar.\n\n- Evitar responder a mensagens tóxicas ou provocadoras, para não alimentar discursos de ódio.\n\n- Denunciar mensagens fraudulentas às autoridades competentes.\n\nDownload",
+      "publishedDate": "2025-08-01",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Mensagens Fraudulentas | Up Motion",
+      "seoDescription": "O que são? Os Smartphones está cada vez mais presente na vida das pessoas. Todavia, o seu uso generalizado expõe os utilizadores a algumas ameaças aociberespaço"
+    },
+    {
+      "priority": 12,
+      "title": "Human Firewall",
+      "slug": "up-motion-blog-human-firewall",
+      "excerpt": "O que é? O conceito de Human Firewall refere-se à ideia de que os colaboradores de uma organização desempenham um papel fundamental na defesa contra ameaças cibernéticas. Assim como uma…",
+      "content": "#### O que é?\n\nO conceito de Human Firewall refere-se à ideia de que os colaboradores de uma organização desempenham um papel fundamental na defesa contra ameaças cibernéticas. Assim como uma firewall é uma barreira de proteção que controla o tráfego numa rede, a Human Firewall reconhece que os indivíduos possam ser uma linha de defesa crucial para proteger os sistemas e dados da empresa.\n\n#### Qual a sua importância?\n\n- Capacitação dos colaboradores sobre os temas da cibersegurança;\n\n- Proteção dos ativos da empresa (roubo de informações confidenciais, interrupção das operações, danos à reputação);\n\n- Prevenção de violação de segurança;\n\n- Redução dos erros humanos; Deteção de ameaças (ex: Ataques de Engenharia Social) – Resposta a incidentes.\n\n#### Qual a sua importância?\n\n- Consciencialização sobre ataques de phishing e de engenharia social – Utilização de palavras-passe seguras;\n\n- Atualizações de segurança e patches;\n\n- Proteção de dados confidenciais;\n\n- Utilização segura de dispositivos USB e externos.\n\nHuman Firewall garante que todos os colaboradores tenham uma forte consciência do cenário de ameaças cibernéticas. Permitindo que os mesmos identifiquem com precisão os riscos de segurança e relatem possíveis ataques cibernéticos ou práticas de segurança inadequadas. Diminuindo a chance da empresa ser vítima de um ataque, ao mesmo tempo em que se desenvolve uma cultura de segurança mais forte dentro da empresa.\n\nDownload",
+      "publishedDate": "2025-06-27",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Human Firewall | Up Motion",
+      "seoDescription": "O que é? O conceito de Human Firewall refere-se à ideia de que os colaboradores de uma organização desempenham um papel fundamental na defesa contra ameaças"
+    },
+    {
+      "priority": 13,
+      "title": "Engenharia Social",
+      "slug": "up-motion-blog-engenharia-social",
+      "excerpt": "O que é engenharia social? Engenharia social, é definida como o uso e manipulação do comportamento do ser humano para obter um resultado desejado, explorando o erro para obter informações…",
+      "content": "#### O que é engenharia social?\n\nEngenharia social, é definida como o uso e manipulação do comportamento do ser humano para obter um resultado desejado, explorando o erro para obter informações privadas ou acessos a sistemas e aplicações. É um ataque que depende da comunicação real entre o atacante e vítima, sendo esta última a ser persuadida.\n\nAlgumas das principais técnicas: Phishing, Vishing, Smishing.\n\nPhishing\n\n- Phishing, é uma técnica de engenharia social que visa atacar um grupo de pessoas com o envio de um email, com o intuito de levar as mesmas a abrir;\n\n- Um anexo malicioso, fornecer informação pessoal, passwords, dados bancários;\n\nComo prevenir?\n\n- Não abrir ou executar anexos sem garantir previamente que são fidedignos. Em caso de dúvida, contactem o suporte técnico UP MOTION;\n\n- Desconfiar de emails externos, validar sempre a origem e remetente;\n\n- Desconfiar de erros gramaticais no corpo da mensagem e/ou com palavras ou expressões em Português do Brasil.\n\nVishing\n\n- Vishing, é uma técnica de engenharia social que visa atacar por chamada telefónica ou mensagem de voz uma pessoa, levando a mesma a fornecer dados pessoais, financeiros ou transferir dinheiro.\n\nComo prevenir?\n\n- Não partilhar dados pessoais, passwords ou PINs;\n\n- Validar que o número de telefone é o oficial da entidade que o está a contactar;\n\n- Desconfiar de ofertas ou solicitações de informação bancária.\n\nSmishing\n\n- Smishing, é uma técnica de engenharia social que visa atacar uma ou mais pessoais através do envio de mensagens SMS na tentativa de adquirir informações pessoais, financeiras ou levar as mesmas a abrir links maliciosos.\n\nComo prevenir?\n\n- Desconfiar de mensagens com alertas de segurança ou pedidos urgentes;\n\n- Desconfiar de erros gramaticais ou de ortografia;\n\n- Não abrir links, aceder aos websites manualmente através do navegador.\n\nDownload",
+      "publishedDate": "2025-05-20",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Engenharia Social | Up Motion",
+      "seoDescription": "O que é engenharia social? Engenharia social, é definida como o uso e manipulação do comportamento do ser humano para obter um resultado desejado, explorando o "
+    },
+    {
+      "priority": 14,
+      "title": "Segurança de Palavras-Passe",
+      "slug": "up-motion-blog-seguranca-palavras-passe",
+      "excerpt": "O que é Princiais Ameaças Cibernéticas? Mais de 10 terabytes de dados roubados mensalmente. Mais de 60% das organizações afetadas podem ter pago pedidos de resgate. Evitar utilizar dados pessoais…",
+      "content": "#### O que é Princiais Ameaças Cibernéticas?\n\nMais de 10 terabytes de dados roubados mensalmente. Mais de 60% das organizações afetadas podem ter pago pedidos de resgate.\n\n#### Evitar utilizar dados pessoais nas palavras-passe\n\nNão utilizar informação pessoal tal como nomes e datas na criação da palavras-passe.\n\nUtilizar palavras-passe fortes\n\nCrie uma palavra-passe que contenha pelo menos 12 caracteres, incluindo números, símbolos, maiúsculas e minúsculas.\n\n#### Utilizar MFA\n\nUtilizar Multi Fator de Autenticação para incrementar o nível de segurança no acesso às contas.\n\n#### Evitar reutilizar as palavras-passe\n\nNão utilizar a mesma palavra-passe para diferentes contas e dispositivos.\n\n#### Alterar regularmente as palavras-passe\n\nAlterar regulamente as palavras-passe.\n\nDownload",
+      "publishedDate": "2025-04-21",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Segurança de Palavras-Passe | Up Motion",
+      "seoDescription": "O que é Princiais Ameaças Cibernéticas? Mais de 10 terabytes de dados roubados mensalmente. Mais de 60% das organizações afetadas podem ter pago pedidos de resg"
+    },
+    {
+      "priority": 15,
+      "title": "Ransomware",
+      "slug": "ransomware",
+      "excerpt": "O que é? De acordo com a NPSA (National Protective Security Authority), a pegada digital são os dados deixados por uma pessoa que utiliza um serviço digital ou publica informações…",
+      "content": "#### O que é?\n\nDe acordo com a NPSA (National Protective Security Authority), a pegada digital são os dados deixados por uma pessoa que utiliza um serviço digital ou publica informações sobre a mesma num fórum digital, tal como redes sociais.’\n\n#### Como proteger a nossa Pegada Digital\n\n#### Procure por si\n\n- Utilize múltiplos motores de pesquisa como Google, Bing, Yahoo, para pesquisar informações pessoais, tais como nome e verificar quais informações estão disponíveis publicamente.\n\n#### Crie alertas\n\n- Mecanismos de pesquisa como o Google permitem definir alertas sempre que o nome, email, número de telemóvel, etc apareçam numa página web. Aceda ao google.com/alerts e insira as palavras-chave que pretende rastrear.\n\n#### Apague contas antigas ou que não utilize\n\n- Analise as suas contas online periodicamente e exclua aquelas que são redundantes. Antes de desativar as contas, exclua manualmente todos os dados confidenciais como precaução. De forma a verificar se alguma das suas contas foi vítima de uma fuga de dados, utilize o website haveibeenpwned.com .\n\n#### Crie uma conta secundária de e-mail\n\n- Não vincule nenhuma informação sensível a esta conta, utilize-a apenas para newsletters, criação de contas online, etc. Com isto, garantirá que a sua conta principal pode estar vinculada a contas bancárias, registos médicos e governamentais, permanecendo segura em caso de violação de dados.\n\n#### Limite a partilha de informação pessoal\n\n- Evite publicar ou compartilhar informações de identificação pessoal (PII), como número de telemóvel, email, endereço, etc. Ao fazer upload de documentos em cloud pública como Google Drive, Dropbox, OneDrive, assegure-se que restringe o acesso à informação.\n\n#### Restrinja o acesso\n\n- Aplicações, browsers, motores de pesquisa, plataformas sociais, todos possuem recursos para restringir as configurações de privacidade. Ajuste as configurações de forma a limitar o acesso a informações como localização, endereço IP, PII, palavras-passe, etc.\n\n#### Mantenh-se anónimo\n\n- É aconselhável rever o que partilha online. Evite partilhar a localização e enviar fotos que forneçam informações críticas, como o endereço, número de passaporte, etc.\n\nDownload",
+      "publishedDate": "2025-03-19",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Ransomware | Up Motion",
+      "seoDescription": "O que é? De acordo com a NPSA (National Protective Security Authority), a pegada digital são os dados deixados por uma pessoa que utiliza um serviço digital ou "
+    },
+    {
+      "priority": 16,
+      "title": "Pegada Digital",
+      "slug": "research-and-strategy-are-vital-for-the-market",
+      "excerpt": "O que é? De acordo com a NPSA (National Protective Security Authority), a pegada digital são os dados deixados por uma pessoa que utiliza um serviço digital ou publica informações…",
+      "content": "#### O que é?\n\nDe acordo com a NPSA (National Protective Security Authority), ‘a pegada digital são os dados deixados por uma pessoa que utiliza um serviço digital ou publica informações sobre a mesma num fórum digital, tal como redes sociais.’\n\n#### Como proteger a nossa Pegada Digital\n\n#### Procure por si\n\n- Utilize múltiplos motores de pesquisa como Google, Bing, Yahoo, para pesquisar informações pessoais, tais como nome e verificar quais informações estão disponíveis publicamente.\n\n#### Crie alertas\n\n- Mecanismos de pesquisa como o Google permitem definir alertas sempre que o nome, email, número de telemóvel, etc apareçam numa página web. Aceda ao google.com/alerts e insira as palavras-chave que pretende rastrear.\n\n#### Apague contas antigas ou que não utilize\n\n- Analise as suas contas online periodicamente e exclua aquelas que são redundantes. Antes de desativar as contas, exclua manualmente todos os dados confidenciais como precaução. De forma a verificar se alguma das suas contas foi vítima de uma fuga de dados, utilize o website haveibeenpwned.com .\n\n#### Crie uma conta secundária de e-mail\n\n- Não vincule nenhuma informação sensível a esta conta, utilize-a apenas para newsletters, criação de contas online, etc. Com isto, garantirá que a sua conta principal pode estar vinculada a contas bancárias, registos médicos e governamentais, permanecendo segura em caso de violação de dados.\n\n#### Limite a partilha de informação pessoal\n\n- Evite publicar ou compartilhar informações de identificação pessoal (PII), como número de telemóvel, email, endereço, etc. Ao fazer upload de documentos em cloud pública como Google Drive, Dropbox, OneDrive, assegure-se que restringe o acesso à informação.\n\n#### Restrinja o acesso\n\n- Aplicações, browsers, motores de pesquisa, plataformas sociais, todos possuem recursos para restringir as configurações de privacidade. Ajuste as configurações de forma a limitar o acesso a informações como localização, endereço IP, PII, palavras-passe, etc.\n\n#### Mantenh-se anónimo\n\n- É aconselhável rever o que partilha online. Evite partilhar a localização e enviar fotos que forneçam informações críticas, como o endereço, número de passaporte, etc.\n\nDownload",
+      "publishedDate": "2025-02-20",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Pegada Digital | Up Motion",
+      "seoDescription": "O que é? De acordo com a NPSA (National Protective Security Authority), a pegada digital são os dados deixados por uma pessoa que utiliza um serviço digital ou "
+    },
+    {
+      "priority": 17,
+      "title": "Segurança no acesso à internet",
+      "slug": "whats-your-role-model-unexpected-statistics",
+      "excerpt": "Pontos chave Não publique informações sensíveis na internet. Ocasionalmente eliminar cookies, histórico e ficheiros temporários. Verificar se tem ativas as definições de privacidade e desligue sempre que possível a localização.…",
+      "content": "#### Pontos chave\n\n- Não publique informações sensíveis na internet.\n\n- Ocasionalmente eliminar cookies, histórico e ficheiros temporários.\n\n- Verificar se tem ativas as definições de privacidade e desligue sempre que possível a localização.\n\n- Utilizar a VPN da empresa para acesso à internet fora do escritório.\n\n- Não guardar as palavras-passe no browser e terminar sempre a sessão.\n\n- Validar se o website que estamos a aceder tem HTTPS como protocolo de segurança. Assim teremos a certeza de que os dados inseridos estão encriptados.\n\n- Prestar atenção ao clicar em links e anexos.\n\nDica: Passe o cursor sobre o botão e verifique no canto inferior esquerdo do browser se o URL corresponde ao que pretende aceder.\n\nDownload",
+      "publishedDate": "2025-01-21",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Segurança no acesso à internet | Up Motion",
+      "seoDescription": "Pontos chave Não publique informações sensíveis na internet. Ocasionalmente eliminar cookies, histórico e ficheiros temporários. Verificar se tem ativas as defi"
+    },
+    {
+      "priority": 18,
+      "title": "DEEP FAKE",
+      "slug": "deep-fake",
+      "excerpt": "O que é DEEP FAKE? O deepfake é uma das formas mais eficazes de enganar, ao colocar, em vídeo, pessoas a exprimirem palavras que nunca disseram, ou mesmo substituir caras,…",
+      "content": "#### O que é DEEP FAKE?\n\nO deepfake é uma das formas mais eficazes de enganar, ao colocar, em vídeo, pessoas a exprimirem palavras que nunca disseram, ou mesmo substituir caras, criando, assim, situações falsas. Através de técnicas de inteligência artificial, consegue ser tão bem feito, que, a olho nu, é muitas vezes impossível reparar que se trata de uma mentira\n\n#### Melhores Práticas\n\n#### Desinformação e Notícias falsas\n\nAs falsificações podem ser utilizadas para criar vídeos ou gravações de áudio falsos e convincentes de figuras públicas, levando à disseminação de informações e notícias falsas. Isto pode prejudicar as erupções, influenciar a opinião pública e perturbar os processos democráticos.\n\n#### Violações da privacidade\n\nAs falsificações podem ser utilizadas para manipular ou fabricar imagens ou vídeos comprometedores de pessoas privadas sem o seu consentimento. Esta invasão da privacidade pode conduzir a perturbações emocionais, danos repetitivos e assédio.\n\n#### Dilemas Éticos\n\nA utilização da tecnologia deep fake levanta questões éticas sobre o consentimento, a autenticidade e a confiança. Determinar a credibilidade do conteúdo audiovisual torna-se um desafio, com impacto nos processos legais e na integridade jornalística.\n\n#### Fraudes e burlas\n\nOs deep fakes podem ser usados em ataques de phishing, golpes e esquemas de fraude. Os cibercriminosos podem criar vídeos ou mensagens de áudio falsos fazendo-se passar por indivíduos, levando ao roubo de identidade, fraude financeira ou outras actividades maliciosas.\n\n#### Ameaças à cibersegurança\n\nAs falsificações profundas podem ser utilizadas em ataques de cibersegurança, tornando difícil distinguir entre conteúdos autênticos e manipulados. Isto pode levar a ataques de engenharia social, violações de dados e acesso não autorizado a informações sensíveis.\n\n#### Preocupações de segurança\n\nAs falsificações profundas podem ser utilizadas em ataques de cibersegurança, tornando difícil distinguir entre conteúdos autênticos e manipulados. Isto pode levar a ataques de engenharia social, violações de dados e acesso não autorizado a informações sensíveis.\n\nDownload",
+      "publishedDate": "2024-12-23",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "DEEP FAKE | Up Motion",
+      "seoDescription": "O que é DEEP FAKE? O deepfake é uma das formas mais eficazes de enganar, ao colocar, em vídeo, pessoas a exprimirem palavras que nunca disseram, ou mesmo substi"
+    },
+    {
+      "priority": 19,
+      "title": "BYOD",
+      "slug": "must-haves-in-your-library-buy-online",
+      "excerpt": "O que é BYOD? BYOD significa “Bring Your Own Device” e é uma prática que permite que os funcionários utilizem os seus próprios dispositivos móveis, como telemóveis, tablets e computadores,…",
+      "content": "#### O que é BYOD?\n\nBYOD significa “Bring Your Own Device” e é uma prática que permite que os funcionários utilizem os seus próprios dispositivos móveis, como telemóveis, tablets e computadores, para acederem a informações e recursos corporativos.\n\n#### Melhores Práticas\n\n#### Proteja o seu dispositivo\n\n- Utilize palavras-passe fortes ou outras medidas de autenticação para proteger o seu dispositivo,\n- Não deixe o dispositivo desbloqueado quando não estiver em uso e configure o bloqueio automático para que o dispositivo seja bloqueado após um período de inatividade .\n\n#### Mantenha o software atualizado\n\n- Mantenha o sistema operativo e as aplicações do seu dispositivo atualizados, com as últimas correções de segurança e atualizações de software.\n- Configure o dispositivo para receber atualizações automaticamente, sempre que possível.\n\n#### Faça backups regulares\n\n- Faça backups regulares dos seus dados para evitar a perda de informação importante em caso de roubo, perda ou avaria do dispositivo.\n\n#### Utilize software de segurança\n\n- Utilize um software de segurança, como um antivírus ou uma aplicação de segurança móvel, para ajudar a proteger o dispositivo contra malware e outras ameaças de segurança.\n\n#### Não compartilhe informações confidenciais\n\n- Não compartilhe informações confidenciais ou dados corporativos com pessoas não autorizadas.\n- Não instale aplicações não autorizadas no seu dispositivo, pode representar uma ameaça à segurança dos dados.\n\n#### Utilize a rede corporativa\n\n- Utilize a rede corporativa e as conexões VPN\n\nDownload",
+      "publishedDate": "2024-12-19",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "BYOD | Up Motion",
+      "seoDescription": "O que é BYOD? BYOD significa “Bring Your Own Device” e é uma prática que permite que os funcionários utilizem os seus próprios dispositivos móveis, como telemóv"
+    },
+    {
+      "priority": 20,
+      "title": "Insider Threat",
+      "slug": "quote-post",
+      "excerpt": "O que é? Insider Threat é uma fonte de perigo ou potencial dano para uma organização decorrente de alguém que pertence à mesma. A fonte de perigo utilizará acessos autorizados…",
+      "content": "#### O que é?\n\nInsider Threat é uma fonte de perigo ou potencial dano para uma organização decorrente de alguém que pertence à mesma. A fonte de perigo utilizará acessos autorizados para que de forma intencional ou não, prejudique os recursos, pessoas, informações, equipamentos ou a rede da organização.\n\n#### Tipos de Insider Threats numa organização\n\n#### Malicioso\n\n- Funcionários ou parceiros que utilizem indevidamente o seu acesso legítimo a dados confidenciais para ganho pessoal.\n\n#### Utilizadores de third-party\n\n- Fornecedores terceiros que aproveitam o seu acesso para comprometer a segurança de informações confidenciais.\n\n#### Agente interno\n\n- Funcionários contratados por terceiros para roubar, alterar, usar indevidamente ou excluir dados confidenciais.\n\n#### Funcionários emocionais\n\n- Funcionários que procuram causar danos à organização como vingança por algo entendido de forma errada.\n\n#### Funcionários impudentes\n\n- Funcionários ou parceiros que negligenciam as regras da política de segurança da organização.\n\n#### O que devo fazer?\n\n- Reportar atividade suspeita: Caso detete uma atividade suspeita que coloque em causa a segurança da informação da organização, deverá reportar ao suporte técnico;\n\n- Proteja as suas credenciais: Proteja as suas credenciais de autenticação com diligência. Use palavras-passe fortes, exclusivas e não as compartilhe;\n\n- Supervisione os seus dispositivos: Bloqueie os dispositivos (computador,\ntelemóvel, etc) sempre que se ausenta do posto de trabalho.\n\n#### Impacto\n\n- Roubo de dados proprietários, tecnologia e pesquisa;\n- Comprometimento da rede e respetiva supply chain;\n- Perda de vantagem competitiva ou reputação organizacional;\n- Perda financeira considerável;\n- Responsabilidade legal para com as autoridades.\n\nDownload",
+      "publishedDate": "2024-11-26",
+      "category": "Modern",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Insider Threat | Up Motion",
+      "seoDescription": "O que é? Insider Threat é uma fonte de perigo ou potencial dano para uma organização decorrente de alguém que pertence à mesma. A fonte de perigo utilizará aces"
+    },
+    {
+      "priority": 21,
+      "title": "NIS2 | Agenda A – MoVeR",
+      "slug": "nis2-agenda-a-mover",
+      "excerpt": "Evento Desafios da NIS2 e a Importância da Gestão de identidades na Segurança Cibernética Estimado, Gostaríamos de convidá-lo a participar neste evento exclusivo, onde terá a oportunidade de conhecer e…",
+      "content": "## Evento\n\n#### Desafios da NIS2 e a Importância da Gestão de identidades na Segurança Cibernética\n\nEstimado,\n\nGostaríamos de convidá-lo a participar neste evento exclusivo, onde terá a oportunidade de conhecer e discutir os temas mais relevantes para o seu negócio. Este encontro irá realizar-se no próximo dia 29 de Outubro, no Hotel The Lodge em V.N.Gaia e será uma excelente oportunidade para aprofundar os desafios atuais relacionados com NIS2, bem como as soluções inovadoras na área de Privileged Access Management (PAM).\n\nEste evento contará com uma agenda dinâmica, que permitirá não só o acesso a conhecimento valioso, como também momentos de convívio e networking, que aceitamos serem essenciais para o fortalecimento das nossas parcerias.\n\nLOCAL\n\nHotel The Lodge – Rua de Serpa Pinto 60, 4400-307 V.N.Gaia\n\nAGENDA\n\n10h | Welcome Coffee\n\n10h30 | Sessão de abertura GONKSYS – Desafios NIS2, DL/65\n\n11h15 | Sessão – Gestão de Identidades\n\n12h15 | Sessão Delinea – Soluções PAM by Delinea\n\n13H | Almoço",
+      "publishedDate": "2024-10-22",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "NIS2 | Agenda A – MoVeR | Up Motion",
+      "seoDescription": "Evento Desafios da NIS2 e a Importância da Gestão de identidades na Segurança Cibernética Estimado, Gostaríamos de convidá-lo a participar neste evento exclusiv"
+    },
+    {
+      "priority": 22,
+      "title": "Principais Ameaças Cibernéticas",
+      "slug": "how-to-use-wireless-gadgets-and-accessories",
+      "excerpt": "Ransomware Mais de 10 terabytes de dados roubados mensalmente. Mais de 60% das organizações afetadas podem ter pago pedidos de resgate. Ameaças contra dados Formam um conjunto de ameaças que…",
+      "content": "#### O que é Princiais Ameaças Cibernéticas?\n\n#### Ransomware\n\nMais de 10 terabytes de dados roubados mensalmente. Mais de 60% das organizações afetadas podem ter pago pedidos de resgate.\n\n#### Ameaças contra dados\n\nFormam um conjunto de ameaças que visam obter acesso e divulgação não autorizados, bem como a manipulação de dados para interferir com o comportamento dos sistemas.\n\nAno após ano aumenta, devido ao aumento da quantidade de dados produzidos.\n\n#### Ameaças de Engenharia Social\n\nA engenharia social e especialmente o phishing, continuam a ser uma técnica popular para os atacantes conduzi rem as suas atividades maliciosas com novos iscos focados na invasão Russa na Ucrânia.\n\n#### Desinformação – Informação incorreta\n\nA desinformação com base em AI, deepfakes e a desinformação como um serviço, estão a aumentar, com metas que incluem eleições, transição verde, COVID-19 e a invasão Russa da Ucrânia.\n\n#### Ataques à cadeia de abastecimento\n\nOs cibercriminosos demonstram uma capacidade e interesse crescentes em ataques na cadeia de abastecimento. Os incidentes com terceiros representam 17% das intrusões no ano passado, em comparação com menos 20% à 3 anos.\n\n#### Malware\n\nInfeções por malware estão a aumentar devido a malware cryptojacking e Internet of Things.\n\nAdoção generalizada da cloud oferece oportunidades de ataque para os cibercriminosos.\n\n#### Ameaças contra a disponibilidade: Negação de serviço\n\nO panorama de DDoS foi afetado pela invasão Russa na Ucrânia.\n\nOs números aumentaram e julho de 2022 foi um pico com o maior ataque já registadolançado na Europa.\n\n#### Ameaças contra a disponibilidade: Ameaças da Internet\n\nA distribuição da infraestrutura da internet, as interrupções e o redirecionamento do tráfego da internet, têm impacto na utilização e no livre fluxo de informação\n\nDownload",
+      "publishedDate": "2024-09-30",
+      "category": "Blog",
+      "featuredOnHome": false,
+      "coverImageUrl": null,
+      "seoTitle": "Principais Ameaças Cibernéticas | Up Motion",
+      "seoDescription": "Ransomware Mais de 10 terabytes de dados roubados mensalmente. Mais de 60% das organizações afetadas podem ter pago pedidos de resgate. Ameaças contra dados For"
+    }
+  ],
+  "pages": [
+    {
+      "priority": 1,
+      "title": "Transformação Digital",
+      "slug": "transformacao-digital",
+      "subtitle": "A adoção de novas tecnologias digitais para melhorar a eficiência, a produtividade e a competitividade das empresas.",
+      "content": "## Transformação Digital\n\nA transformação digital é um processo que ocorre a nível mundial, e que necessita da adoção de novas tecnologias digitais para melhorar a eficiência, a produtividade e a competitividade das empresas. É um fenómeno global que está a mudar a forma como as empresas fazem negócios, e é impulsionada pela crescente necessidade dos consumidores por soluções digitais.\n\nEsta é uma mudança fundamental na forma como as empresas operam, pois envolve a integração da tecnologia em todos os aspetos do negócio, desde a automatização de processos até a implementação de novos modelos de negócio baseados em dados.\n\nA transformação digital pode envolver várias etapas, como a digitalização de processos, a implementação de soluções de análise de dados, a criação de aplicações para dispositivos móveis e a adoção de tecnologias de AI e machine learning. Estas tecnologias podem ajudar as empresas a tornarem-se mais eficientes, a tomar melhores decisões e mais informadas e ainda criar novos modelos de negócio.\n\nA transformação digital também tem um impacto significativo nos funcionários das empresas. A adoção de tecnologias digitais pode mudar a forma como os funcionários trabalham e interagem uns com os outros, e pode exigir aquisição de novas habilidades e competências. É importante que as empresas forneçam formação e desenvolvimento adequados para ajudar os funcionários a adaptarem-se a estas mudanças.\n\nAlém disso, a transformação digital também tem um impacto significativo nos clientes das empresas. A implementação de soluções digitais pode tornar mais fácil e conveniente para os clientes interagir com as empresas, fazer compras e ter acesso a serviços. Isso pode levar a uma maior satisfação do cliente e lealdade à marca.",
+      "seoTitle": "Transformação Digital | Up Motion",
+      "seoDescription": "A adoção de novas tecnologias digitais para melhorar a eficiência, a produtividade e a competitividade das empresas."
+    },
+    {
+      "priority": 2,
+      "title": "Política de Privacidade",
+      "slug": "politica-de-privacidade",
+      "subtitle": "Informação sobre o tratamento e proteção de dados pessoais na up_motion.",
+      "content": "#### Política de Privacidade\n\nA UP MOTION, LDA com sede no Edifício Incubadora de Empresas Capital Douro, Avenida Barão de Forrester, nº 45 5130-578 São João da Pesqueira – Portugal, com o capital social de €10.000, matriculada na Conservatória do Registo Comercial do Porto, sob o número único de matrícula e pessoa coletiva 515840432, é o responsável pela recolha e o tratamento dos seus dados pessoais no contexto da sua atividade comercial e no cumprimento das obrigações contratuais e legais em vigor.\n\nA proteção da privacidade e dos seus dados pessoais são importantes para a UP MOTION, constituindo um fator essencial para o desenvolvimento da sua atividade e dos seus negócios, nomeadamente para a oferta e comercialização do seu produto, para a gestão diária dos serviços prestados, para o cumprimento de obrigações legais e regulamentares e para a gestão dos seus recursos humanos.\n\nPor este motivo, a UP MOTION criou um conjunto de procedimentos e normativos aplicáveis ao tratamento dos seus dados pessoais, descritos de forma resumida na Política de Privacidade, que pode consultar no site www.upmotion.com.\n\nAtravés do presente documento, a UP MOTION pretende prestar informação detalhada sobre a utilização que é feita e a proteção que é dada aos seus dados pessoais, bem como o motivo pelo qual se procede ao tratamento dos mesmos.\n\n#### Enquadramento RGPD\n\nA Lei da Proteção de Dados Pessoais (Lei nº 67/98, de 26 de outubro, em diante “LPDP”) e o Regulamento Geral de Proteção de Dados (Regulamento (UE) 2016/679 do Parlamento Europeu e do Conselho de 27 de abril de 2016, em diante “RGPD”) asseguram a proteção das pessoas singulares no que diz respeito ao tratamento de dados pessoais e à livre circulação desses dados. São considerados “dados pessoais” qualquer informação, de qualquer natureza e independentemente do respetivo suporte, incluindo som e imagem, relativa a uma pessoa singular identificada ou identificável, pelo que a proteção não abrange os dados de pessoas coletivas. É considerada identificável a pessoa que possa ser identificada direta ou indiretamente, designadamente por referência a um número de identificação ou a um ou mais elementos específicos da sua identidade física, fisiológica, psíquica, económica, cultural ou social (por exemplo o seu nome associado ao seu número de telefone ou ao seu endereço de e-mail).\n\n#### Categorias de dados tratados\n\nA UP MOTION apenas recolhe e trata os dados pessoais necessários à prossecução dos seus objetivos comerciais, assim como ao cumprimento das obrigações legais e institucionais.\n\nNo desenvolvimento da sua atividade, a UP MOTION procede ao tratamento de várias categorias de dados pessoais, incluindo:\n\n– Dados demográficos (p.e., nome, género, naturalidade, data de nascimento, nacionalidade);\n\n– Dados contratuais (p.e., número de conta, IBAN);\n\n– Dados de contacto (p.e., morada, telefone, endereço de correio eletrónico);\n\n– Dados de identificação (p.e., número de cartão de cidadão, número de contribuinte, número de passaporte);\n\n– Dados de identificação digital (p.e., endereço de IP, coordenadas geográficas);\n\n– Dados de atividade pessoal (p.e., social media);\n\n– Dados de atividade profissional (p.e., profissão, nível de formação, remuneração, entidade patronal);\n\n– Dados familiares para efeitos fiscais (p.e., estado civil, número de filhos);\n\n– Dados de registo de imagem (p.e., gravações de vídeo e fotografia).\n\n#### Fundamentos com que tratanmos os seus dados pessoais e para que finalidade\n\nA UP MOTION apenas trata os seus dados pessoais com os seguintes fundamentos e, nomeadamente, para as seguintes finalidades:\n\nPara execução de um contrato celebrado consigo ou para a realização de diligências pré-contratuais a seu pedido\n\nQuando o tratamento dos seus dados pessoais seja necessário para a celebração, execução e gestão do contrato celebrado entre si e a UP MOTION. Tal sucederá, por exemplo, nos seguintes casos:\n\n– Gestão da relação comercial/contratual;\n\n– Gestão de processos de recrutamento;\n\n– Gestão de Recursos Humanos;\n\n– Gestão de processos em contencioso;\n\nPara o cumprimento de obrigações legais a que a UP MOTION está sujeita\n\nEnquanto Sociedade, a UP MOTION está sujeita a inúmeras obrigações legais e regulamentares, cujo cumprimento pode implicar a necessidade de proceder ao tratamento dos seus dados pessoais, tais como:\n\n– Cumprimento de obrigações de retenção, pagamento ou declaração para efeitos fiscais;\n\n– Cumprimento de obrigações legais relativas ao reporte ou resposta a autoridades públicas (p.e. INE, PSP, AT, SS, ACT, entre outros);\n\n– Cumprimento de procedimentos em matéria de prevenção e combate à fraude;\n\n– Segurança e proteção dos dados pessoais (back-ups, logs, gestão de acessos).\n\nPara satisfação de interesses legítimos da UP MOTION\n\nA UP MOTION utiliza os seus dados pessoais para gestão e desenvolvimento da sua atividade comercial, para análise e melhoria de desempenho, gestão de risco e para defender os seus direitos e interesses legais, o que inclui os seguintes tratamentos:\n\n– Comunicação institucional;\n\n– Divulgação de eventos e formações;\n\n– Controlo e acompanhamento do desempenho operacional (p.e. informação de gestão);\n\n– Gestão de processos em contencioso;\n\n– Gestão de processos de Incumprimento;\n\n– Marketing e comunicação dos produtos e serviços;\n\n– Promoção de produtos e serviços de empresas parceiras da UP MOTION;\n\n– Melhoria da qualidade de serviço;\n\n– Monitorização e controlo da aplicação dos procedimentos necessários para a execução do contrato ou cumprimento de obrigações legais (p.e. controlo interno, auditoria, etc.) e;\n\n– Segurança física e videovigilância.\n\nA UP MOTION trata ainda os seus dados pessoais quando tenha dado o seu consentimento prévio e expresso – por escrito, oralmente ou através da validação de uma opção – para esse efeito e se esse consentimento for livre, informado, específico e inequívoco.\n\nA UP MOTION pedirá o seu consentimento para o tratamento de dados pessoais de potenciais clientes nos seguintes casos:\n\n– Apresentação do produto e serviços disponíveis;\n\n– Divulgação de eventos e formações;\n\n– Comunicação institucional;\n\n– Promoção de produtos e serviços (Internos e dos nossos Parceiros) adequados ao perfil do potencial cliente.\n\nCOMUNICAÇÕES COMERCIAIS E PROMOÇÕES\n\nApós o consentimento livre e facultativo do Utilizador, alguns dados pessoais (nome, apelido, endereço, endereço de correio eletrónico, número de telefone fixo, número de telemóvel) poderão ser tratados pela UP MOTION para a finalidade de marketing (venda direta, envio de material publicitário e comunicação comercial), ou para que a UP MOTION possa contactar o Utilizador através do telefone (fixo e/ou móvel, com sistemas automatizados de chamada ou de comunicação de chamada com a intervenção de um operador) e/ou correio em papel, fax, correio eletrónico e/ou notificações c.d. push, através de sms, mms e aplicações móveis de mensagens, para propor ao Utilizador a compra de produtos e/ou serviços oferecidos pela UP MOTION e/ou por terceiros, apresentar ofertas, promoções e oportunidades comerciais.\n\nCONCENTIMENTO DE PORTABILIDADE\n\nO Utilizador poderá opor-se aos envios posteriores de comunicações promocionais através do e-mail rgpd@upmotion.com.\n\n#### Prazos de tratamento e período de conservação dos seus dados pessoais\n\nA UP MOTION apenas conserva e trata os seus dados pessoais para as finalidades acima indicadas, e para as quais tenha fundamento ou consentimento, durante o período que se revele necessário ou obrigatório para o cumprimento dessas finalidades, aplicando critérios de retenção da informação apropriados a cada tratamento e em linha com as obrigações legais e regulamentares a que a UP MOTION está sujeita.\n\n#### Decisões individuais automatizadas e definição de perfis\n\nA UP MOTION, atualmente não utiliza os seus dados pessoais para definir o seu perfil.\n\n#### Armazenamento e segurança dos seus dados\n\nA UP MOTION guarda os seus dados pessoais em infraestruturas localizadas em espaço europeu.\n\nEstes dados e respetivas infraestruturas são protegidos e mantidos de acordo com standards elevados de segurança e por forma a respeitar as leis de privacidade aplicáveis, sendo periodicamente sujeitos a testes e auditorias.\n\nA UP MOTION tomou as medidas técnicas e organizacionais necessárias para proteger, de forma adequada, os seus dados relativamente a processamento e acesso não autorizado.\n\nA UP MOTION desenvolve todos os esforços razoáveis adequados para evitar a utilização não autorizada ou ilegal dos dados pessoais bem como a sua perda, destruição ou danificação. No entanto, nunca é possível fornecer uma garantia absoluta relativamente à segurança dos dados pessoais. Por esse motivo, a UP MOTION irá informar prontamente os sujeitos envolvidos e as respetivas autoridades competentes (nos prazos legalmente exigidos), sempre que ocorra alguma violação ou incidente de segurança.\n\nA UP MOTION protege a segurança dos dados pessoais através dos seguintes meios:\n\n– Uso de encriptação com certificado em toda a informação de websites e seus produtos cloud;\n\n– Implementação de uma política de segurança interna que abrange os processos de controlo de acesso, configuração, armazenamento, cópia de segurança, suporte, transmissão, auditoria, atualização da infraestrutura tecnológica e uma forte política de autenticação;\n\n– Compromisso de confidencialidade por parte dos seus colaboradores e subcontratados e que estes últimos só atuam de acordo com as instruções recebidas, através da formalização de um contrato ou outro normativo válido, com as mesmas obrigações em matéria de proteção de dados que as impostas à UP MOTION;\n\n– Formação constante aos seus colaboradores.\n\nCabe também aos utilizadores cumprir com as suas responsabilidades no que diz respeito à sua própria segurança, nomeadamente:\n\n– Procedendo à utilização de passwords fortes;\n\n– Não divulgação da password a qualquer outra pessoa;\n\n– Não utilizar as mesmas credenciais em diferentes serviços.\n\n– Ainda que tenhamos implementado um conjunto de medidas razoáveis de segurança para proteger a sua informação, a Internet é um sistema aberto e não podemos garantir a segurança da informação que nos transmite por este meio. Qualquer transmissão que nos faça é feita pelo seu próprio risco e é da sua responsabilidade garantir que qualquer dado pessoal que nos envia é feito de forma segura.\n\nA UP MOTION COMO SUBCONTRATANTE\n\nA UP MOTION trata dados pessoais por conta de outras entidades que são responsáveis pelos respetivos tratamentos, garantindo a aplicação de medidas técnicas e organizativas adequadas para assegurar um nível de segurança em conformidade com o RGPD e de forma a garantir o cumprimento dos direitos dos titulares dos dados.\n\nOs Colaboradores e Subcontratantes autorizados a tratar os mesmos, receberam formação adequada em relação às obrigações decorrentes do regulamento em vigor, assumiram um compromisso de confidencialidade ou estão sujeitas a adequadas obrigações legais de sigilo e confidencialidade.\n\nNesses casos, sem prejuízo do titular dos dados pessoais poder solicitar diretamente informações adicionais à UP MOTION através de e-mail, para o endereço rgpd@upmotion.com, a informação relativa a esses processamentos ser-lhe-á prestada pelos respetivos responsáveis pelo tratamento.\n\n#### Exercício dos direitos\n\nDireitos do titular dos dados\n\nNo que respeita ao tratamento dos seus dados pessoais, goza dos seguintes direitos:\n\nDireito de acesso\n\nSempre que o solicitar, pode obter confirmação sobre se os seus dados pessoais são tratados pela UP MOTION.\n\nPode, ainda, aceder aos seus dados pessoais, bem como obter as seguintes informações:\n\n– As finalidades para as quais os seus dados pessoais são tratados;\n\n– O tipo de dados pessoais que são tratados;\n\n– As entidades a quem os seus dados pessoais podem ser comunicados, incluindo entidades localizadas em países fora da União Europeia ou organizações internacionais, sendo neste caso informado das garantias aplicadas à transferência dos seus dados e aos meios de obter cópia das mesmas, ou onde foram disponibilizadas;\n\n– O prazo de conservação dos seus dados ou, se tal não for possível, os critérios para fixar esse prazo;\n\n– Os direitos de que goza em relação ao tratamento dos seus dados pessoais;\n\n– Se os dados pessoais não tiverem sido recolhidos junto de si, informações sobre a sua origem e tipo de dados em questão;\n\n– A existência de decisões individuais automatizadas, incluindo definição de perfis, e, nesse caso, informações sobre a lógica subjacente a esse tratamento, bem como sobre a importância e consequências para si, previstas daquele tratamento dos dados.\n\nDireito de retificação\n\nSempre que considerar que os seus dados pessoais (dados pessoais objetivos fornecidos por si) estão incompletos ou incorretos, pode solicitar a sua retificação ou que os mesmos sejam completados (p.e. morada, NIF, contactos).\n\nDireito ao esquecimento\n\nConforme referido anteriormente UP MOTION está sujeita a inúmeras obrigações legais e regulamentares o que poderá limitar o direito ao esquecimento dos seus dados pessoais.\n\nO direito à eliminação dos dados não se aplica quando o tratamento seja necessário para os seguintes efeitos:\n\n– Cumprimento de obrigação legal que exija o tratamento e que se aplique a UP MOTION;\n\n– Motivos de interesse público no domínio da saúde pública;\n\n•Fins de arquivo de interesse público, fins de investigação científica ou histórica ou fins estatísticos, na medida em que o exercício do direito ao esquecimento prejudique gravemente a obtenção dos objetivos desse tratamento; ou\n\n– Declaração, exercício ou defesa de um direito num processo judicial.\n\nTendo em atenção o acima referido, ou seja, desde que não se verifiquem fundamentos válidos para a conservação dos seus dados pessoais, terá o direito de solicitar a eliminação dos seus dados pessoais quando se verifique uma das seguintes situações:\n\n– Os dados pessoais deixem de ser necessários para a finalidade que motivou a sua recolha ou tratamento;\n\n– Seja retirado o consentimento em que se baseia o tratamento de dados e não exista outro fundamento jurídico para o mesmo;\n\n– Apresente oposição ao tratamento dos dados e não existam interesses legítimos prevalecentes, a avaliar caso a caso, que justifiquem o tratamento;\n\n– Os dados pessoais tenham de ser apagados ao abrigo de uma obrigação jurídica a que esteja sujeita a UP MOTION; ou os dados pessoais tenham sido recolhidos no contexto da oferta de serviços da sociedade de informação.\n\nDireito à limitação do tratamento\n\nO direito à limitação do tratamento dos seus dados pessoais permite-lhe solicitar ao responsável pelo tratamento dos mesmos que restrinja o âmbito de acesso e tratamento dos seus dados pessoais ou que suspenda as atividades de tratamento.\n\nPode requerer a limitação do tratamento dos seus dados pessoais nos seguintes casos:\n\n– Se contestar a exatidão dos seus dados pessoais, durante um período de tempo que permita à UP MOTION verificar a sua exatidão;\n\n– Se a UP MOTION já não precisar dos dados pessoais para fins de tratamento, mas se esses dados forem necessários para efeitos de declaração, exercício ou defesa de um direito num processo judicial;\n\n– Se tiver apresentado oposição ao tratamento, até que se verifique que os interesses legítimos da UP MOTION prevalecem sobre os seus.\n\nDireito à portabilidade\n\nPoderá solicitar à UP MOTION a entrega, num formato estruturado, de uso corrente e de leitura automática, dos dados pessoais por si fornecidos. Tem ainda o direito de pedir que a UP MOTION transmita esses dados a outro responsável pelo tratamento, desde que tal seja tecnicamente possível.\n\nO direito à portabilidade apenas se aplica nos seguintes casos:\n\n– Quando o tratamento se basear no consentimento expresso ou na execução de um contrato;\n\n– Quando o tratamento em causa for realizado por meios automatizados.\n\nDireito de oposição\n\nTem o direito de se opor ao tratamento dos seus dados pessoais a qualquer momento, por motivos relacionados com a sua situação particular, nas seguintes situações:\n\n– Quando o tratamento se basear no interesse legítimo da UP MOTION;\n\n– Quando o tratamento for realizado para fins diversos daqueles para os quais os dados foram recolhidos, mas que sejam compatíveis com os mesmos.\n\nA UP MOTION deixará, nesses casos, de tratar os seus dados pessoais, a não ser que tenha razões legais para realizar esse tratamento e que estas prevaleçam sobre os seus interesses.\n\nPode também opor-se ao tratamento dos seus dados para fins de marketing direto.\n\nDireito a não ficar sujeito a decisões individuais exclusivamente automatizadas\n\nTal como referido no ponto acima, a UP MOTION não faz perfilagem.\n\nDe qualquer modo, relativamente a qualquer tratamento de dados que assente em processos automatizados, a UP MOTION assegura-lhe que terá, não obstante, o direito de:\n\n– Obter intervenção e análise humana;\n\n– Manifestar o seu ponto de vista;\n\n– Contestar a decisão tomada.\n\nDireito a retirar o seu consentimento\n\nNos casos em que o tratamento dos dados seja feito com base no seu consentimento, poderá retirar o consentimento a qualquer momento.\n\nCaso retire o seu consentimento, os seus dados pessoais deixarão de ser tratados, exceto se existir outro fundamento, como o contrato, obrigações legais e regulamentares ou o interesse legítimo da UP MOTION, que justifique esse tratamento por parte da UP MOTION.\n\nDireito a apresentar reclamações junto da autoridade de controlo\n\nCaso pretenda apresentar alguma reclamação relativamente a matérias relacionadas com o tratamento dos seus dados pessoais poderá fazê-lo junto da Comissão Nacional de Proteção de Dados, autoridade de controlo competente em Portugal.\n\n#### Fique atualizado quanto ao tratamento e proteção dos seus dados\n\nAs informações constantes deste documento poderão ter de ser alvo de alteração ao longo do tempo. Por isso, aconselhamos que consulte o site www.upmotion.com , onde estas informações estarão a todo o tempo atualizadas, para que possa estar sempre informado do tratamento que é feito dos seus dados pessoais.\n\n#### Pontos de contacto\n\nSempre que tiver alguma dúvida acerca do tratamento que a up_motion, Lda faz dos seus dados, ou para o exercício dos seus direitos, poderá contactar-nos, através dos canais abaixo:\n\nE-mail: rgpd@upmotion.com\n\nMorada: Rua António Nicolau D’Almeida, 45 – 1.8 Edifício Porto Office 4100-320 Porto | Portugal\n\nCaso pretenda apresentar alguma reclamação relativamente a matérias relacionadas com o tratamento dos seus dados pessoais poderá fazê-lo junto da Comissão Nacional de Proteção de Dados, autoridade de controlo competente em Portugal.\n\nPara mais informações, aceda a www.cnpd.pt",
+      "seoTitle": "Política de Privacidade | Up Motion",
+      "seoDescription": "Informação sobre o tratamento e proteção de dados pessoais na up_motion."
+    },
+    {
+      "priority": 3,
+      "title": "Cookie Notice",
+      "slug": "cookie-notice",
+      "subtitle": "Política de utilização de cookies no website da up_motion.",
+      "content": "## Notification Box\n\nOpen Demo\n\n## Notification Bar\n\nOpen Demo",
+      "seoTitle": "Cookie Notice | Up Motion",
+      "seoDescription": "Política de utilização de cookies no website da up_motion."
+    }
+  ],
+  "assets": {
+    "logo": "https://upmotion.pt/wp-content/uploads/2025/11/VERSOES-LOGO_UPM.png",
+    "heroImage": "https://upmotion.pt/wp-content/uploads/elementor/thumbs/programming-background-with-person-working-with-codes-computer-q65nyoe0uyvy9tzj8xzi81z5bw7a9e3d6pegra3ezk.png",
+    "digitalTransformationImage": "https://upmotion.pt/wp-content/uploads/elementor/thumbs/Fundo_2-q5opf497j1oc8xq9zufefar0wtj8fqgz06typnk5a0.png",
+    "fundingLogosBanner": "https://upmotion.pt/wp-content/uploads/2020/05/BARRA_LOGOS-01-1024x148.png",
+    "aboutHeroImage": "https://upmotion.pt/wp-content/uploads/elementor/thumbs/TD-2-q5l3x73szsbib2d5lzua1t5qdplixjv26kmvdahily.png",
+    "aboutSecondaryImage": "https://upmotion.pt/wp-content/uploads/2023/04/Q-1024x685.png"
+  }
+}

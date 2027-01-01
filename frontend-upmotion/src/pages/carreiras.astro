@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchStrapi, normalizeCollection } from '../lib/strapi';
+import type { UpMotionCareer } from '../lib/types';
+
+const raw = await fetchStrapi<{ data: UpMotionCareer[] }>('/api/upmotion-careers', {
+  sort: 'priority:asc',
+  locale: 'pt',
+  'filters[active][$eq]': true,
+  'pagination[pageSize]': 50,
+});
+const careers = normalizeCollection<UpMotionCareer>(raw);
+---
+
+<BaseLayout title="Carreiras | Up Motion" description="Oportunidades de carreira na Up Motion.">
+  <section class="hero" style="padding: 4rem 0 3.25rem;">
+    <div class="container">
+      <span class="eyebrow">Recrutamento</span>
+      <h1>Carreiras</h1>
+      <p class="hero-lead">
+        Junta-te a uma equipa versátil, dinâmica e focada em transformação digital, cibersegurança, sistemas e redes.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="careers-list">
+        {careers.map((career, idx) => (
+          <a href={`/carreiras/${career.slug}`} class="career-row">
+            <span class="career-num">{career.orderNumber || String(idx + 1).padStart(2, '0')}</span>
+            <div>
+              <div class="career-title">{career.title}</div>
+              {career.reference && (
+                <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft); margin-top: 0.2rem;">
+                  Ref.ª {career.reference} {career.workType ? `· ${career.workType}` : ''}
+                </div>
+              )}
+            </div>
+            <span class="career-loc">{career.location}</span>
+            <span style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--accent);">Ver vaga →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

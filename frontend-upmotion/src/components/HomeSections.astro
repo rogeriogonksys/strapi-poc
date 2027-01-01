@@ -1,0 +1,107 @@
+---
+import { formatDatePt, resolveMediaAssetUrl } from '../lib/strapi';
+import type { UpMotionCareer, UpMotionHomepage, UpMotionPost, UpMotionProject } from '../lib/types';
+
+interface Props {
+  homepage: UpMotionHomepage | null;
+  projects: UpMotionProject[];
+  featuredPosts: UpMotionPost[];
+  careers: UpMotionCareer[];
+}
+
+const { homepage, projects, featuredPosts, careers } = Astro.props;
+---
+
+<section class="section" id="projetos">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">I&amp;DT &amp; Agendas Mobilizadoras</span>
+        <h2 class="section-title">{homepage?.projectsTitle || 'Projetos'}</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      {projects.map((p) => {
+        const cover = resolveMediaAssetUrl(p.coverImage);
+        return (
+          <a href={`/projetos/${p.slug}`} class="card">
+            {cover && (
+              <div class="card-media logo-plate">
+                <img src={cover} alt={p.title} loading="lazy" />
+              </div>
+            )}
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+              {p.projectCode && <span class="tag">{p.projectCode}</span>}
+              {p.investment && <span class="tag tag-neutral">{p.investment}</span>}
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.shortDescription}</p>
+            <span class="card-link">Ver ficha do projeto →</span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="blog">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{homepage?.newsTitle || 'Notícias'}</span>
+        <h2 class="section-title">{homepage?.blogTitle || 'Blog'}</h2>
+      </div>
+      <a href="/blog" class="btn btn-outline btn-sm">Ver todos os artigos →</a>
+    </div>
+    <div class="grid-3">
+      {featuredPosts.map((post) => {
+        const cover = resolveMediaAssetUrl(post.coverImage);
+        return (
+          <a href={`/blog/${post.slug}`} class="card">
+            {cover ? (
+              <div class="card-media"><img src={cover} alt={post.title} loading="lazy" /></div>
+            ) : (
+              <div class="card-media post-fallback">UP_MOTION // BLOG</div>
+            )}
+            <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;font-family:var(--font-mono);font-size:0.76rem;color:var(--text-soft);">
+              {post.category && <span class="tag">{post.category}</span>}
+              {post.publishedDate && <span>{formatDatePt(post.publishedDate)}</span>}
+            </div>
+            <h3>{post.title}</h3>
+            {post.excerpt && <p>{post.excerpt.slice(0, 145)}...</p>}
+            <span class="card-link">Ler artigo →</span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="carreiras">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Equipa &amp; Talento</span>
+        <h2 class="section-title">{homepage?.careersTitle || 'Carreiras'}</h2>
+        {homepage?.careersIntro && <p class="section-lead">{homepage.careersIntro}</p>}
+      </div>
+      <a href="/carreiras" class="btn btn-outline btn-sm">Todas as vagas →</a>
+    </div>
+    <div class="careers-list">
+      <div class="career-header">
+        <span>#</span>
+        <span>Oportunidade</span>
+        <span>Localização</span>
+        <span style="text-align:right;">Detalhe</span>
+      </div>
+      {careers.map((c, idx) => (
+        <a href={`/carreiras/${c.slug}`} class="career-row">
+          <span class="career-num">{c.orderNumber || String(idx + 1).padStart(2, '0')}</span>
+          <span class="career-title">{c.title}</span>
+          <span class="career-loc">{c.location}</span>
+          <span class="career-cta">Ver mais →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_upmotion_metadata_items",
+  "info": {
+    "displayName": "metadata-item",
+    "description": "Par chave/valor para fichas técnicas de projetos e páginas Up Motion"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

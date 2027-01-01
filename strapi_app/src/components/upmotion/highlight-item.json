@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_upmotion_highlight_items",
+  "info": {
+    "displayName": "highlight-item",
+    "description": "Item de destaque, solução ou objetivo estratégico da Up Motion"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

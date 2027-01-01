@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { fetchStrapi, markdownToHtml, normalizeCollection } from '../../lib/strapi';
+import type { UpMotionCareer } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const raw = await fetchStrapi<{ data: UpMotionCareer[] }>('/api/upmotion-careers', {
+    locale: 'pt',
+    'pagination[pageSize]': 100,
+  });
+  return normalizeCollection<UpMotionCareer>(raw)
+    .filter((c) => Boolean(c.slug))
+    .map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const raw = await fetchStrapi<{ data: UpMotionCareer[] }>('/api/upmotion-careers', {
+  'filters[slug][$eq]': slug,
+  locale: 'pt',
+});
+const career = normalizeCollection<UpMotionCareer>(raw)[0];
+if (!career) return Astro.redirect('/carreiras');
+
+const detailsHtml = markdownToHtml(career.details);
+---
+
+<BaseLayout title={`${career.title} | Carreiras Up Motion`} description={career.summary}>
+  <section class="hero" style="padding: 4rem 0 3rem;">
+    <div class="container">
+      <a href="/carreiras" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">← Voltar às Carreiras</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.1rem 0 0.75rem;">
+        {career.location && <span class="tag">{career.location}</span>}
+        {career.workType && <span class="tag">{career.workType}</span>}
+        {career.reference && <span class="tag">Ref.ª {career.reference}</span>}
+      </div>
+      <h1>{career.title}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose" set:html={detailsHtml} />
+      <div style="margin-top: 2.75rem; display: flex; flex-wrap: wrap; gap: 0.9rem;">
+        <a
+          href={`/contactos?tipo=candidatura&ref=${encodeURIComponent(career.reference || career.slug)}&vaga=${encodeURIComponent(career.title)}`}
+          class="btn btn-primary"
+        >
+          Candidatar-me a esta vaga →
+        </a>
+        <a href="/carreiras" class="btn btn-outline">Ver outras vagas</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

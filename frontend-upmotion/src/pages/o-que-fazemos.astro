@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  fetchStrapi,
+  normalizeCollection,
+  normalizeSingle,
+  resolveMediaAssetUrl,
+} from '../lib/strapi';
+import type { UpMotionService, UpMotionSiteSetting } from '../lib/types';
+
+const [servicesRaw, settingsRaw] = await Promise.all([
+  fetchStrapi<{ data: UpMotionService[] }>('/api/upmotion-services', {
+    populate: '*',
+    sort: 'priority:asc',
+    locale: 'pt',
+    'pagination[pageSize]': 20,
+  }),
+  fetchStrapi<{ data: UpMotionSiteSetting | null }>('/api/upmotion-site-setting', {
+    locale: 'pt',
+  }),
+]);
+
+const services = normalizeCollection<UpMotionService>(servicesRaw);
+const settings = normalizeSingle<UpMotionSiteSetting>(settingsRaw);
+---
+
+<BaseLayout title="O que fazemos | Up Motion" description={settings?.servicesOverviewDescription}>
+  <section class="hero" style="padding: 4rem 0 3.25rem;">
+    <div class="container">
+      <span class="eyebrow">Portfólio Tecnológico</span>
+      <h1>O que fazemos</h1>
+      <p class="hero-lead">
+        Concentramo-nos nas áreas de transformação digital, consultoria, desenvolvimento e integração das soluções tecnológicas mais avançadas.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      {services.map((service) => {
+        const img = resolveMediaAssetUrl(service.image);
+        return (
+          <a href={`/${service.slug}`} class="card">
+            {img && (
+              <div class="card-media contain">
+                <img src={img} alt={service.title} loading="lazy" />
+              </div>
+            )}
+            <h3>{service.title}</h3>
+            {service.shortDescription && <p>{service.shortDescription}</p>}
+            <span class="card-link">Explorar área →</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  {settings?.servicesOverviewDescription && (
+    <section class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">Integração de Sistemas</span>
+        <h2 class="section-title">{settings.servicesOverviewTitle || 'Serviços'}</h2>
+        <p class="section-lead" style="max-width: 78ch;">{settings.servicesOverviewDescription}</p>
+        <div style="margin-top: 1.75rem;">
+          <a href="/contactos" class="btn btn-primary">Falar com a equipa →</a>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

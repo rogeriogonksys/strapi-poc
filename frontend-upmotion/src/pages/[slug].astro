@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  fetchStrapi,
+  markdownToHtml,
+  normalizeCollection,
+  resolveMediaAssetUrl,
+} from '../lib/strapi';
+import type { UpMotionPage, UpMotionService } from '../lib/types';
+
+export async function getStaticPaths() {
+  const [servicesRaw, pagesRaw] = await Promise.all([
+    fetchStrapi<{ data: UpMotionService[] }>('/api/upmotion-services', {
+      locale: 'pt',
+      'pagination[pageSize]': 50,
+    }),
+    fetchStrapi<{ data: UpMotionPage[] }>('/api/upmotion-pages', {
+      locale: 'pt',
+      'pagination[pageSize]': 50,
+    }),
+  ]);
+  const slugs = [
+    ...normalizeCollection<UpMotionService>(servicesRaw).map((s) => s.slug),
+    ...normalizeCollection<UpMotionPage>(pagesRaw).map((p) => p.slug),
+  ].filter(Boolean);
+
+  return [...new Set(slugs)].map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const [serviceRaw, pageRaw] = await Promise.all([
+  fetchStrapi<{ data: UpMotionService[] }>('/api/upmotion-services', {
+    'filters[slug][$eq]': slug,
+    locale: 'pt',
+    populate: '*',
+  }),
+  fetchStrapi<{ data: UpMotionPage[] }>('/api/upmotion-pages', {
+    'filters[slug][$eq]': slug,
+    locale: 'pt',
+    populate: '*',
+  }),
+]);
+
+const service = normalizeCollection<UpMotionService>(serviceRaw)[0];
+const page = !service ? normalizeCollection<UpMotionPage>(pageRaw)[0] : undefined;
+
+if (!service && !page) return Astro.redirect('/');
+
+const title = service?.title || page?.title || 'Up Motion';
+const subtitle = service?.shortDescription || page?.subtitle;
+const media = service?.image || page?.coverImage;
+const imgUrl = resolveMediaAssetUrl(media);
+const contentHtml = markdownToHtml(service?.content || page?.content);
+---
+
+<BaseLayout
+  title={service?.seoTitle || page?.seoTitle || `${title} | Up Motion`}
+  description={service?.seoDescription || page?.seoDescription || subtitle}
+>
+  <section class="hero" style="padding: 4rem 0 3.25rem;">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">{service ? 'O que fazemos' : 'Up Motion'}</span>
+        <h1>{title}</h1>
+        {subtitle && <p class="hero-lead">{subtitle}</p>}
+      </div>
+      {imgUrl && (
+        <div class="hero-media" style="padding: 1.25rem;">
+          <img src={imgUrl} alt={title} style="object-fit: contain; max-height: 280px;" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose" set:html={contentHtml} />
+
+      {service?.highlights && service.highlights.length > 0 && (
+        <div style="margin-top: 3rem;">
+          <span class="eyebrow">{service.highlightsTitle || 'Soluções'}</span>
+          <div class="grid-3" style="margin-top: 1rem;">
+            {service.highlights.map((h) => (
+              <div class="card">
+                <h3>{h.title}</h3>
+                {h.description && <p>{h.description}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div style="margin-top: 3rem; display: flex; gap: 0.9rem; flex-wrap: wrap;">
+        <a href="/contactos" class="btn btn-primary">Falar connosco →</a>
+        <a href="/" class="btn btn-outline">← Voltar ao início</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

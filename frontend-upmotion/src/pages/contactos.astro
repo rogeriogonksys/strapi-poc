@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchStrapi, normalizeSingle, PUBLIC_STRAPI_URL } from '../lib/strapi';
+import type { UpMotionSiteSetting } from '../lib/types';
+
+const raw = await fetchStrapi<{ data: UpMotionSiteSetting | null }>('/api/upmotion-site-setting', { locale: 'pt' });
+const settings = normalizeSingle<UpMotionSiteSetting>(raw);
+---
+
+<BaseLayout title="Contactos | Up Motion" description="Contacte a equipa Up Motion.">
+  <section class="hero" style="padding: 4rem 0 3.25rem;">
+    <div class="container">
+      <span class="eyebrow">Contactos</span>
+      <h1>{settings?.contactHeadline || 'Desenvolvemos um futuro digital'}</h1>
+      <p class="hero-lead">{settings?.contactSubtitle || 'Contacta-nos.'}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split" style="align-items: start;">
+      <div class="card">
+        <span class="eyebrow">Geral</span>
+        <h2 class="section-title" style="font-size: 1.45rem; margin-bottom: 1.15rem;">Fala diretamente connosco</h2>
+        <div class="meta-table" style="margin-top: 0;">
+          {settings?.phone && (
+            <div class="meta-row" style="grid-template-columns: 120px 1fr;">
+              <span class="meta-label">Telefone</span>
+              <a class="meta-value" href={`tel:${settings.phone.replace(/\s+/g, '')}`}>{settings.phone}</a>
+            </div>
+          )}
+          {settings?.email && (
+            <div class="meta-row" style="grid-template-columns: 120px 1fr;">
+              <span class="meta-label">Email</span>
+              <a class="meta-value" href={`mailto:${settings.email}`}>{settings.email}</a>
+            </div>
+          )}
+          {settings?.address && (
+            <div class="meta-row" style="grid-template-columns: 120px 1fr;">
+              <span class="meta-label">Localização</span>
+              <span class="meta-value">{settings.address}</span>
+            </div>
+          )}
+          {settings?.linkedinUrl && (
+            <div class="meta-row" style="grid-template-columns: 120px 1fr;">
+              <span class="meta-label">LinkedIn</span>
+              <a class="meta-value" href={settings.linkedinUrl} target="_blank" rel="noopener noreferrer" style="color: var(--accent);">
+                up-motion-lda →
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">Mensagem</span>
+        <h2 class="section-title" style="font-size: 1.45rem; margin-bottom: 1.15rem;">Envia-nos um pedido</h2>
+        <form id="upmotion-contact-form" class="form-grid" data-strapi-url={PUBLIC_STRAPI_URL}>
+          <div class="form-row-2">
+            <div class="field"><label for="name">Nome *</label><input id="name" name="name" type="text" required minlength="2" placeholder="O teu nome" /></div>
+            <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required placeholder="nome@empresa.pt" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label for="phone">Telefone</label><input id="phone" name="phone" type="tel" placeholder="+351 ..." /></div>
+            <div class="field">
+              <label for="contactType">Tipo *</label>
+              <select id="contactType" name="contactType" required>
+                <option value="geral">Geral</option>
+                <option value="comercial">Comercial / Projeto</option>
+                <option value="candidatura">Candidatura</option>
+                <option value="suporte">Suporte Técnico</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="subject">Assunto *</label><input id="subject" name="subject" type="text" required minlength="3" placeholder="Assunto da mensagem" /></div>
+          <input id="careerReference" name="careerReference" type="hidden" />
+          <div class="field"><label for="message">Mensagem *</label><textarea id="message" name="message" rows="5" required minlength="10" placeholder="Como podemos ajudar?"></textarea></div>
+          <div><button type="submit" class="btn btn-primary" id="submit-btn">Enviar mensagem →</button></div>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/contact-form.js"></script>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  fetchStrapi,
+  formatDatePt,
+  normalizeCollection,
+  resolveMediaAssetUrl,
+} from '../lib/strapi';
+import type { UpMotionPost } from '../lib/types';
+
+const raw = await fetchStrapi<{ data: UpMotionPost[] }>('/api/upmotion-posts', {
+  populate: '*',
+  sort: 'publishedDate:desc',
+  locale: 'pt',
+  'pagination[pageSize]': 50,
+});
+const posts = normalizeCollection<UpMotionPost>(raw);
+---
+
+<BaseLayout title="Blog e Notícias | Up Motion" description="Artigos sobre cibersegurança, resiliência, IA, cloud e transformação digital.">
+  <section class="hero" style="padding: 4rem 0 3.25rem;">
+    <div class="container">
+      <span class="eyebrow">Notícias &amp; Conhecimento</span>
+      <h1>Blog</h1>
+      <p class="hero-lead">
+        Artigos técnicos e insights sobre cibersegurança, ciber-resiliência, RGPD, inteligência artificial e transformação digital.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-3">
+      {posts.map((post) => {
+        const cover = resolveMediaAssetUrl(post.coverImage);
+        return (
+          <a href={`/blog/${post.slug}`} class="card">
+            {cover ? (
+              <div class="card-media">
+                <img src={cover} alt={post.title} loading="lazy" />
+              </div>
+            ) : (
+              <div class="card-media post-fallback">UP_MOTION // BLOG</div>
+            )}
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-soft);">
+              {post.category && <span class="tag">{post.category}</span>}
+              {post.publishedDate && <span>{formatDatePt(post.publishedDate)}</span>}
+            </div>
+            <h3>{post.title}</h3>
+            {post.excerpt && <p>{post.excerpt.slice(0, 155)}...</p>}
+            <span class="card-link">Ler artigo →</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  fetchStrapi,
+  markdownToHtml,
+  normalizeCollection,
+  resolveMediaAssetUrl,
+  resolveMediaUrl,
+} from '../../lib/strapi';
+import type { UpMotionProject } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const raw = await fetchStrapi<{ data: UpMotionProject[] }>('/api/upmotion-projects', {
+    locale: 'pt',
+    'pagination[pageSize]': 50,
+  });
+  return normalizeCollection<UpMotionProject>(raw)
+    .filter((p) => Boolean(p.slug))
+    .map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const raw = await fetchStrapi<{ data: UpMotionProject[] }>('/api/upmotion-projects', {
+  'filters[slug][$eq]': slug,
+  locale: 'pt',
+  populate: '*',
+});
+const project = normalizeCollection<UpMotionProject>(raw)[0];
+if (!project) return Astro.redirect('/');
+
+const cover = resolveMediaAssetUrl(project.coverImage);
+const banner = resolveMediaUrl(project.fundingBanner?.url);
+const bodyHtml = markdownToHtml(project.description);
+---
+
+<BaseLayout title={project.seoTitle || `${project.title} | Up Motion`} description={project.seoDescription}>
+  <section class="hero" style="padding: 4rem 0 3.25rem;">
+    <div class="container split">
+      <div>
+        <a href="/#projetos" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">← Voltar aos Projetos</a>
+        <div style="margin: 1rem 0 0.75rem;">
+          {project.projectCode && <span class="tag">{project.projectCode}</span>}
+        </div>
+        <h1>{project.title}</h1>
+        {project.agendaName && <p class="hero-lead">{project.agendaName}</p>}
+      </div>
+      {cover && (
+        <div class="hero-media" style="background: #fff; padding: 1.5rem;">
+          <img src={cover} alt={project.title} style="object-fit: contain; max-height: 240px;" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {project.metadata && project.metadata.length > 0 && (
+        <div style="margin-bottom: 2.5rem;">
+          <span class="eyebrow">Ficha Técnica</span>
+          <div class="meta-table">
+            {project.metadata.map((m) => (
+              <div class="meta-row">
+                <div class="meta-label">{m.label}</div>
+                <div class="meta-value">{m.value}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="prose" set:html={bodyHtml} />
+
+      {project.objectives && project.objectives.length > 0 && (
+        <div style="margin-top: 3rem;">
+          <span class="eyebrow">Objetivos Estratégicos</span>
+          <div class="grid-2" style="margin-top: 1rem;">
+            {project.objectives.map((obj) => (
+              <div class="card">
+                <h3>{obj.title}</h3>
+                {obj.description && <p>{obj.description}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {banner && (
+        <div style="margin-top: 3rem; padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); display: flex; justify-content: center;">
+          <img src={banner} alt={`Financiamento ${project.title}`} />
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

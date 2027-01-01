@@ -1,0 +1,181 @@
+---
+import '../styles/global.css';
+import { fetchStrapi, normalizeSingle, resolveMediaUrl } from '../lib/strapi';
+import type { UpMotionSiteSetting } from '../lib/types';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+let settings: UpMotionSiteSetting | null = null;
+try {
+  const raw = await fetchStrapi<{ data: UpMotionSiteSetting | null }>('/api/upmotion-site-setting', {
+    populate: '*',
+    locale: 'pt',
+  });
+  settings = normalizeSingle<UpMotionSiteSetting>(raw);
+} catch {
+  settings = null;
+}
+
+const siteName = settings?.siteName || 'Up Motion';
+const {
+  title = `${siteName} - Serviços e soluções de TI`,
+  description = settings?.tagline || 'Juntos, olhamos para o futuro',
+} = Astro.props;
+
+const logoUrl = resolveMediaUrl(settings?.logo?.url);
+const fundingBannerUrl = resolveMediaUrl(settings?.fundingLogosBanner?.url);
+
+const baseHeaderLinks = settings?.headerLinks?.length
+  ? settings.headerLinks
+  : [
+      { label: 'Sobre nós', url: '/sobre-nos' },
+      { label: 'O que fazemos', url: '/o-que-fazemos' },
+      { label: 'Carreiras', url: '/carreiras' },
+      { label: 'Contactos', url: '/contactos' },
+    ];
+
+const navLinks = baseHeaderLinks.some((l) => l.url === '/blog')
+  ? baseHeaderLinks
+  : [...baseHeaderLinks.slice(0, 2), { label: 'Blog', url: '/blog' }, ...baseHeaderLinks.slice(2)];
+
+const footerGeneralLinks = settings?.footerGeneralLinks?.length
+  ? settings.footerGeneralLinks
+  : [
+      { label: 'Sobre nós', url: '/sobre-nos' },
+      { label: 'Contactos', url: '/contactos' },
+    ];
+
+const footerMenuLinks = settings?.footerMenuLinks?.length
+  ? settings.footerMenuLinks
+  : [
+      { label: 'IoT', url: '/iot' },
+      { label: 'Big Data / Analytics', url: '/big-data-analytics' },
+      { label: 'Mobilidade', url: '/mobilidade' },
+      { label: 'Sistemas de Segurança Eletrónica', url: '/sistemas-de-seguranca-eletronica' },
+    ];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050507" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="/" class="brand" aria-label={siteName}>
+          {logoUrl ? (
+            <img src={logoUrl} alt={siteName} class="brand-logo" loading="eager" />
+          ) : (
+            <span class="brand-wordmark">up<span>_</span>motion</span>
+          )}
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          Menu
+        </button>
+
+        <div class="nav-wrap">
+          <nav class="nav-links" id="main-nav" aria-label="Navegação principal">
+            {navLinks.filter((l) => l.url !== '/contactos').map((link) => {
+              const target = link.url.replace(/\/$/, '') || '/';
+              const isActive = currentPath === target || (target !== '/' && currentPath.startsWith(`${target}/`));
+              return (
+                <a href={link.url} class={isActive ? 'is-active' : undefined}>
+                  {link.label}
+                </a>
+              );
+            })}
+            <a href="/contactos" class={`nav-mobile-only ${currentPath === '/contactos' ? 'is-active' : ''}`}>
+              Contactos
+            </a>
+          </nav>
+          <a href="/contactos" class="btn btn-outline btn-sm nav-cta-desktop">
+            Contactos →
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 1rem;">
+              {logoUrl ? (
+                <img src={logoUrl} alt={siteName} class="brand-logo" />
+              ) : (
+                <span class="brand-wordmark">up<span>_</span>motion</span>
+              )}
+            </a>
+            <p class="section-lead" style="margin-top: 0.5rem; font-size: 0.92rem;">
+              {settings?.tagline || 'Juntos, olhamos para o futuro'}
+            </p>
+            <div style="margin-top: 1rem; display: grid; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
+              {settings?.phone && <a href={`tel:${settings.phone.replace(/\s+/g, '')}`}>{settings.phone}</a>}
+              {settings?.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+              {settings?.linkedinUrl && (
+                <a href={settings.linkedinUrl} target="_blank" rel="noopener noreferrer" style="color: var(--accent); margin-top: 0.35rem;">
+                  LinkedIn →
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <h4>Geral</h4>
+            <ul class="footer-links">
+              {footerGeneralLinks.map((link) => (
+                <li><a href={link.url}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4>Menu</h4>
+            <ul class="footer-links">
+              {footerMenuLinks.map((link) => (
+                <li><a href={link.url}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {fundingBannerUrl && (
+          <div class="funding-bar">
+            <img src={fundingBannerUrl} alt="Apoios e Financiamento" loading="lazy" />
+          </div>
+        )}
+
+        <div class="footer-bottom">
+          <span>{settings?.copyrightText || '© up_motion. Todos os direitos reservados.'}</span>
+          <span>Strapi Multi-Site CMS</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById('nav-toggle');
+      const nav = document.getElementById('main-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      }
+    </script>
+  </body>
+</html>

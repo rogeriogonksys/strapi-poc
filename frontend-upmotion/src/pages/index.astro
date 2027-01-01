@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeSections from '../components/HomeSections.astro';
+import { fetchStrapi, normalizeCollection, normalizeSingle, resolveMediaAssetUrl, resolveMediaUrl } from '../lib/strapi';
+import type { UpMotionCareer, UpMotionHomepage, UpMotionPost, UpMotionProject, UpMotionService } from '../lib/types';
+
+const [hpRaw, svcRaw, prjRaw, postRaw, carRaw] = await Promise.all([
+  fetchStrapi<{ data: UpMotionHomepage | null }>('/api/upmotion-homepage', { populate: '*', locale: 'pt' }),
+  fetchStrapi<{ data: UpMotionService[] }>('/api/upmotion-services', { populate: '*', sort: 'priority:asc', locale: 'pt', 'pagination[pageSize]': 12 }),
+  fetchStrapi<{ data: UpMotionProject[] }>('/api/upmotion-projects', { populate: '*', sort: 'priority:asc', locale: 'pt', 'pagination[pageSize]': 12 }),
+  fetchStrapi<{ data: UpMotionPost[] }>('/api/upmotion-posts', { populate: '*', sort: 'publishedDate:desc', locale: 'pt', 'filters[featuredOnHome][$eq]': true, 'pagination[pageSize]': 3 }),
+  fetchStrapi<{ data: UpMotionCareer[] }>('/api/upmotion-careers', { sort: 'priority:asc', locale: 'pt', 'filters[active][$eq]': true, 'pagination[pageSize]': 20 }),
+]);
+
+const homepage = normalizeSingle<UpMotionHomepage>(hpRaw);
+const services = normalizeCollection<UpMotionService>(svcRaw);
+const projects = normalizeCollection<UpMotionProject>(prjRaw);
+const featuredPosts = normalizeCollection<UpMotionPost>(postRaw);
+const careers = normalizeCollection<UpMotionCareer>(carRaw);
+// Use original full-resolution panoramic hero banner (2100x400)
+const heroBannerUrl =
+  resolveMediaUrl(homepage?.heroImage?.url) ||
+  'https://upmotion.pt/wp-content/uploads/elementor/thumbs/programming-background-with-person-working-with-codes-computer-q65nyoe0uyvy9tzj8xzi81z5bw7a9e3d6pegra3ezk.png';
+const dtImg = resolveMediaUrl(homepage?.digitalTransformationImage?.url) || resolveMediaAssetUrl(homepage?.digitalTransformationImage);
+---
+
+<BaseLayout title={homepage?.seoTitle || 'Up Motion - Serviços e soluções de TI'} description={homepage?.seoDescription}>
+  <section class="hero-banner" style={`background-image: url('${heroBannerUrl}');`}>
+    <div class="container hero-banner-inner">
+      <span class="eyebrow">up_motion · Serviços e Soluções de TI</span>
+      <h1>
+        {homepage?.heroTitle || 'Olhamos para o Futuro'}<span class="accent-cursor">_</span>
+      </h1>
+      <p class="hero-lead">{homepage?.heroSubtitle}</p>
+      <div class="hero-actions">
+        <a href="/o-que-fazemos" class="btn btn-primary">O que fazemos →</a>
+        <a href="/contactos" class="btn btn-outline">Contacta-nos</a>
+      </div>
+
+      {services.length > 0 && (
+        <div class="hero-pillars">
+          {services.slice(0, 4).map((s, idx) => (
+            <a href={`/${s.slug}`} class="hero-pillar">
+              <span class="hero-pillar-num">{String(idx + 1).padStart(2, '0')} //</span>
+              <span class="hero-pillar-title">{s.title}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="showcase-panel split">
+        <div>
+          <span class="eyebrow">Inovação &amp; Futuro</span>
+          <h2 class="section-title">{homepage?.digitalTransformationTitle || 'Transformação Digital'}</h2>
+          <p class="section-lead">{homepage?.digitalTransformationDescription}</p>
+          <div style="margin-top: 1.75rem;">
+            <a href={homepage?.digitalTransformationCtaHref || '/transformacao-digital'} class="btn btn-primary">
+              {homepage?.digitalTransformationCtaLabel || 'Ver mais'} →
+            </a>
+          </div>
+        </div>
+        {dtImg && <div class="split-media"><img src={dtImg} alt="Transformação Digital" loading="lazy" /></div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="o-que-fazemos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Áreas de Atuação</span>
+          <h2 class="section-title">{homepage?.whatWeDoTitle || 'O que fazemos'}</h2>
+        </div>
+        <a href="/o-que-fazemos" class="btn btn-outline btn-sm">Ver todas →</a>
+      </div>
+      <div class="grid-4">
+        {services.map((s, idx) => {
+          const img = resolveMediaAssetUrl(s.image);
+          return (
+            <a href={`/${s.slug}`} class="card">
+              <span class="card-index">{String(idx + 1).padStart(2, '0')} / ÁREA</span>
+              {img && <div class="card-media contain"><img src={img} alt={s.title} loading="lazy" /></div>}
+              <h3>{s.title}</h3>
+              {s.shortDescription && <p>{s.shortDescription}</p>}
+              <span class="card-link">Ver mais →</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <HomeSections
+    homepage={homepage}
+    projects={projects}
+    featuredPosts={featuredPosts}
+    careers={careers}
+  />
+</BaseLayout>

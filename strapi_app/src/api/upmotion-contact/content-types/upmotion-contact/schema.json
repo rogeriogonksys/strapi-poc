@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "upmotion_contacts",
+  "info": {
+    "singularName": "upmotion-contact",
+    "pluralName": "upmotion-contacts",
+    "displayName": "Up Motion - Contacto",
+    "description": "Submissões de contactos e candidaturas do site Up Motion"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string",
+      "required": true,
+      "minLength": 3
+    },
+    "contactType": {
+      "type": "enumeration",
+      "enum": [
+        "geral",
+        "comercial",
+        "candidatura",
+        "suporte"
+      ],
+      "default": "geral",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true,
+      "minLength": 10
+    },
+    "careerReference": {
+      "type": "string"
+    },
+    "sourcePage": {
+      "type": "string"
+    }
+  }
+}

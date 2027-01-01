@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  fetchStrapi,
+  markdownToHtml,
+  normalizeSingle,
+  resolveMediaAssetUrl,
+} from '../lib/strapi';
+import type { UpMotionAbout } from '../lib/types';
+
+const raw = await fetchStrapi<{ data: UpMotionAbout | null }>('/api/upmotion-about', {
+  populate: '*',
+  locale: 'pt',
+});
+const about = normalizeSingle<UpMotionAbout>(raw);
+const heroImg = resolveMediaAssetUrl(about?.heroImage);
+const secondaryImg = resolveMediaAssetUrl(about?.secondaryImage);
+const bodyHtml = markdownToHtml(about?.content);
+---
+
+<BaseLayout title={about?.seoTitle || 'Sobre nós | Up Motion'} description={about?.seoDescription}>
+  <section class="hero" style="padding: 4rem 0 3.5rem;">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">{about?.brandLabel || 'up_motion'}</span>
+        <h1>{about?.title || 'Sobre nós'}</h1>
+        {about?.summary && <p class="hero-lead">{about.summary}</p>}
+        {about?.foundedYear && (
+          <div style="display: inline-flex; align-items: baseline; gap: 0.75rem; padding: 0.85rem 1.25rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+            <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase;">
+              {about.foundedLabel || 'Nasceu em'}
+            </span>
+            <span style="font-family: var(--font-mono); font-size: 1.85rem; font-weight: 700; color: var(--accent);">
+              {about.foundedYear}
+            </span>
+          </div>
+        )}
+      </div>
+      {heroImg && (
+        <div class="hero-media">
+          <img src={heroImg} alt={about?.title || 'Sobre nós'} />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split" style="align-items: start;">
+      <div class="prose" set:html={bodyHtml} />
+      {secondaryImg && (
+        <div class="split-media">
+          <img src={secondaryImg} alt="Up Motion Equipa e Tecnologia" loading="lazy" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  {about?.sectors && about.sectors.length > 0 && (
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Experiência Multissetorial</span>
+            <h2 class="section-title">Setores de Atividade</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          {about.sectors.map((sector) => (
+            <div class="card">
+              <h3>{sector.title}</h3>
+              {sector.description && <p>{sector.description}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

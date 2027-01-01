@@ -52,6 +52,24 @@ services:
     networks:
       - strapi-net
 
+  frontend-upmotion:
+    image: node:22-alpine
+    container_name: astro_frontend_upmotion
+    restart: unless-stopped
+    working_dir: /app
+    depends_on:
+      - strapi
+    environment:
+      STRAPI_INTERNAL_URL: http://strapi:1337
+      PUBLIC_STRAPI_URL: http://192.168.1.239:1337
+    ports:
+      - "2022:2022"
+    volumes:
+      - ./frontend-upmotion:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 2022"
+    networks:
+      - strapi-net
+
 networks:
   strapi-net:
     driver: bridge

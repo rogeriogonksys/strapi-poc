@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_upmotion_link_items",
+  "info": {
+    "displayName": "link-item",
+    "description": "Link de navegação ou rodapé da Up Motion"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
