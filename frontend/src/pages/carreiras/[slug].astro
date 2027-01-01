@@ -84,12 +84,38 @@ if (!career) {
 ---
 
 <BaseLayout title={`${career.title} | GONKSYS`} locale={locale}>
-  <section class="section">
+  <section class="page-hero">
     <div class="container">
-      <h1 style="margin:0 0 .8rem;font-size:2.2rem;">{career.title}</h1>
-      {career.location && <p class="muted" style="margin:0 0 1rem;">{career.location}</p>}
-      {career.description && <p>{career.description}</p>}
-      {career.details && <div class="card" style="margin-top:1rem;" set:html={career.details} />}
+      <a class="back-link" href={withLocale('/carreiras', locale)}>
+        <span aria-hidden="true">←</span>
+        <span>{isEnglish ? 'Back to careers' : 'Voltar às carreiras'}</span>
+      </a>
+      <h1>{career.title}</h1>
+      {career.location && <span class="page-hero-badge">{career.location}</span>}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        {career.description && <p class="detail-lead">{career.description}</p>}
+        {career.details && <div class="card detail-prose" set:html={career.details} />}
+      </div>
+      <aside class="card detail-aside">
+        <span class="section-eyebrow">{isEnglish ? 'Apply now' : 'Candidatura'}</span>
+        <h3>{isEnglish ? 'Interested in this role?' : 'Interessado nesta vaga?'}</h3>
+        <p>
+          {isEnglish
+            ? 'Send us your CV or LinkedIn profile and our talent team will get back to you.'
+            : 'Envie-nos o seu CV ou perfil LinkedIn e a nossa equipa entrará em contacto.'}
+        </p>
+        <a
+          class="btn"
+          href={`mailto:geral@gonksys.com?subject=${encodeURIComponent(`${isEnglish ? 'Application' : 'Candidatura'}: ${career.title}`)}`}
+        >
+          <span>{isEnglish ? 'Apply via email' : 'Candidatar por email'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </aside>
     </div>
   </section>
 </BaseLayout>

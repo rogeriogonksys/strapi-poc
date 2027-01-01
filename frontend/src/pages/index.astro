@@ -32,13 +32,25 @@ type Homepage = {
   careersIntro?: string;
   newsTitle?: string;
   partnersTitle?: string;
+  manualCtaLabel?: string;
+};
+
+type MediaRef = {
+  url?: string;
+  formats?: Record<string, { url?: string } | undefined>;
 };
 
 type Service = { name: string; slug?: string; description?: string };
 type Career = { title: string; slug?: string; location?: string; description?: string };
-type Article = { title: string; description: string; image?: { url?: string } };
-type Solution = { title: string; description: string; tagline?: string };
+type Article = { title: string; description: string; image?: MediaRef };
+type Solution = { title: string; description: string; tagline?: string; image?: MediaRef };
 type Partner = { name: string; website?: string; logo?: { url?: string } };
+
+function normalizeExternalUrl(website?: string) {
+  if (!website) return '';
+  if (/^https?:\/\//i.test(website)) return website;
+  return `https://${website}`;
+}
 
 const locale = getLocaleFromUrl(Astro.url);
 const isEnglish = locale === 'en';
@@ -83,6 +95,7 @@ const [homepageRaw, servicesRaw, careersRaw, articlesRaw, solutionsRaw, partners
       locale,
       sort: 'priority:asc',
       'pagination[limit]': 6,
+      populate: 'image',
     }),
     fetchStrapi<{ data: Array<Partner | { attributes: Partner }> }>('/api/partners', {
       locale,
@@ -111,6 +124,18 @@ const partners = normalizeCollection<Partner>(
 const partnersWithLogo = partners.filter((partner) => Boolean(partner.logo?.url));
 const partnerMarqueeItems = [...partnersWithLogo, ...partnersWithLogo];
 const newsHref = withLocale('/noticias', locale);
+const careersHref = withLocale('/carreiras', locale);
+const pillars = isEnglish
+  ? [
+      { title: 'We Connect', text: 'Resilient networks, hybrid cloud, and modern infrastructure.' },
+      { title: 'We Protect', text: '24/7 cyber resilience, threat detection, and compliance.' },
+      { title: 'We Innovate', text: 'Practical execution designed for measurable business impact.' },
+    ]
+  : [
+      { title: 'Conectamos', text: 'Redes resilientes, cloud híbrida e infraestrutura moderna.' },
+      { title: 'Protegemos', text: 'Ciber-resiliência 24/7, deteção de ameaças e conformidade.' },
+      { title: 'Inovamos', text: 'Execução prática orientada para impacto mensurável no negócio.' },
+    ];
 ---
 
 <BaseLayout
@@ -118,9 +143,11 @@ const newsHref = withLocale('/noticias', locale);
   locale={locale}
 >
   <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
-      <div>
+      <div class="hero-copy">
         <p class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
           {homepage?.heroEyebrow ||
             (isEnglish
               ? 'Technology consulting and cybersecurity'
@@ -132,7 +159,7 @@ const newsHref = withLocale('/noticias', locale);
               ? 'We turn digital strategy into measurable outcomes.'
               : 'Transformamos estratégia digital em resultados mensuráveis.')}
         </h1>
-        <p>
+        <p class="hero-lead">
           {homepage?.heroLead ||
             (isEnglish
               ? 'We support teams in cloud, security operations, and product acceleration with practical execution and impact focus.'
@@ -140,23 +167,26 @@ const newsHref = withLocale('/noticias', locale);
         </p>
         <div class="hero-actions">
           <a
-            class="btn"
+            class="btn btn-lg"
             href={withLocale(homepage?.heroPrimaryCtaHref || '/#servicos', locale)}
           >
-            {homepage?.heroPrimaryCtaLabel || (isEnglish ? 'Explore services' : 'Conhecer serviços')}
+            <span>{homepage?.heroPrimaryCtaLabel || (isEnglish ? 'Explore services' : 'Conhecer serviços')}</span>
+            <span aria-hidden="true">→</span>
           </a>
-          <a class="btn btn-secondary" href={withLocale(homepage?.heroSecondaryCtaHref || '/carreiras', locale)}>
+          <a class="btn btn-lg btn-hero-secondary" href={withLocale(homepage?.heroSecondaryCtaHref || '/carreiras', locale)}>
             {homepage?.heroSecondaryCtaLabel || (isEnglish ? 'View careers' : 'Ver carreiras')}
           </a>
         </div>
-        <div class="hero-badges">
-          <span>{homepage?.socTitle || 'SOC & Cyber Defense'}</span>
-          <span>{homepage?.socBadgeOne || 'Monitorização 24/7'}</span>
-          <span>{homepage?.socBadgeTwo || 'Threat Detection'}</span>
-          <span>{homepage?.socBadgeThree || 'Incident Response'}</span>
-        </div>
       </div>
-      <div class="hero-panel">
+
+      <aside class="hero-panel" aria-label={homepage?.socTitle || 'SOC & Cyber Defense'}>
+        <div class="hero-panel-top">
+          <span class="hero-panel-kicker">{homepage?.socTitle || 'SOC & Cyber Defense'}</span>
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            {isEnglish ? 'Active 24/7' : 'Ativo 24/7'}
+          </span>
+        </div>
         <h3>{isEnglish ? 'Security Operations' : 'Operações de Segurança'}</h3>
         <p class="muted">
           {isEnglish
@@ -173,22 +203,72 @@ const newsHref = withLocale('/noticias', locale);
             <span>{homepage?.heroProjectsLabel || (isEnglish ? 'Projects delivered' : 'Projetos entregues')}</span>
           </article>
         </div>
-      </div>
+        <div class="hero-badges">
+          <span>{homepage?.socBadgeOne || 'Monitorização 24/7'}</span>
+          <span>{homepage?.socBadgeTwo || 'Threat Detection'}</span>
+          <span>{homepage?.socBadgeThree || 'Incident Response'}</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pillars-strip" aria-label={isEnglish ? 'Core principles' : 'Pilares GONKSYS'}>
+    <div class="container pillars-grid">
+      {pillars.map((pillar, index) => (
+        <article class="pillar-item">
+          <span class="pillar-num">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <strong>{pillar.title}</strong>
+            <p>{pillar.text}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
   <section class="section section-soft" id="solucoes">
     <div class="container">
       <div class="section-head">
-        <h2>{homepage?.solutionsTitle || (isEnglish ? 'Solutions' : 'Soluções')}</h2>
+        <div>
+          <span class="section-eyebrow">{isEnglish ? 'Portfolio' : 'Portfólio'}</span>
+          <h2>{homepage?.solutionsTitle || (isEnglish ? 'Solutions' : 'Soluções')}</h2>
+        </div>
+        <p class="section-subtitle">
+          {isEnglish
+            ? 'Integrated architectures engineered for resilience, performance, and business continuity.'
+            : 'Arquiteturas integradas desenhadas para resiliência, desempenho e continuidade de negócio.'}
+        </p>
       </div>
-      <div class="grid">
-        {solutions.map((solution) => (
-          <article class="card">
-            <h3>{solution.title}</h3>
-            <p>{solution.tagline || solution.description}</p>
-          </article>
-        ))}
+      <div class="solutions-grid">
+        {solutions.map((solution, index) => {
+          const imageUrl = resolveMediaAssetUrl(solution.image, ['medium', 'small', 'thumbnail']);
+
+          return (
+            <article class="card card-solution">
+              {imageUrl && (
+                <div class="card-solution-media">
+                  <img
+                    src={imageUrl}
+                    alt={solution.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="card-solution-index">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+              )}
+              <div class="card-solution-body">
+                {!imageUrl && (
+                  <span class="card-solution-index card-solution-index-inline">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                )}
+                {solution.tagline && <p class="card-solution-tagline">{solution.tagline}</p>}
+                <h3>{solution.title}</h3>
+                <p>{solution.description}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -196,18 +276,59 @@ const newsHref = withLocale('/noticias', locale);
   <section class="section section-contrast" id="servicos">
     <div class="container">
       <div class="section-head">
-        <h2>{homepage?.servicesTitle || (isEnglish ? 'Services' : 'Serviços')}</h2>
+        <div>
+          <span class="section-eyebrow">{isEnglish ? 'Capabilities' : 'Capacidades'}</span>
+          <h2>{homepage?.servicesTitle || (isEnglish ? 'Services' : 'Serviços')}</h2>
+        </div>
+        <p class="section-subtitle">
+          {isEnglish
+            ? 'End-to-end delivery from strategic advisory to 24/7 managed operations.'
+            : 'Acompanhamento ponta a ponta, desde a consultoria estratégica até à operação contínua.'}
+        </p>
       </div>
-      <div class="grid">
-        {services.map((service) => {
+      <div class="services-grid">
+        {services.map((service, index) => {
           const serviceSlug = service.slug || slugify(service.name);
           const isProject =
             serviceSlug === 'projeto' ||
             serviceSlug === 'projects' ||
             /^(projeto|project|projects)$/i.test(service.name);
+          const iconIndex = index % 4;
 
           return (
-            <article class="card">
+            <article class="card card-service">
+              <div class="card-service-top">
+                <span class="service-icon" aria-hidden="true">
+                  {iconIndex === 0 && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M12 2L3 7l9 5 9-5-9-5z"></path>
+                      <path d="M3 17l9 5 9-5"></path>
+                      <path d="M3 12l9 5 9-5"></path>
+                    </svg>
+                  )}
+                  {iconIndex === 1 && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                      <path d="M14 17.5h7M17.5 14v7"></path>
+                    </svg>
+                  )}
+                  {iconIndex === 2 && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                  )}
+                  {iconIndex === 3 && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 7v5l3 3"></path>
+                    </svg>
+                  )}
+                </span>
+                <span class="service-step">{String(index + 1).padStart(2, '0')}</span>
+              </div>
               <h3>{service.name}</h3>
               <p>
                 {service.description ||
@@ -216,17 +337,20 @@ const newsHref = withLocale('/noticias', locale);
                     : 'Serviço especializado para acelerar resultados.')}
               </p>
               {serviceSlug && (
-                <p style="margin-top: 0.7rem;">
-                  <a class="btn" href={withLocale(`/servicos/${serviceSlug}`, locale)}>
-                    {isProject
-                      ? isEnglish
-                        ? 'View projects'
-                        : 'Ver projetos'
-                      : isEnglish
-                        ? 'View service'
-                        : 'Ver serviço'}
+                <div class="card-service-footer">
+                  <a class="link-arrow" href={withLocale(`/servicos/${serviceSlug}`, locale)}>
+                    <span>
+                      {isProject
+                        ? isEnglish
+                          ? 'View projects'
+                          : 'Ver projetos'
+                        : isEnglish
+                          ? 'View service'
+                          : 'Ver serviço'}
+                    </span>
+                    <span aria-hidden="true">→</span>
                   </a>
-                </p>
+                </div>
               )}
             </article>
           );
@@ -235,73 +359,108 @@ const newsHref = withLocale('/noticias', locale);
     </div>
   </section>
 
-  <section class="section section-news">
+  <section class="section section-news" id="noticias">
     <div class="container">
       <div class="section-head">
-        <h2>{homepage?.newsTitle || (isEnglish ? 'News' : 'Notícias')}</h2>
-        <a href={newsHref}>{isEnglish ? 'View all' : 'Ver todos'}</a>
+        <div>
+          <span class="section-eyebrow section-eyebrow-light">{isEnglish ? 'Insights' : 'Atualidade'}</span>
+          <h2>{homepage?.newsTitle || (isEnglish ? 'News' : 'Notícias')}</h2>
+        </div>
+        <a class="btn-outline-light" href={newsHref}>
+          <span>{isEnglish ? 'View all' : 'Ver todos'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
       <div class="grid resources-grid">
         {articles.map((article) => (
           <article class="card card-resource">
             {article.image?.url && (
-              <img
-                src={resolveMediaAssetUrl(article.image)}
-                alt={article.title}
-                class="card-resource-image"
-                loading="lazy"
-              />
+              <div class="card-resource-media">
+                <img
+                  src={resolveMediaAssetUrl(article.image)}
+                  alt={article.title}
+                  class="card-resource-image"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             )}
-            <h3>{article.title}</h3>
-            <p>{article.description}</p>
+            <div class="card-resource-body">
+              <h3>{article.title}</h3>
+              <p>{article.description}</p>
+            </div>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section section-partners">
+  <section class="section section-partners" id="parceiros">
     <div class="container">
       <p class="partners-eyebrow">{homepage?.partnersTitle || 'OUR COMMITMENT, YOUR TRUST'}</p>
     </div>
     {partnersWithLogo.length > 0 && (
       <div class="partners-marquee" aria-label={isEnglish ? 'Partners carousel' : 'Carrossel de parceiros'}>
         <div class="partners-marquee-track">
-          {partnerMarqueeItems.map((partner) => (
-            <span class="partner-item">
-              {partner.logo?.url &&
-                (partner.website ? (
-                  <a href={partner.website} target="_blank" rel="noreferrer" class="partner-logo-link" aria-label={partner.name}>
+          {partnerMarqueeItems.map((partner) => {
+            const partnerHref = normalizeExternalUrl(partner.website);
+
+            return (
+              <span class="partner-item">
+                {partner.logo?.url &&
+                  (partnerHref ? (
+                    <a href={partnerHref} target="_blank" rel="noreferrer" class="partner-logo-link" aria-label={partner.name}>
+                      <img
+                        src={resolveMediaUrl(partner.logo.url)}
+                        alt={partner.name}
+                        class="partner-logo"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                  ) : (
                     <img
                       src={resolveMediaUrl(partner.logo.url)}
                       alt={partner.name}
                       class="partner-logo"
                       loading="lazy"
+                      decoding="async"
                     />
-                  </a>
-                ) : (
-                  <img
-                    src={resolveMediaUrl(partner.logo.url)}
-                    alt={partner.name}
-                    class="partner-logo"
-                    loading="lazy"
-                  />
-                ))}
-            </span>
-          ))}
+                  ))}
+              </span>
+            );
+          })}
         </div>
       </div>
     )}
   </section>
 
   <section class="section section-soft" id="careers">
-    <div class="container">
-      <div class="section-head">
+    <div class="container careers-split">
+      <div class="careers-intro-col">
+        <span class="section-eyebrow">{isEnglish ? 'Talent' : 'Talento'}</span>
         <h2>{homepage?.careersTitle || (isEnglish ? 'Careers' : 'Carreiras')}</h2>
+        <p class="muted careers-lead">
+          {homepage?.careersIntro || (isEnglish ? 'Join the GONKSYS team.' : 'Junta-te à equipa GONKSYS.')}
+        </p>
+        <div class="careers-meta">
+          <span class="careers-count-pill">
+            {careers.length}{' '}
+            {isEnglish
+              ? careers.length === 1
+                ? 'open role'
+                : 'open roles'
+              : careers.length === 1
+                ? 'vaga aberta'
+                : 'vagas abertas'}
+          </span>
+        </div>
+        <a class="btn btn-secondary" href={careersHref}>
+          <span>{isEnglish ? 'All careers' : 'Ver todas as carreiras'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
-      <p class="muted">
-        {homepage?.careersIntro || (isEnglish ? 'Join the GONKSYS team.' : 'Junta-te à equipa GONKSYS.')}
-      </p>
+
       <div class="careers-list" role="list">
         {careers.map((career) => {
           const careerSlug = career.slug || slugify(career.title);
@@ -311,7 +470,9 @@ const newsHref = withLocale('/noticias', locale);
               <summary class="career-summary">
                 <span class="career-summary-main">
                   <strong>{career.title}</strong>
-                  <small>{career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}</small>
+                  <small class="career-location-pill">
+                    {career.location || (isEnglish ? 'Remote / Hybrid' : 'Remoto / Híbrido')}
+                  </small>
                 </span>
                 <span class="career-toggle" aria-hidden="true">
                   <span class="career-toggle-icon"></span>
@@ -326,8 +487,9 @@ const newsHref = withLocale('/noticias', locale);
                 </p>
                 {careerSlug && (
                   <p>
-                    <a class="btn" href={withLocale(`/carreiras/${careerSlug}`, locale)}>
-                      {isEnglish ? 'See more' : 'Ver mais'}
+                    <a class="btn btn-sm" href={withLocale(`/carreiras/${careerSlug}`, locale)}>
+                      <span>{isEnglish ? 'See more' : 'Ver mais'}</span>
+                      <span aria-hidden="true">→</span>
                     </a>
                   </p>
                 )}
@@ -335,6 +497,45 @@ const newsHref = withLocale('/noticias', locale);
             </details>
           );
         })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cta" id="contactos">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-copy">
+          <span class="section-eyebrow section-eyebrow-light">{isEnglish ? 'Contacts' : 'Contactos'}</span>
+          <h2>
+            {isEnglish
+              ? 'Ready to strengthen your digital resilience?'
+              : 'Pronto para reforçar a resiliência da sua organização?'}
+          </h2>
+          <p>
+            {isEnglish
+              ? 'Talk directly with our engineering and consulting specialists in Porto and Lisbon.'
+              : 'Fale diretamente com os nossos especialistas de engenharia e consultoria no Porto e em Lisboa.'}
+          </p>
+          <div class="cta-banner-actions">
+            <a class="btn btn-lg" href="mailto:geral@gonksys.com">
+              <span>{homepage?.manualCtaLabel || (isEnglish ? 'Talk to an expert' : 'Falar com um especialista')}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="cta-contacts-grid">
+          <article class="contact-card">
+            <span class="contact-card-label">{isEnglish ? 'General' : 'Geral'}</span>
+            <a class="contact-card-value" href="tel:+351223217500">+351 223 217 500</a>
+            <a class="contact-card-mail" href="mailto:geral@gonksys.com">geral@gonksys.com</a>
+          </article>
+          <article class="contact-card">
+            <span class="contact-card-label">{isEnglish ? 'Technical Support' : 'Suporte Técnico'}</span>
+            <a class="contact-card-value" href="tel:+351220924416">+351 220 924 416</a>
+            <a class="contact-card-mail" href="mailto:support@gonksys.com">support@gonksys.com</a>
+          </article>
+        </div>
       </div>
     </div>
   </section>

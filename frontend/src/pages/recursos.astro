@@ -22,27 +22,37 @@ const articles = normalizeCollection<Article>(
 ---
 
 <BaseLayout title={isEnglish ? 'News | GONKSYS' : 'Notícias | GONKSYS'} locale={locale}>
-  <section class="section">
+  <section class="page-hero">
     <div class="container">
-      <h1 style="margin:0 0 1rem;font-size:2.2rem;">{isEnglish ? 'News' : 'Notícias'}</h1>
-      <p class="muted" style="margin:0 0 1.4rem;">
+      <span class="section-eyebrow section-eyebrow-light">{isEnglish ? 'Insights' : 'Atualidade'}</span>
+      <h1>{isEnglish ? 'News' : 'Notícias'}</h1>
+      <p>
         {isEnglish
           ? 'Articles and content to support technical and strategic decisions.'
           : 'Artigos e conteúdos para apoiar decisões técnicas e estratégicas.'}
       </p>
-      <div class="grid">
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid resources-grid">
         {articles.map((article) => (
-          <article class="card">
+          <article class="card card-resource card-resource-light">
             {article.image?.url && (
-              <img
-                src={resolveMediaAssetUrl(article.image)}
-                alt={article.title}
-                style="width:100%;border-radius:10px;display:block;margin-bottom:.6rem;"
-                loading="lazy"
-              />
+              <div class="card-resource-media">
+                <img
+                  src={resolveMediaAssetUrl(article.image)}
+                  alt={article.title}
+                  class="card-resource-image"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             )}
-            <h3>{article.title}</h3>
-            <p>{article.description}</p>
+            <div class="card-resource-body">
+              <h3>{article.title}</h3>
+              <p>{article.description}</p>
+            </div>
           </article>
         ))}
       </div>

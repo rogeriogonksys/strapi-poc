@@ -87,21 +87,44 @@ if (!service) {
 ---
 
 <BaseLayout title={`${service.name} | GONKSYS`} locale={locale}>
-  <section class="section">
+  <section class="page-hero">
     <div class="container">
-      <h1 style="margin:0 0 .8rem;font-size:2.2rem;">{service.name}</h1>
-      {service.description && <p class="muted" style="margin:0 0 1rem;">{service.description}</p>}
-      {service.intro && <div class="card" set:html={service.intro} />}
-      {(service.accordionItems || []).length > 0 && (
-        <div style="margin-top:1rem;display:grid;gap:.8rem;">
-          {service.accordionItems?.map((item) => (
-            <article class="card">
-              <h3>{item.title}</h3>
-              <div class="muted" set:html={item.content} />
-            </article>
-          ))}
-        </div>
-      )}
+      <a class="back-link" href={withLocale('/#servicos', locale)}>
+        <span aria-hidden="true">←</span>
+        <span>{isEnglish ? 'Back to services' : 'Voltar aos serviços'}</span>
+      </a>
+      <h1>{service.name}</h1>
+      {service.description && <p>{service.description}</p>}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        {service.intro && <div class="card detail-prose" set:html={service.intro} />}
+        {(service.accordionItems || []).length > 0 && (
+          <div class="detail-accordion-grid">
+            {service.accordionItems?.map((item) => (
+              <article class="card">
+                <h3>{item.title}</h3>
+                <div class="muted" set:html={item.content} />
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+      <aside class="card detail-aside">
+        <span class="section-eyebrow">{isEnglish ? 'Talk to us' : 'Fale connosco'}</span>
+        <h3>{isEnglish ? 'Need a tailored approach?' : 'Precisa de uma solução à medida?'}</h3>
+        <p>
+          {isEnglish
+            ? 'Our specialists can evaluate your environment and propose a clear execution roadmap.'
+            : 'Os nossos especialistas avaliam o seu contexto e propõem um plano claro de execução.'}
+        </p>
+        <a class="btn" href={withLocale('/#contactos', locale)}>
+          <span>{isEnglish ? 'Contact our team' : 'Contactar equipa'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </aside>
     </div>
   </section>
 </BaseLayout>

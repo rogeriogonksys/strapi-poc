@@ -16,16 +16,29 @@ const {
 
 const isEnglish = locale === 'en';
 const homeHref = withLocale('/', locale);
+const solutionsHref = withLocale('/#solucoes', locale);
 const servicesHref = withLocale('/#servicos', locale);
 const careersHref = withLocale('/carreiras', locale);
 const newsHref = withLocale('/noticias', locale);
-const solutionsHref = withLocale('/#solucoes', locale);
 const contactsHref = withLocale('/#contactos', locale);
 const toPtHref = switchLocaleInUrl(Astro.url, 'pt');
 const toEnHref = switchLocaleInUrl(Astro.url, 'en');
 const privacyPolicyHref = isEnglish ? '/en/privacy-policy' : '/politica-privacidade';
 const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
+const isHomeActive = normalizedPath === '/' || normalizedPath === '/en';
+const isCareersActive =
+  normalizedPath === '/carreiras' ||
+  normalizedPath.startsWith('/carreiras/') ||
+  normalizedPath === '/en/careers' ||
+  normalizedPath.startsWith('/en/careers/');
+const isNewsActive =
+  normalizedPath === '/noticias' ||
+  normalizedPath === '/en/news' ||
+  normalizedPath === '/recursos' ||
+  normalizedPath === '/en/resources';
+const isServicesActive =
+  normalizedPath.startsWith('/servicos/') || normalizedPath.startsWith('/en/services/');
 ---
 
 <!doctype html>
@@ -74,28 +87,58 @@ const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
             decoding="async"
           />
         </a>
-        <nav class="nav-links">
-          <a href={homeHref}>{isEnglish ? 'Home' : 'Início'}</a>
-          <a href={servicesHref}>{isEnglish ? 'Services' : 'Serviços'}</a>
-          <a href={careersHref}>{isEnglish ? 'Careers' : 'Carreiras'}</a>
-          <a href={newsHref}>{isEnglish ? 'News' : 'Notícias'}</a>
+        <nav class="nav-links" aria-label={isEnglish ? 'Main navigation' : 'Navegação principal'}>
+          <a href={homeHref} class={isHomeActive ? 'is-active' : undefined}>{isEnglish ? 'Home' : 'Início'}</a>
+          <a href={solutionsHref}>{isEnglish ? 'Solutions' : 'Soluções'}</a>
+          <a href={servicesHref} class={isServicesActive ? 'is-active' : undefined}>{isEnglish ? 'Services' : 'Serviços'}</a>
+          <a href={newsHref} class={isNewsActive ? 'is-active' : undefined}>{isEnglish ? 'News' : 'Notícias'}</a>
+          <a href={careersHref} class={isCareersActive ? 'is-active' : undefined}>{isEnglish ? 'Careers' : 'Carreiras'}</a>
         </nav>
-        <div style="display:flex;align-items:center;gap:0.65rem;">
-          <nav aria-label={isEnglish ? 'Language switcher' : 'Seletor de idioma'}>
-            <a href={toPtHref} style={`font-weight:${locale === 'pt' ? '700' : '500'};`}>PT</a>
-            <span style="margin:0 .2rem;" aria-hidden="true">/</span>
-            <a href={toEnHref} style={`font-weight:${locale === 'en' ? '700' : '500'};`}>EN</a>
+        <div class="topbar-actions">
+          <nav class="lang-switch" aria-label={isEnglish ? 'Language switcher' : 'Seletor de idioma'}>
+            <a href={toPtHref} class={locale === 'pt' ? 'is-active' : undefined} aria-current={locale === 'pt' ? 'page' : undefined}>PT</a>
+            <a href={toEnHref} class={locale === 'en' ? 'is-active' : undefined} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
           </nav>
           <button
             class="theme-toggle"
             id="theme-toggle"
             type="button"
             aria-label={isEnglish ? 'Toggle theme' : 'Alternar tema'}
+            title={isEnglish ? 'Toggle theme' : 'Alternar tema'}
           >
-            ◐ {isEnglish ? 'Theme' : 'Tema'}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span>{isEnglish ? 'Theme' : 'Tema'}</span>
+          </button>
+          <a class="btn btn-sm topbar-cta" href={contactsHref}>
+            {isEnglish ? 'Contact' : 'Contactos'}
+          </a>
+          <button
+            class="mobile-menu-toggle"
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label={isEnglish ? 'Open menu' : 'Abrir menu'}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
         </div>
       </div>
+      <nav id="mobile-nav" class="mobile-nav" hidden aria-label={isEnglish ? 'Mobile navigation' : 'Navegação móvel'}>
+        <div class="container mobile-nav-inner">
+          <a href={homeHref}>{isEnglish ? 'Home' : 'Início'}</a>
+          <a href={solutionsHref}>{isEnglish ? 'Solutions' : 'Soluções'}</a>
+          <a href={servicesHref}>{isEnglish ? 'Services' : 'Serviços'}</a>
+          <a href={newsHref}>{isEnglish ? 'News' : 'Notícias'}</a>
+          <a href={careersHref}>{isEnglish ? 'Careers' : 'Carreiras'}</a>
+          <a class="btn mobile-nav-cta" href={contactsHref}>{isEnglish ? 'Talk to us' : 'Falar connosco'}</a>
+        </div>
+      </nav>
     </header>
     <main>
       <slot />
@@ -166,11 +209,19 @@ const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
               <a href={contactsHref}>{isEnglish ? 'Contacts' : 'Contactos'}</a>
             </section>
 
+            <section class="footer-column" aria-label={isEnglish ? 'Contacts' : 'Contactos'}>
+              <h3>{isEnglish ? 'Contacts' : 'Contactos'}</h3>
+              <a href="tel:+351223217500">+351 223 217 500</a>
+              <a href="mailto:geral@gonksys.com">geral@gonksys.com</a>
+              <span class="footer-sublabel">{isEnglish ? 'Technical Support' : 'Suporte Técnico'}</span>
+              <a href="tel:+351220924416">+351 220 924 416</a>
+              <a href="mailto:support@gonksys.com">support@gonksys.com</a>
+            </section>
+
             <section class="footer-column" aria-label={isEnglish ? 'Marketing content' : 'Conteúdo de marketing'}>
-              <h3>{isEnglish ? 'Marketing Content' : 'Conteúdo de Marketing'}</h3>
+              <h3>{isEnglish ? 'Marketing & Resources' : 'Marketing e Recursos'}</h3>
               <a href={newsHref}>{isEnglish ? 'News & Insights' : 'Notícias e Insights'}</a>
-              <a href={newsHref}>{isEnglish ? 'Use Cases' : 'Casos de Uso'}</a>
-              <a href={newsHref}>{isEnglish ? 'Market Trends' : 'Tendências de Mercado'}</a>
+              <a href={privacyPolicyHref}>{isEnglish ? 'Privacy Policy' : 'Política de Privacidade'}</a>
               <a href="mailto:marketing@gonksys.com">marketing@gonksys.com</a>
             </section>
           </div>
@@ -184,10 +235,9 @@ const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
             {isEnglish ? 'All rights reserved.' : 'Todos os direitos reservados.'}
           </p>
           <nav class="footer-legal" aria-label={isEnglish ? 'Legal links' : 'Links legais'}>
-            <a href="#">Disclaimer</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Cookie Policy</a>
+            <a href={privacyPolicyHref}>{isEnglish ? 'Privacy Policy' : 'Política de Privacidade'}</a>
+            <a href={privacyPolicyHref}>{isEnglish ? 'Cookie Policy' : 'Política de Cookies'}</a>
+            <a href={contactsHref}>{isEnglish ? 'Contacts' : 'Contactos'}</a>
           </nav>
         </div>
       </div>
@@ -270,6 +320,31 @@ const showConsentOnPage = normalizedPath === '/' || normalizedPath === '/en';
           const next = current === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
           localStorage.setItem('gonksys-theme', next);
+        });
+      }
+
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileMenuToggle && mobileNav) {
+        const closeMobileNav = () => {
+          mobileNav.hidden = true;
+          mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        };
+
+        mobileMenuToggle.addEventListener('click', () => {
+          const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+          mobileNav.hidden = isOpen;
+          mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        mobileNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMobileNav);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            closeMobileNav();
+          }
         });
       }
     </script>
