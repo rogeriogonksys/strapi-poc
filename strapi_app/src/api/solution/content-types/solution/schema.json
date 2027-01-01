@@ -4,8 +4,8 @@
   "info": {
     "singularName": "solution",
     "pluralName": "solutions",
-    "displayName": "Solution",
-    "description": ""
+    "displayName": "GONKSYS - Solução",
+    "description": "Soluções apresentadas no site GONKSYS"
   },
   "options": {
     "draftAndPublish": true

@@ -4,8 +4,8 @@
   "info": {
     "singularName": "lead",
     "pluralName": "leads",
-    "displayName": "Lead",
-    "description": ""
+    "displayName": "GONKSYS - Lead",
+    "description": "Submissões de contactos e pedidos de informação do site GONKSYS"
   },
   "options": {
     "draftAndPublish": false

@@ -4,8 +4,8 @@
   "info": {
     "singularName": "article",
     "pluralName": "articles",
-    "displayName": "Article",
-    "description": ""
+    "displayName": "GONKSYS - Notícia",
+    "description": "Notícias e artigos publicados no site GONKSYS"
   },
   "options": {
     "draftAndPublish": true

@@ -4,8 +4,8 @@
   "info": {
     "singularName": "service",
     "pluralName": "services",
-    "displayName": "Service",
-    "description": ""
+    "displayName": "GONKSYS - Serviço",
+    "description": "Serviços apresentados no site GONKSYS"
   },
   "options": {
     "draftAndPublish": true

@@ -4,8 +4,8 @@
   "info": {
     "singularName": "partner",
     "pluralName": "partners",
-    "displayName": "Partner",
-    "description": ""
+    "displayName": "GONKSYS - Parceiro",
+    "description": "Parceiros tecnológicos apresentados no site GONKSYS"
   },
   "options": {
     "draftAndPublish": true

@@ -483,8 +483,8 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
-    description: '';
-    displayName: 'Article';
+    description: 'Not\u00EDcias e artigos publicados no site GONKSYS';
+    displayName: 'GONKSYS - Not\u00EDcia';
     pluralName: 'articles';
     singularName: 'article';
   };
@@ -547,8 +547,8 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
 export interface ApiCareerCareer extends Struct.CollectionTypeSchema {
   collectionName: 'careers';
   info: {
-    description: '';
-    displayName: 'Career';
+    description: 'Oportunidades de carreira do site GONKSYS';
+    displayName: 'GONKSYS - Carreira';
     pluralName: 'careers';
     singularName: 'career';
   };
@@ -619,8 +619,8 @@ export interface ApiCareerCareer extends Struct.CollectionTypeSchema {
 export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   collectionName: 'homepages';
   info: {
-    description: '';
-    displayName: 'Homepage';
+    description: 'Conte\u00FAdos principais da p\u00E1gina inicial do site GONKSYS';
+    displayName: 'GONKSYS - Homepage';
     pluralName: 'homepages';
     singularName: 'homepage';
   };
@@ -789,8 +789,8 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
 export interface ApiLeadLead extends Struct.CollectionTypeSchema {
   collectionName: 'leads';
   info: {
-    description: '';
-    displayName: 'Lead';
+    description: 'Submiss\u00F5es de contactos e pedidos de informa\u00E7\u00E3o do site GONKSYS';
+    displayName: 'GONKSYS - Lead';
     pluralName: 'leads';
     singularName: 'lead';
   };
@@ -835,8 +835,8 @@ export interface ApiLeadLead extends Struct.CollectionTypeSchema {
 export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
   collectionName: 'partners';
   info: {
-    description: '';
-    displayName: 'Partner';
+    description: 'Parceiros tecnol\u00F3gicos apresentados no site GONKSYS';
+    displayName: 'GONKSYS - Parceiro';
     pluralName: 'partners';
     singularName: 'partner';
   };
@@ -898,8 +898,8 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
 export interface ApiServiceService extends Struct.CollectionTypeSchema {
   collectionName: 'services';
   info: {
-    description: '';
-    displayName: 'Service';
+    description: 'Servi\u00E7os apresentados no site GONKSYS';
+    displayName: 'GONKSYS - Servi\u00E7o';
     pluralName: 'services';
     singularName: 'service';
   };

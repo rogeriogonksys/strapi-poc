@@ -4,8 +4,8 @@
   "info": {
     "singularName": "homepage",
     "pluralName": "homepages",
-    "displayName": "Homepage",
-    "description": ""
+    "displayName": "GONKSYS - Homepage",
+    "description": "Conteúdos principais da página inicial do site GONKSYS"
   },
   "options": {
     "draftAndPublish": true
